@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide et glossaire</title>
+<meta name="claude:search" content="Page d'aide d'un site de suivi du risque d'avalanche : à quoi sert chaque page, comment lire l'échelle de risque, la rosace des orientations, le vent et les couches fragiles, un glossaire de nivologie et la liste des sources de données.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c1620">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+.tabbar{display:none}
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.start a{display:block;padding:16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}
+.start b{display:block;font:600 24px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.start span{font-size:15px;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.toc a{color:#eef3f7;border:1px solid #33475a;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+:target{scroll-margin-top:16px}#glossaire dl div:target{background:var(--snow);border-radius:8px;padding-inline:8px}
+</style>
+</head>
+<body>
+<header class="site band">
+ <div class="wrap">
+  <div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire" aria-current="page">Aide</a></nav></div>
+  <p class="lead">Comment se servir du site, et ce que veulent dire les mots</p>
+  <div class="toc"><a href="#demarrer">Par où commencer</a><a href="#lire">Lire le bulletin</a><a href="#glossaire">Glossaire</a><a href="#ressources">Sources</a></div>
+ </div>
+</header>
+
+<section class="band" id="demarrer">
+ <div class="wrap">
+  <h2>Par où commencer</h2>
+  <div class="start">
+   <a href="index.html"><b>Carte</b><span>La page d'accueil : le risque de chaque massif d'un coup d'œil. Cherchez votre station ou laissez-vous localiser, touchez un massif pour son résumé. Les pentes de plus de 30° s'affichent en zoomant.</span></a>
+   <a href="bulletin.html"><b>Bulletin</b><span>Le détail d'un massif : où être prudent, problèmes avalancheux, vent des 7 derniers jours, couches fragiles et journal de la saison. Suivez vos massifs avec l'étoile.</span></a>
+   <a href="itineraire.html"><b>Vérifier</b><span>Vous avez un itinéraire en tête ? Collez un lien Camptocamp, importez un GPX ou dessinez-le : le site signale les passages raides qui croisent le bulletin.</span></a>
+   <a href="sorties.html"><b>Trouver</b><span>Pas d'idée ? Indiquez d'où vous partez et votre niveau : le site propose des sorties proches, classées selon le bulletin.</span></a>
+  </div>
+  <p class="small" style="margin-top:12px">Sur téléphone, ajoutez le site à l'écran d'accueil depuis le menu du navigateur : il s'ouvre alors comme une application et garde le dernier bulletin hors connexion.</p>
+ </div>
+</section>
+
+<style>
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px}
+.guide h3{font-size:23px;margin-bottom:4px}
+.guide p{margin:0 0 6px}
+.scale{display:grid;gap:6px;margin:6px 0 4px}
+.lvl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.lvl b{font:700 26px/40px "Barlow Condensed",sans-serif;height:40px;border-radius:8px;text-align:center;color:#0c1620}
+.lvl span strong{display:block;font-size:16px}
+.sizes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.sizes b{font-weight:600}
+</style>
+<section class="band" id="lire" style="background:var(--snow)">
+ <div class="wrap">
+  <h2>Comment lire la page</h2>
+  <div class="guide">
+   <div>
+    <h3>Le chiffre : l'échelle européenne de risque</h3>
+    <div class="scale">
+     <div class="lvl"><b style="background:var(--r1)">1</b><span><strong>Faible</strong>Manteau bien stabilisé. Déclenchement surtout par forte surcharge sur de rares pentes très raides.</span></div>
+     <div class="lvl"><b style="background:var(--r2)">2</b><span><strong>Limité</strong>Instabilités sur quelques pentes raides décrites dans le bulletin, surtout par forte surcharge (groupe).</span></div>
+     <div class="lvl"><b style="background:var(--r3)">3</b><span><strong>Marqué</strong>Instabilités sur de nombreuses pentes. Un skieur seul peut déclencher. Niveau où ont lieu une grande partie des accidents.</span></div>
+     <div class="lvl"><b style="background:var(--r4)">4</b><span><strong>Fort</strong>Déclenchements probables sur la plupart des pentes raides, départs spontanés nombreux.</span></div>
+     <div class="lvl"><b style="background:var(--r5);color:#fff">5</b><span><strong>Très fort</strong>Nombreuses grosses avalanches spontanées, y compris en terrain peu raide.</span></div>
+    </div>
+    <p class="small">Le même chiffre ne vaut pas partout : lisez toujours les orientations et altitudes qui l'accompagnent.</p>
+   </div>
+   <div>
+    <h3>La coupe de montagne</h3>
+    <p>Le versant de gauche figure les pentes nord, celui de droite les pentes sud. Les étiquettes donnent l'épaisseur de neige hors-piste à 1500, 2000 et 2500 m. Quand le bulletin fixe une altitude limite, la partie haute prend la couleur du risque supérieur.</p>
+    <h3 style="margin-top:14px">La rosace</h3>
+    <p>Vue du ciel, le haut est le nord. Les secteurs colorés sont les orientations de pente que le bulletin juge les plus dangereuses. Une pente « orientée nord » regarde vers le nord : c'est un ubac.</p>
+   </div>
+   <div>
+    <h3>Le vent</h3>
+    <p>Deux barres par jour : niveau bas (2000 ou 2500 m) et niveau haut (3000 ou 3500 m), en km/h, maximum de la journée. Le trait vertical marque 35 km/h, seuil à partir duquel le vent transporte nettement la neige. Orange : au-dessus du seuil.</p>
+    <p>Le vent dépose la neige sur les pentes sous le vent : un vent de nord-ouest charge les pentes sud-est, un vent de sud (foehn) charge les pentes nord. Le transport n'a lieu que s'il y a de la neige meuble à déplacer.</p>
+   </div>
+   <div>
+    <h3>Les couches fragiles</h3>
+    <p>Chaque barre orange montre la profondeur estimée de la couche sous la surface, de 0 à 1 m. Plus elle est proche de la surface, plus un skieur peut l'atteindre. Au-delà d'un mètre, un déclenchement par un skieur devient peu probable, mais reste possible là où le manteau est plus mince (crêtes, zones rocheuses), et l'avalanche est alors grosse.</p>
+    <p>« Active » : citée par les bulletins. « En surface » : pas encore recouverte.</p>
+   </div>
+   <div>
+    <h3>Les signaux de l'autre côté de la frontière</h3>
+    <p>Pour les massifs frontaliers, le bulletin de la région voisine (Piémont et Val d'Aoste pour les Alpes, Val d'Aran pour les Pyrénées) est comparé au BERA. Rouge : <b>divergence</b> (risque plus élevé ou problème absent du BERA). Bleu : <b>chutes côté frontière</b> (fortes chutes côté frontière). Vert : <b>concordant</b>. Le BERA reste la référence ; un signal invite à lire les deux bulletins.</p>
+   </div>
+   <div>
+    <h3>Taille des avalanches</h3>
+    <div class="sizes">
+     <b>1</b><span>Petite : peu de risque d'ensevelir, sauf dans un creux ou en barre rocheuse.</span>
+     <b>2</b><span>Moyenne : peut ensevelir, blesser ou tuer une personne.</span>
+     <b>3</b><span>Grande : peut ensevelir une voiture, détruire un petit bâtiment.</span>
+     <b>4</b><span>Très grande : peut détruire des bâtiments, une portion de forêt.</span>
+     <b>5</b><span>Extrêmement grande : rare, dévaste le fond de vallée.</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#glossaire dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;margin:0}
+#glossaire dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+#glossaire dt{font:600 20px/1.2 "Barlow Condensed",sans-serif}
+#glossaire dd{margin:2px 0 0;font-size:15px}
+</style>
+<section class="band" id="glossaire">
+ <div class="wrap">
+  <h2>Glossaire</h2>
+  <dl>
+   <div id="g-bera"><dt>BERA</dt><dd>Bulletin d'estimation du risque d'avalanche de Météo-France, rédigé vers 16h pour le lendemain, massif par massif. Valable hors des pistes balisées et ouvertes.</dd></div>
+   <div id="g-massif"><dt>Massif</dt><dd>Zone de prévision du BERA : 36 massifs en France (Alpes, Pyrénées, Corse). Un bulletin décrit tout le massif, pas une pente précise.</dd></div>
+   <div id="g-plaque-a-vent"><dt>Plaque à vent</dt><dd>Couche de neige tassée et liée par le vent, posée sur une neige moins solide. Elle peut se rompre d'un bloc sous le poids d'un skieur.</dd></div>
+   <div id="g-plaque-dure-sur-couche-molle"><dt>Plaque dure sur couche molle</dt><dd>Neige dure en surface qui recouvre une couche plus molle. Typique des déclenchements à distance ; le bâton s'enfonce brusquement sous la croûte.</dd></div>
+   <div id="g-couche-fragile-persistante"><dt>Couche fragile persistante</dt><dd>Couche peu cohésive enfouie dans le manteau, qui peut rester instable des semaines : grains anguleux, faces planes, gobelets, givre de surface enfoui.</dd></div>
+   <div id="g-grains-anguleux-faces-planes"><dt>Grains anguleux, faces planes</dt><dd>Cristaux qui se forment quand le manteau est mince et qu'il fait froid (beau temps anticyclonique, nuits claires). Ils se lient mal entre eux.</dd></div>
+   <div id="g-givre-de-surface"><dt>Givre de surface</dt><dd>Cristaux en plumes formés en surface par nuit claire et froide. Une fois recouvert, il devient une couche fragile redoutable.</dd></div>
+   <div id="g-gobelets"><dt>Gobelets</dt><dd>Gros grains creux formés au fond du manteau par fort gradient de température. Base fragile, souvent en début de saison.</dd></div>
+   <div id="g-croute-de-regel"><dt>Croûte de regel</dt><dd>Surface fondue au soleil ou par redoux, puis regelée. Portante ou non ; une fois recouverte, la neige fraîche y accroche mal.</dd></div>
+   <div id="g-neige-fraiche"><dt>Neige fraîche</dt><dd>Neige tombée récemment, mesurée en général à 1800 m dans le BERA. Instable pendant un à trois jours selon le vent et la température.</dd></div>
+   <div id="g-glissement-plaque-de-fond"><dt>Glissement, plaque de fond</dt><dd>Tout le manteau glisse sur le sol (herbe, dalles). Difficile à prévoir et à déclencher, à toute heure.</dd></div>
+   <div id="g-depart-spontane-declenchement-provoque"><dt>Départ spontané / déclenchement provoqué</dt><dd>Spontané : l'avalanche part seule. Provoqué : par un skieur, un groupe ou un explosif. Faible surcharge = un skieur seul ; forte surcharge = un groupe sans espacement.</dd></div>
+   <div id="g-ubac-adret"><dt>Ubac, adret</dt><dd>Ubac : versant à l'ombre, tourné vers le nord. Adret : versant ensoleillé, tourné vers le sud.</dd></div>
+   <div id="g-sous-le-vent"><dt>Sous le vent</dt><dd>Côté d'une crête opposé à la provenance du vent, où la neige transportée se dépose.</dd></div>
+   <div id="g-foehn"><dt>Foehn</dt><dd>Vent chaud et sec de sud qui descend les versants français après avoir traversé les Alpes. Charge les pentes nord, humidifie la neige en basse altitude.</dd></div>
+   <div id="g-lombarde"><dt>Lombarde</dt><dd>Vent d'est venu d'Italie, qui déborde sur les crêtes frontalières (Haute-Maurienne, Haute-Tarentaise, Briançonnais).</dd></div>
+   <div id="g-vent-de-sud-en-pyrenees"><dt>Vent de sud en Pyrénées</dt><dd>Vent de sud ou sud-ouest venu d'Espagne : il charge les pentes nord et est, souvent doux (effet de foehn côté français).</dd></div>
+   <div id="g-retour-d-est"><dt>Retour d'est</dt><dd>Perturbation venue de Méditerranée et d'Italie : fortes chutes le long de la frontière, beaucoup moins à l'ouest.</dd></div>
+   <div id="g-isotherme-0-c"><dt>Isotherme 0 °C</dt><dd>Altitude où l'air est à 0 °C. Au-dessus, la neige reste froide ; en dessous, elle s'humidifie.</dd></div>
+   <div id="g-whoumpf"><dt>Whoumpf</dt><dd>Bruit sourd d'une couche fragile qui s'effondre sous les skis. Signe d'alarme majeur : le manteau est instable.</dd></div>
+   <div id="g-nivose"><dt>Nivôse</dt><dd>Station météo automatique de Météo-France en haute montagne (hauteur de neige, vent, température), par exemple au Galibier et à la Meije.</dd></div>
+   <div id="g-eaws"><dt>EAWS</dt><dd>Services européens d'alerte avalanche. Ils partagent l'échelle de risque, les types de problèmes et un format de données commun.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<style>
+#ressources .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+#ressources a.r{display:block;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg)}
+#ressources a.r b{display:block;font:600 20px/1.2 "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:3px}
+#ressources a.r span{font-size:15px;color:var(--soft)}
+#ressources .st{font-style:normal;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--r1);color:#0c1620;margin-left:6px;vertical-align:2px}
+#ressources .st.p{background:var(--line);color:var(--ink)}
+#ressources h3{font-size:24px;margin:18px 0 8px}
+</style>
+<section class="band" id="ressources" style="background:var(--snow)">
+ <div class="wrap">
+  <h2>Ressources utilisées</h2>
+  <h3>Dans les données de la page</h3>
+  <div class="res">
+   <a class="r" href="https://skitour.fr/neige/bulletin_avalanche_9.pdf"><b>BERA Météo-France<em class="st">utilisé</em></b><span>Bulletins quotidiens des 6 massifs, lus en PDF via Skitour (Maurienne n°9, Thabor 13, Oisans 15, Haute-Tarentaise 6, Vanoise 10, Haute-Maurienne 11).</span></a>
+   <a class="r" href="https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"><b>Bulletins voisins (EAWS)<em class="st">utilisé</em></b><span>AINEVA Piémont (IT-21), Val d'Aoste (IT-23) et Centre de Lauegi d'Aran (ES-CT-L), publiés par avalanche.report au format européen.</span></a>
+   <a class="r" href="https://www.skipass.com/news/meteo-jeudi-17-decembre-neige-montagne.html"><b>Actualité météo montagne<em class="st">utilisé</em></b><span>Skipass, ICI Pays de Savoie, MeteoNews : récit de la saison avant les BERA disponibles (voir le journal).</span></a>
+  </div>
+  <h3>Prévues ou consultées pour le bilan du samedi</h3>
+  <div class="res">
+   <a class="r" href="https://open-meteo.com/"><b>Open-Meteo<em class="st p">prévu</em></b><span>Vent horaire en altitude et nuits claires, gratuit et sans clé. Bloqué depuis l'outil pour l'instant.</span></a>
+   <a class="r" href="https://www.data.gouv.fr/datasets/reseau-de-balises-et-donnees-meteo-de-la-ffvl"><b>Balises FFVL<em class="st p">prévu</em></b><span>Vent mesuré par le réseau des parapentistes, toutes les 5 minutes, 72 h d'historique.</span></a>
+   <a class="r" href="https://www.meteociel.fr/obs/neige_nivoses.php"><b>Stations Nivôse<em class="st p">prévu</em></b><span>Hauteurs de neige mesurées (Galibier, Meije…) et variation sur 24 h.</span></a>
+   <a class="r" href="https://www.data-avalanche.org/"><b>data-avalanche.org<em class="st p">bilan hebdo</em></b><span>Avalanches et accidents observés, partenaire de l'ANENA.</span></a>
+   <a class="r" href="https://www.camptocamp.org/"><b>Camptocamp<em class="st p">bilan hebdo</em></b><span>Sorties récentes et conditions de terrain.</span></a>
+   <a class="r" href="https://skitour.fr/"><b>Skitour<em class="st p">bilan hebdo</em></b><span>Sorties de ski de randonnée et observations.</span></a>
+   <a class="r" href="https://www.data.gouv.fr/reuses/analyse-des-bulletins-de-risques-avalanches-depuis-2016"><b>BERA depuis 2016<em class="st p">à venir</em></b><span>Historique pour comparer la saison à une saison normale.</span></a>
+   <a class="r" href="https://anena.org/"><b>ANENA<em class="st p">pour apprendre</em></b><span>Association nationale pour l'étude de la neige et des avalanches : formations, ressources sur la nivologie.</span></a>
+  </div>
+ </div>
+</section>
+
+<footer class="site band">
+ <div class="wrap">
+  <p class="warn">Ce site résume les bulletins officiels et aide à préparer une sortie. Il ne dit jamais qu'une pente est sûre : l'observation sur place et votre jugement décident.</p>
+ </div>
+</footer>
+<nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="aide.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg><span>Aide</span></a></nav>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

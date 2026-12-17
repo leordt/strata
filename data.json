@@ -1,0 +1,4706 @@
+{
+ "maj": "2026-12-17T22:45",
+ "seuil_vent": 35,
+ "massifs": [
+  {
+   "id": "chablais",
+   "nom": "Chablais",
+   "num": 1,
+   "zones": "Morzine, Avoriaz, Abondance",
+   "frontalier": true,
+   "region": "alpes",
+   "centre": [
+    46.25,
+    6.65
+   ],
+   "it": "Suisse (pas encore comparé)"
+  },
+  {
+   "id": "aravis",
+   "nom": "Aravis",
+   "num": 2,
+   "zones": "La Clusaz, Le Grand-Bornand",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.9,
+    6.45
+   ]
+  },
+  {
+   "id": "mont-blanc",
+   "nom": "Mont-Blanc",
+   "num": 3,
+   "zones": "Chamonix, Saint-Gervais, Les Contamines",
+   "frontalier": true,
+   "region": "alpes",
+   "centre": [
+    45.9,
+    6.9
+   ],
+   "it": "Val d'Aoste, secteur Courmayeur (IT-23)"
+  },
+  {
+   "id": "bauges",
+   "nom": "Bauges",
+   "num": 4,
+   "zones": "Le Revard, Aillons, Arclusaz",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.65,
+    6.15
+   ]
+  },
+  {
+   "id": "beaufortain",
+   "nom": "Beaufortain",
+   "num": 5,
+   "zones": "Arêches-Beaufort, Les Saisies",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.7,
+    6.6
+   ]
+  },
+  {
+   "id": "haute-tarentaise",
+   "nom": "Haute-Tarentaise",
+   "num": 6,
+   "zones": "Val d'Isère, Tignes, Sainte-Foy-Tarentaise, Les Arcs",
+   "frontalier": true,
+   "it": "Val d'Aoste, Valgrisenche / Val di Rhêmes / La Thuile (IT-23-AO-16, 21, 15)",
+   "centre": [
+    45.52,
+    6.93
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "chartreuse",
+   "nom": "Chartreuse",
+   "num": 7,
+   "zones": "Saint-Pierre-de-Chartreuse, Chamechaude",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.35,
+    5.8
+   ]
+  },
+  {
+   "id": "belledonne",
+   "nom": "Belledonne",
+   "num": 8,
+   "zones": "Chamrousse, Les Sept-Laux, Le Collet",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.22,
+    6.03
+   ]
+  },
+  {
+   "id": "maurienne",
+   "nom": "Maurienne",
+   "num": 9,
+   "zones": "Saint-Jean-de-Maurienne, Les Karellis (rattachement à confirmer)",
+   "frontalier": false,
+   "centre": [
+    45.22,
+    6.38
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "vanoise",
+   "nom": "Vanoise",
+   "num": 10,
+   "zones": "Pralognan, Champagny, Méribel, Courchevel",
+   "frontalier": false,
+   "centre": [
+    45.38,
+    6.72
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "haute-maurienne",
+   "nom": "Haute-Maurienne",
+   "num": 11,
+   "zones": "Bonneval-sur-Arc, Bessans, Val Cenis",
+   "frontalier": true,
+   "it": "Piémont, Alpi Graie di confine (IT-21-TO-01) et Val d'Aoste, Valsavarenche (IT-23-AO-13)",
+   "centre": [
+    45.31,
+    6.99
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "grandes-rousses",
+   "nom": "Grandes-Rousses",
+   "num": 12,
+   "zones": "Alpe d'Huez, Vaujany, Saint-Sorlin-d'Arves",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.15,
+    6.15
+   ]
+  },
+  {
+   "id": "thabor",
+   "nom": "Thabor",
+   "num": 13,
+   "zones": "Valloire, Valmeinier, col du Galibier, Névache",
+   "frontalier": true,
+   "it": "Piémont, Alpi Cozie Nord di confine (IT-21-TO-02)",
+   "centre": [
+    45.1,
+    6.52
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "vercors",
+   "nom": "Vercors",
+   "num": 14,
+   "zones": "Villard-de-Lans, Corrençon, Grand Veymont",
+   "frontalier": false,
+   "region": "alpes",
+   "centre": [
+    45.0,
+    5.5
+   ]
+  },
+  {
+   "id": "oisans",
+   "nom": "Oisans",
+   "num": 15,
+   "zones": "La Grave, Villar-d'Arène, col du Lautaret",
+   "frontalier": false,
+   "centre": [
+    45.03,
+    6.28
+   ],
+   "region": "alpes"
+  },
+  {
+   "id": "pelvoux",
+   "nom": "Pelvoux",
+   "num": 16,
+   "zones": "Vallouise, Pelvoux, Freissinières",
+   "frontalier": false,
+   "region": "alpes-sud",
+   "centre": [
+    44.88,
+    6.4
+   ]
+  },
+  {
+   "id": "queyras",
+   "nom": "Queyras",
+   "num": 17,
+   "zones": "Abriès, Saint-Véran, Molines",
+   "frontalier": true,
+   "region": "alpes-sud",
+   "centre": [
+    44.75,
+    6.85
+   ],
+   "it": "Piémont (IT-21), zones voisines"
+  },
+  {
+   "id": "devoluy",
+   "nom": "Dévoluy",
+   "num": 18,
+   "zones": "Superdévoluy, Obiou",
+   "frontalier": false,
+   "region": "alpes-sud",
+   "centre": [
+    44.65,
+    5.9
+   ]
+  },
+  {
+   "id": "champsaur",
+   "nom": "Champsaur",
+   "num": 19,
+   "zones": "Orcières, Ancelle, Chaillol",
+   "frontalier": false,
+   "region": "alpes-sud",
+   "centre": [
+    44.68,
+    6.25
+   ]
+  },
+  {
+   "id": "embrunais-parpaillon",
+   "nom": "Embrunais-Parpaillon",
+   "num": 20,
+   "zones": "Les Orres, Réallon, Crévoux",
+   "frontalier": false,
+   "region": "alpes-sud",
+   "centre": [
+    44.5,
+    6.55
+   ]
+  },
+  {
+   "id": "ubaye",
+   "nom": "Ubaye",
+   "num": 21,
+   "zones": "Barcelonnette, Pra-Loup, Larche",
+   "frontalier": true,
+   "region": "alpes-sud",
+   "centre": [
+    44.4,
+    6.75
+   ],
+   "it": "Piémont (IT-21), zones voisines"
+  },
+  {
+   "id": "haut-var-haut-verdon",
+   "nom": "Haut-Var/Haut-Verdon",
+   "num": 22,
+   "zones": "Val d'Allos, Entraunes",
+   "frontalier": false,
+   "region": "alpes-sud",
+   "centre": [
+    44.2,
+    6.7
+   ]
+  },
+  {
+   "id": "mercantour",
+   "nom": "Mercantour",
+   "num": 23,
+   "zones": "Isola 2000, Auron, haute Vésubie",
+   "frontalier": true,
+   "region": "alpes-sud",
+   "centre": [
+    44.12,
+    7.15
+   ],
+   "it": "Piémont (IT-21), Alpi Marittime"
+  },
+  {
+   "id": "pays-basque",
+   "nom": "Pays-Basque",
+   "num": 64,
+   "zones": "Larrau, forêt d'Iraty, Sainte-Engrâce",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    43.03,
+    -0.95
+   ]
+  },
+  {
+   "id": "aspe-ossau",
+   "nom": "Aspe-Ossau",
+   "num": 65,
+   "zones": "Vallées d'Aspe et d'Ossau, Gourette, Artouste",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.88,
+    -0.47
+   ]
+  },
+  {
+   "id": "haute-bigorre",
+   "nom": "Haute-Bigorre",
+   "num": 66,
+   "zones": "Cauterets, Gavarnie, Barèges, Luz-Saint-Sauveur",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.85,
+    0.05
+   ]
+  },
+  {
+   "id": "aure-louron",
+   "nom": "Aure-Louron",
+   "num": 67,
+   "zones": "Saint-Lary, Piau-Engaly, vallée du Louron",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.8,
+    0.33
+   ]
+  },
+  {
+   "id": "luchonnais",
+   "nom": "Luchonnais",
+   "num": 68,
+   "zones": "Bagnères-de-Luchon, Superbagnères, Peyragudes",
+   "frontalier": true,
+   "region": "pyrenees",
+   "centre": [
+    42.75,
+    0.58
+   ],
+   "it": "Val d'Aran, Lauegi (ES-CT-L)"
+  },
+  {
+   "id": "couserans",
+   "nom": "Couserans",
+   "num": 69,
+   "zones": "Guzet, Mont Valier, haut Couserans",
+   "frontalier": true,
+   "region": "pyrenees",
+   "centre": [
+    42.8,
+    1.15
+   ],
+   "it": "Val d'Aran, Lauegi (ES-CT-L)"
+  },
+  {
+   "id": "haute-ariege",
+   "nom": "Haute-Ariège",
+   "num": 70,
+   "zones": "Ax-les-Thermes, vallée d'Aston, Montcalm",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.7,
+    1.68
+   ]
+  },
+  {
+   "id": "orlu-st-barthelemy",
+   "nom": "Orlu-St-Barthélemy",
+   "num": 72,
+   "zones": "Orlu, massif de Saint-Barthélemy",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.74,
+    1.93
+   ]
+  },
+  {
+   "id": "capcir-puymorens",
+   "nom": "Capcir-Puymorens",
+   "num": 73,
+   "zones": "Les Angles, Formiguères, Porté-Puymorens",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.6,
+    1.97
+   ]
+  },
+  {
+   "id": "cerdagne-canigou",
+   "nom": "Cerdagne-Canigou",
+   "num": 74,
+   "zones": "Font-Romeu, Eyne, Puigmal, Canigou",
+   "frontalier": false,
+   "region": "pyrenees",
+   "centre": [
+    42.47,
+    2.2
+   ]
+  },
+  {
+   "id": "cinto-rotondo",
+   "nom": "Cinto-Rotondo",
+   "num": 40,
+   "zones": "Monte Cinto, Asco, Restonica",
+   "frontalier": false,
+   "region": "corse",
+   "centre": [
+    42.3,
+    8.95
+   ]
+  },
+  {
+   "id": "renoso-incudine",
+   "nom": "Renoso-Incudine",
+   "num": 41,
+   "zones": "Monte Renoso, Ghisoni, Incudine",
+   "frontalier": false,
+   "region": "corse",
+   "centre": [
+    41.95,
+    9.15
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "massif": "maurienne",
+   "date": "2026-12-17",
+   "redige": "2026-12-16 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques fraîches formées par le vent de sud, réactives tant qu'elles se consolident. Petites, moyennes en terrain très favorable.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Grains anguleux faiblement enfouis en versants NW à NE, déclenchables par un skieur. Cassures plus épaisses, avalanches de taille 2.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares avalanches de glissement dans les pentes herbeuses sous 2500 m, tailles 1 à 2.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Ouest et est : croûte non portante jusqu'en haute altitude. Sud : croûte de regel parfois portante. Nord : poudre rare (sorties de forêt), sinon neige cartonnée, dure ou vieille poudre. Crêtes décapées.",
+   "enneigement": "Bon pour la saison. Skiable dès 1500-1600 m (faible mais continu), épaisseur conséquente vers 1800 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "25 à 50 km/h",
+    "haut": "40 à 60 km/h",
+    "direction": "S (foehn)"
+   },
+   "iso0": "3200 m la nuit, 2300 m le soir",
+   "tendance": {
+    "date": "2026-12-18",
+    "risque": 2,
+    "texte": "Foehn qui continue de transporter un peu de neige. Hausse possible, sans atteindre 3 a priori."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_9.pdf"
+  },
+  {
+   "massif": "maurienne",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 17h",
+   "titre": "Du foehn sur une neige souvent déjà bien compacte en surface",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes, parfois encore en formation, réactives. Près des crêtes, en bas de pente et derrière les ruptures. Secteur Galibier/Thabor : nouvelles plaques en toutes orientations après 5 à 10 cm tombés dans la nuit.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    },
+    {
+     "type": "Neige dure sur couche molle",
+     "detail": "Neige dense ou dure qui surmonte une couche bien plus molle. Profondeur non précisée."
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares plaques de fond dans les pentes herbeuses sous 2500 m, tailles 1 à 2, à toute heure.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Médiocre. Croûte de regel en versants ensoleillés, neige cartonnée, poudre rare (nord en sortie de forêt, combes abritées). Crêtes décapées. Sous 2000 m, la neige s'humidifie sous le foehn.",
+   "enneigement": "Bon pour la saison. Skiable dès 1500-1600 m, épaisseur conséquente dès 1800 m.",
+   "hs": {
+    "nord": {
+     "1500": 20,
+     "2000": 60,
+     "2500": 100
+    },
+    "sud": {
+     "1500": 0,
+     "2000": 40,
+     "2500": 60
+    },
+    "approx": true
+   },
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "60 → 20 km/h",
+    "haut": "60 → 25 km/h",
+    "direction": "S (foehn), faiblissant"
+   },
+   "iso0": "2000 m, 1800 m le soir",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Temps maussade, quelques averses de neige, vent de sud à nouveau renforcé, cumul très faible."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_9.pdf"
+  },
+  {
+   "massif": "thabor",
+   "date": "2026-12-17",
+   "redige": "2026-12-16 16h",
+   "titre": "Instabilités résiduelles dans la neige ventée",
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2400,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques de neige ventée sur une vieille poudreuse sans cohésion, surtout au-dessus de 2400 m. Difficiles à déclencher pour un skieur seul, petites, parfois moyennes dans les couloirs d'altitude. Versants ouest peu concernés (fonte en surface le 15).",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2400
+    }
+   ],
+   "qualite": "Neige sur fond dur, croûte en adret.",
+   "enneigement": "Observations vers 2500 m : 44 cm au vallon du Chardonnet, 35 cm à la Nivôse du Galibier.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 25 km/h",
+    "haut": "40 à 45 km/h",
+    "direction": null
+   },
+   "iso0": "2600 m la nuit, 1800 m le soir",
+   "tendance": {
+    "date": "2026-12-18",
+    "risque": 2,
+    "texte": "Vent fort et un peu de neige, nouvelles instabilités possibles."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_13.pdf"
+  },
+  {
+   "massif": "thabor",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Instabilités de surface dans les versants froids d'altitude",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques en formation au-dessus de 2000-2200 m sous des chutes modérément ventées, souvent peu épaisses. Une plaque surchargée par le vent de sud peut partir seule. Tailles 1, rarement 2 en haute altitude.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "La neige fraîche ventée repose sur une vieille poudreuse à faible cohésion. Profondeur de cassure non chiffrée.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    }
+   ],
+   "qualite": "Neige sur fond dur (cartonnée ou durcie par le vent). Vieille poudreuse seulement dans les combes très abritées et en forêt. Croûte en adret.",
+   "enneigement": "Déficitaire sous 2200-2400 m, proche des normales au-dessus. Skiable en ubac dès 1600-1700 m, en adret dès 2100 m.",
+   "hs": {
+    "tout": {
+     "1500": 10,
+     "2000": 25,
+     "2500": 65
+    },
+    "approx": false
+   },
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "40 → 20 km/h",
+    "haut": "60 → 25 km/h",
+    "direction": "S"
+   },
+   "iso0": "1900 m, 1600 m le soir",
+   "neige_prevue": "Une dizaine de centimètres d'ici le soir",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Fortes chutes l'après-midi et en soirée, 20 à 30 cm possibles."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_13.pdf"
+  },
+  {
+   "massif": "oisans",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2000,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques dures résiduelles, difficiles à déclencher, en versants froids d'altitude. Nouvelles plaques au-dessus de 1800-2000 m, réactives au passage d'un skieur dans les zones d'accumulation.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 1800
+    },
+    {
+     "type": "Neige fraîche",
+     "detail": "Petits départs spontanés possibles en journée au-dessus de 1600-1800 m avec 10 à 15 cm de neige fraîche.",
+     "alt_min": 1600
+    },
+    {
+     "type": "Glissement",
+     "detail": "Possible en pente raide herbeuse."
+    }
+   ],
+   "qualite": "Neige ventée et croûtée sur les crêtes et en versants sud, ouest et est sous 2700 m. Combes d'altitude correctes à bonnes.",
+   "enneigement": "Correct à bon dans les combes d'altitude, déficitaire en moyenne montagne. Skiable vers 1500-1800 m avec précautions.",
+   "hs": {
+    "nord": {
+     "1500": 3,
+     "2000": 60,
+     "2500": 115
+    },
+    "sud": {
+     "1500": 0,
+     "2000": 25,
+     "2500": 75
+    },
+    "approx": true
+   },
+   "vent_prevu": {
+    "niveaux": [
+     "2500 m",
+     "3500 m"
+    ],
+    "bas": "5 à 10 km/h",
+    "haut": "50 → 30 km/h",
+    "direction": "S"
+   },
+   "iso0": "2200 m la nuit, 1700 m le soir",
+   "neige_prevue": "10 à 15 cm, pluie-neige vers 1400-1500 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Chutes de neige qui s'intensifient dans la journée."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_15.pdf"
+  },
+  {
+   "massif": "haute-tarentaise",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 17h",
+   "titre": "Du foehn sur une neige souvent déjà bien compacte en surface",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes, réactives, parfois en formation, plutôt en versant froid. Secteur Prariond / Aiguille Rousse : toutes orientations. Petites à moyennes.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    },
+    {
+     "type": "Neige dure sur couche molle",
+     "detail": "Neige dure en surface au-dessus d'une couche plus molle, détectable au bâton."
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares plaques de fond dans les pentes herbeuses sous 2500 m, tailles 1 à 2.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Médiocre. Croûte de regel en versants ensoleillés, neige cartonnée, crêtes décapées. Sous 1800 m, la neige s'humidifie sous le foehn.",
+   "enneigement": "Globalement très bon pour la saison. Skiable dès 1500-1600 m, épaisseur conséquente dès 1800 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2500 m",
+     "3500 m"
+    ],
+    "bas": "50 → 20 km/h",
+    "haut": "60 → 30 km/h",
+    "direction": "S à E (foehn)"
+   },
+   "iso0": "1800 à 2100 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Temps maussade, quelques averses, vent de sud qui se renforce, cumul très faible."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_6.pdf"
+  },
+  {
+   "massif": "vanoise",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 17h",
+   "titre": "Du foehn sur une neige souvent déjà bien compacte en surface",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes en formation, réactives, souvent en versant froid, près des crêtes comme en bas de pente. Secteur Femma / Méan Martin : toutes orientations.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ]
+    },
+    {
+     "type": "Neige dure sur couche molle",
+     "detail": "Neige dure ou cartonnée, parfois une neige molle sous une plaque dure."
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares plaques de fond dans les pentes herbeuses sous 2500 m.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Médiocre. Sous 1800-2000 m, la neige s'humidifie sous le foehn.",
+   "enneigement": "Bon pour la saison. Skiable dès 1500-1600 m, épaisseur conséquente dès 1800 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2500 m",
+     "3500 m"
+    ],
+    "bas": "70 → 20 km/h",
+    "haut": "70 → 35 km/h",
+    "direction": "S à SE (foehn)"
+   },
+   "iso0": "2100 m, 1800 m le soir",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Quelques averses, vent de sud qui se renforce, cumul très faible."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_10.pdf"
+  },
+  {
+   "massif": "haute-maurienne",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 17h",
+   "titre": "La lombarde souffle sur une neige souvent déjà durcie en surface",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques en formation, réactives et faciles à déclencher, partout où le vent dépose : crêtes, bas de pente, ruptures. Cassures généralement de 20 à 30 cm. Petites à moyennes.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares plaques de fond dans les pentes herbeuses sous 2500 m, tailles 1 à 2.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Médiocre, en légère amélioration vers la frontière.",
+   "enneigement": "Correct pour la saison. Skiable dès 1500-1600 m, épaisseur conséquente dès 1800 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2500 m",
+     "3500 m"
+    ],
+    "bas": "45-50 → 20 km/h",
+    "haut": "55-60 → 40 km/h",
+    "direction": "E à SE (lombarde)"
+   },
+   "iso0": "1800 m",
+   "neige_prevue": "Quelques flocons, jusqu'à 5 cm près de la frontière",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Reprise des chutes l'après-midi, cumuls modestes. Le vent de sud forme de nombreuses petites plaques."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_11.pdf"
+  },
+  {
+   "massif": "pays-basque",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Quelques centimètres de neige fraîche sur un manteau gelé",
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [],
+   "problemes": [],
+   "qualite": "Léger saupoudrage dès 1500-1600 m, sur sol nu en versant sud et sur une sous-couche gelée et dure au nord, très travaillée par le vent.",
+   "enneigement": "Déficitaire pour la saison, encore continu en versant nord dès 1600-1700 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "40 à 60 km/h",
+    "haut": "55 à 85 km/h",
+    "direction": null
+   },
+   "iso0": "1800 m",
+   "neige_prevue": "Faibles chutes sur les secteurs frontaliers le matin, averses l'après-midi",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 1,
+    "texte": "Vent et précipitations, surtout sous forme de pluie."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_64.pdf"
+  },
+  {
+   "massif": "aspe-ossau",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "N",
+    "NE",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes formées par le vent de sud-ouest près des crêtes et des ruptures de pente, déclenchables en altitude. Taille 2 possible.",
+     "orientations": [
+      "N",
+      "E"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Anciennes plaques sur grains anguleux, en voie de stabilisation, déclenchables par un skieur seul. Tailles 1 à 2.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2200
+    }
+   ],
+   "qualite": "Manteau dur au sud, et au nord sous 2000 m. Quelques centimètres de neige fraîche irrégulière près de la frontière, neige sèche dense et peu épaisse en nord d'altitude.",
+   "enneigement": "Déficitaire : dès 1700 m au nord, 2100 m au sud, vers 1600 m près de la frontière.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "30 à 45 km/h",
+    "haut": "45 à 60 km/h",
+    "direction": null
+   },
+   "iso0": "1800 m, 2200 m le soir",
+   "neige_prevue": "Faibles chutes le matin près de la frontière, averses l'après-midi",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Quelques nouvelles plaques possibles en altitude près de la frontière."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_65.pdf"
+  },
+  {
+   "massif": "haute-bigorre",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Couche fragile en nord d'altitude",
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "N",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Anciennes plaques sur grains anguleux, en voie de stabilisation, déclenchables localement par un skieur seul.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Nouvelles plaques sous vent de sud-ouest près des crêtes et des ruptures de pente. Taille 2 possible.",
+     "orientations": [
+      "N",
+      "E"
+     ]
+    }
+   ],
+   "qualite": "Manteau dur au sud et au nord sous 2000 m, neige sèche dense en nord d'altitude, quelques centimètres de neige fraîche inégale près de la frontière.",
+   "enneigement": "Déficitaire : dès 1700 m au nord, 2100 m au sud, vers 1600 m près de la frontière.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "25 à 35 km/h",
+    "haut": "35 à 45 km/h",
+    "direction": null
+   },
+   "iso0": "1900 m, 2300 m le soir",
+   "neige_prevue": "Faibles chutes le matin près de la frontière, averses l'après-midi",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Quelques nouvelles plaques en altitude près de la frontière."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_66.pdf"
+  },
+  {
+   "massif": "aure-louron",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "N",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Anciennes plaques sur grains anguleux, en voie de stabilisation, déclenchables par un skieur seul.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Nouvelles plaques sous vent de sud-ouest près de la frontière, des crêtes et des ruptures de pente.",
+     "orientations": [
+      "N",
+      "E"
+     ]
+    }
+   ],
+   "qualite": "Manteau dur en versant sud et sous 2000 m au nord, quelques centimètres de neige fraîche inégale près de la frontière.",
+   "enneigement": "Déficitaire : dès 1700 m au nord, 2100 m au sud, vers 1600 m près de la frontière.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "10 à 20 km/h",
+    "haut": "45 à 65 km/h",
+    "direction": null
+   },
+   "iso0": "1900 m, 2200 m le soir",
+   "neige_prevue": "Faibles chutes le matin près de la frontière",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Quelques nouvelles plaques en altitude près de la frontière."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_67.pdf"
+  },
+  {
+   "massif": "luchonnais",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Couche fragile en nord d'altitude",
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N",
+    "NE",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Anciennes plaques sur grains anguleux, déclenchables localement par un skieur seul. Tailles 1 à 2.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes sous vent de sud-ouest près de la frontière, des crêtes et des ruptures de pente. Taille 2 possible.",
+     "orientations": [
+      "N",
+      "NE",
+      "E"
+     ]
+    }
+   ],
+   "qualite": "Manteau dur au sud à toutes altitudes et au nord sous 2000 m, sous quelques centimètres de neige fraîche inégale près de la frontière.",
+   "enneigement": "Déficitaire : dès 1700 m au nord, 2100 m au sud, vers 1600 m près de la frontière.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 25 km/h",
+    "haut": "50 à 70 km/h",
+    "direction": null
+   },
+   "iso0": "1800 m, 2200 m le soir",
+   "neige_prevue": "Faibles chutes le matin près de la frontière, rares averses l'après-midi",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Quelques nouvelles plaques en altitude près de la frontière."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_68.pdf"
+  },
+  {
+   "massif": "couserans",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques à vent posées sur des grains anguleux (faces planes, gobelets), déclenchables par un skieur.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Grains anguleux et gobelets à la base d'un manteau très mince.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2200
+    }
+   ],
+   "qualite": "Saupoudrage ou quelques centimètres de neige fraîche au-dessus de 2000 m, manteau très mince, croûte de glace par endroits.",
+   "enneigement": "Modeste et très déficitaire pour la mi-décembre, accumulations surtout en versant nord.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 25 km/h",
+    "haut": "20 à 40 km/h",
+    "direction": null
+   },
+   "iso0": "1800 à 2200 m",
+   "neige_prevue": "Quelques flocons en journée",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Risque inchangé, faible cumul attendu."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_69.pdf"
+  },
+  {
+   "massif": "haute-ariege",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques posées sur des grains anguleux enfouis, faciles à déclencher au-dessus de 2300 m.",
+     "orientations": [
+      "NW",
+      "N"
+     ],
+     "alt_min": 2300
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Grains anguleux enfouis sous les plaques.",
+     "orientations": [
+      "NW",
+      "N"
+     ],
+     "alt_min": 2300
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Sous 2300 m, plaques en voie de stabilisation, déclenchement peu probable.",
+     "orientations": [
+      "NW",
+      "N"
+     ],
+     "alt_max": 2300
+    }
+   ],
+   "qualite": "Saupoudrage ou quelques centimètres de neige fraîche au-dessus de 2000 m, manteau très mince par endroits, croûte de glace possible.",
+   "enneigement": "Modeste et très déficitaire pour la mi-décembre, accumulations surtout en versant nord.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 25 km/h",
+    "haut": "25 à 45 km/h",
+    "direction": null
+   },
+   "iso0": "1900 m, 2100 m le soir",
+   "neige_prevue": "Quelques flocons l'après-midi",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Pas d'évolution prévue, faible cumul attendu."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_70.pdf"
+  },
+  {
+   "massif": "orlu-st-barthelemy",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2300,
+   "orientations": [
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques posées sur des grains anguleux enfouis au-dessus de 2300 m, déclenchables par un skieur.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2300
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Grains anguleux enfouis sous les plaques.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2300
+    }
+   ],
+   "qualite": "Saupoudrage à quelques centimètres au-dessus de 2000 m, manteau mince avec rochers et végétation visibles, croûte de glace par endroits.",
+   "enneigement": "Modeste et très déficitaire pour la mi-décembre, accumulations surtout en versant nord.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 km/h",
+    "haut": "40 à 70 km/h",
+    "direction": null
+   },
+   "iso0": "1900 m, 2100 m",
+   "neige_prevue": "Quelques flocons l'après-midi, pluie sous 1400 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Risque inchangé, faible cumul attendu."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_72.pdf"
+  },
+  {
+   "massif": "capcir-puymorens",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2300,
+   "orientations": [
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques posées sur des grains anguleux (faces planes, gobelets) au-dessus de 2300 m, déclenchables par un skieur.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2300
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Faces planes et gobelets sous les plaques.",
+     "orientations": [
+      "N"
+     ],
+     "alt_min": 2300
+    }
+   ],
+   "qualite": "Quelques centimètres de neige fraîche au-dessus de 2000 m, manteau mince avec rochers et végétation visibles, croûte de glace par endroits.",
+   "enneigement": "Modeste et très déficitaire pour la mi-décembre, accumulations surtout en versant nord.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 20 km/h",
+    "haut": "20 à 30 km/h",
+    "direction": null
+   },
+   "iso0": "2000 m",
+   "neige_prevue": "Faibles chutes",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Pas d'évolution prévue, faible cumul attendu."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_73.pdf"
+  },
+  {
+   "massif": "cerdagne-canigou",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Manteau neigeux encore très peu épais",
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [],
+   "problemes": [
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Fine couche de neige fraîche sur des grains anguleux dans les secteurs à l'ombre. Départs très peu probables."
+    }
+   ],
+   "qualite": "Quelques centimètres de neige fraîche au-dessus de 2000 m, souvent sur une vieille poudreuse ; ailleurs neige croûtée, dure ou verglacée.",
+   "enneigement": "Très maigre : un seul épisode neigeux significatif depuis le début de la saison. Débute vers 1800 m en forêt et à l'ombre.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 20 km/h",
+    "haut": "25 à 40 km/h",
+    "direction": null
+   },
+   "iso0": "1900 à 2100 m",
+   "neige_prevue": "Faibles chutes, 2 à 5 cm",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 1,
+    "texte": "Pas d'évolution prévue, faible cumul attendu."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_74.pdf"
+  },
+  {
+   "massif": "chablais",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Vent de sud-ouest fort, baisse des températures, nouvelles instabilités en altitude",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "N",
+    "NE",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Rares plaques, petites à moyennes, surtout en altitude.",
+     "orientations": [
+      "N",
+      "NE",
+      "E"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Glissements possibles sur pentes lisses ou herbeuses, en baisse avec le refroidissement."
+    }
+   ],
+   "qualite": "Croûte non portante à l'ouest et à l'est jusqu'en haute altitude, portante au sud, neige ventée en altitude au nord.",
+   "enneigement": "Normal, excédentaire au-dessus de 2100 m ; skis aux pieds dès 1300-1400 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "2500 m"
+    ],
+    "bas": "20 à 40 km/h",
+    "haut": "55 à 60 km/h",
+    "direction": "SW"
+   },
+   "iso0": "2400 m puis 1700 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Le vent persiste samedi, instabilités encore présentes."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_1.pdf"
+  },
+  {
+   "massif": "aravis",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Fort vent de sud-ouest, températures en baisse, nouvelles instabilités en altitude",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "SW",
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Rares plaques en altitude sous le vent de sud-ouest, petites à moyennes au nord.",
+     "orientations": [
+      "SW",
+      "N"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Glissements possibles sur pentes lisses ou herbeuses, en baisse avec le refroidissement."
+    }
+   ],
+   "qualite": "Croûte non portante à l'ouest et à l'est jusqu'en haute altitude, portante surtout au sud.",
+   "enneigement": "Normal, voire excédentaire au-dessus de 1800 m ; skis aux pieds dès 1300-1400 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "2500 m"
+    ],
+    "bas": "40 km/h",
+    "haut": "60 km/h",
+    "direction": "SW"
+   },
+   "iso0": "2300 m, 1700 m le soir",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Le vent continue, instabilités encore présentes samedi."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_2.pdf"
+  },
+  {
+   "massif": "mont-blanc",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Fort foehn, baisse des températures, nouvelles instabilités en altitude",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2800,
+   "orientations": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques de taille 1 à 2 sous le vent de sud-ouest à sud-est ; au-dessus de 2800 m, dans toutes les orientations.",
+     "orientations": [
+      "SE",
+      "S",
+      "SW"
+     ],
+     "alt_min": 2800
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Couche enfouie en ubac, peu sollicitable, mais qui peut faire partir une grande avalanche (taille 3) par effet domino.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2500
+    },
+    {
+     "type": "Glissement",
+     "detail": "Glissements possibles sur pentes lisses ou herbeuses, en baisse avec le refroidissement."
+    }
+   ],
+   "qualite": "Croûte non portante à l'ouest et à l'est jusqu'en haute altitude, portante au sud, neige dure ou cartonnée au nord.",
+   "enneigement": "Normal, voire excédentaire au-dessus de 2100 m ; sous-couche visible dès 1800 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "35 à 50 km/h",
+    "haut": "60 à 100 km/h",
+    "direction": "SW"
+   },
+   "iso0": "1800 à 2400 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Le vent se poursuit, instabilités toujours présentes samedi."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_3.pdf"
+  },
+  {
+   "massif": "bauges",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Vent de sud-ouest fort, baisse des températures et nouvelles instabilités en altitude",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "SE",
+    "S",
+    "SW",
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Rares petites plaques sous le vent de sud-ouest, en combe ou en pente nord.",
+     "orientations": [
+      "SE",
+      "S",
+      "SW",
+      "N"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Glissements possibles sur pentes lisses ou herbeuses, en baisse avec le refroidissement."
+    }
+   ],
+   "qualite": "Croûte non portante à l'ouest et à l'est, portante seulement au sud.",
+   "enneigement": "Déficitaire sous 1500 m, normal au-dessus ; skis aux pieds dès 1300-1400 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "30 à 40 km/h",
+    "haut": "40 à 60 km/h",
+    "direction": "SW"
+   },
+   "iso0": "1700 à 2300 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Le vent continue, rares plaques encore possibles."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_4.pdf",
+   "neige_prevue": "Quelques flocons en fin d'après-midi"
+  },
+  {
+   "massif": "beaufortain",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 17h",
+   "titre": "Du foehn sur une neige souvent déjà bien compacte en surface",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "N"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques récentes réactives mais petites, près des crêtes ou en bas de pente, surtout en versant froid.",
+     "orientations": [
+      "N"
+     ]
+    },
+    {
+     "type": "Glissement",
+     "detail": "Rares plaques de fond dans les pentes herbeuses sous 2500 m, tailles 1 à 2.",
+     "alt_max": 2500
+    }
+   ],
+   "qualite": "Médiocre : neige souvent dure, croûtée par le regel ou cartonnée par le vent.",
+   "enneigement": "Excédentaire, plus d'un mètre dès 2000 m, sauf à basse altitude.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 60 km/h",
+    "haut": "40 à 60 km/h",
+    "direction": "S"
+   },
+   "iso0": "1800 à 2300 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Temps maussade, vent de sud qui se renforce, cumul très faible."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_5.pdf",
+   "neige_prevue": "Quelques flocons le soir"
+  },
+  {
+   "massif": "chartreuse",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Rares plaques en altitude, nouvelles plaques possibles en fin de journée."
+    },
+    {
+     "type": "Neige humide",
+     "detail": "Rares petites coulées humides."
+    },
+    {
+     "type": "Glissement",
+     "detail": "Très rare reptation en pente raide herbeuse ou sur dalle."
+    }
+   ],
+   "qualite": "Neige humide souvent croûtée le matin, congères et zones dégarnies ou glacées vers les sommets.",
+   "enneigement": "Faible pour la saison, crêtes dégarnies, ski limité en versant sud.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "1500 m",
+     "2000 m"
+    ],
+    "bas": "40 à 55 km/h",
+    "haut": "40 à 60 km/h",
+    "direction": null
+   },
+   "iso0": "1800 à 2300 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Nouvelles chutes samedi, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_7.pdf",
+   "neige_prevue": "Faibles précipitations, neige au-dessus de 1400-1500 m"
+  },
+  {
+   "massif": "belledonne",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques dures résiduelles en nord d'altitude, nouvelles plaques possibles sous le vent de sud.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2200
+    },
+    {
+     "type": "Neige fraîche",
+     "detail": "Fine couche de neige fraîche, petits départs possibles en fin de journée.",
+     "alt_min": 1600
+    },
+    {
+     "type": "Glissement",
+     "detail": "Possible en pente raide herbeuse."
+    }
+   ],
+   "qualite": "Neige soufflée vers les crêtes, congères et zones dégarnies, croûtée en adret et à l'ouest et l'est sous 2700 m.",
+   "enneigement": "Correct à bon dans les combes d'altitude, déficitaire en moyenne montagne.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "20 à 50 km/h",
+    "haut": "45 à 70 km/h",
+    "direction": "S"
+   },
+   "iso0": "1800 à 2300 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Chutes qui s'intensifient samedi, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_8.pdf",
+   "neige_prevue": "3 à 5 cm, localement 10 cm au-dessus de 1400-1500 m"
+  },
+  {
+   "massif": "grandes-rousses",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": null,
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques dures résiduelles et nouvelles plaques sous le vent de sud, réactives au passage d'un skieur.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 1800
+    },
+    {
+     "type": "Neige fraîche",
+     "detail": "Petites avalanches de neige fraîche possibles en journée.",
+     "alt_min": 1600
+    },
+    {
+     "type": "Glissement",
+     "detail": "Possible en pente raide herbeuse."
+    }
+   ],
+   "qualite": "Neige soufflée ou croûtée vers les crêtes et en adret, congères et zones dégarnies.",
+   "enneigement": "Correct à bon dans les combes d'altitude, déficitaire en moyenne montagne.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 25 km/h",
+    "haut": "35 à 55 km/h",
+    "direction": "S"
+   },
+   "iso0": "1800 à 2200 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Chutes qui s'intensifient samedi, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_12.pdf",
+   "neige_prevue": "5 à 10 cm au-dessus de 1400-1500 m"
+  },
+  {
+   "massif": "vercors",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Situation avalancheuse plutôt stable",
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Rares déclenchements en altitude, nouvelles plaques possibles en fin de journée."
+    },
+    {
+     "type": "Neige humide",
+     "detail": "Rares petites coulées humides, reptation très rare."
+    }
+   ],
+   "qualite": "Neige humide souvent croûtée le matin, congères et zones dégarnies ou glacées vers les sommets.",
+   "enneigement": "Faible pour la saison, crêtes dégarnies, ski limité en versant sud.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "1500 m",
+     "2000 m"
+    ],
+    "bas": "5 à 10 km/h",
+    "haut": "40 à 55 km/h",
+    "direction": null
+   },
+   "iso0": "1700 à 2200 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Nouvelles chutes, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_14.pdf",
+   "neige_prevue": "Faibles précipitations, neige au-dessus de 1400-1500 m"
+  },
+  {
+   "massif": "pelvoux",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Nouvelles instabilités dans les versants froids d'altitude",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques faciles à déclencher posées sur une vieille poudreuse fragile, surtout au nord. Taille 2.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Vieille poudreuse sans cohésion sous la neige fraîche ventée.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Neige fraîche",
+     "detail": "Petites avalanches spontanées possibles en pente raide pendant les chutes."
+    }
+   ],
+   "qualite": "10 à 20 cm de neige fraîche dès 1800 m sur un fond dur, vieille poudreuse dans les combes abritées, croûte en adret.",
+   "enneigement": "Déficitaire sous 2200-2400 m, normal ou excédentaire au-dessus.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "40 → 20 km/h",
+    "haut": "60 → 40 km/h",
+    "direction": "S"
+   },
+   "iso0": "1600 à 1900 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 4,
+    "texte": "Fortes chutes samedi après-midi et soir, 30 à 50 cm possibles en altitude."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_16.pdf",
+   "neige_prevue": "10 à 20 cm d'ici le soir"
+  },
+  {
+   "massif": "queyras",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Instabilités de surface dans les versants froids d'altitude",
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2100,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques peu épaisses mais faciles à déclencher sur une vieille poudreuse fragile, surtout au nord.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Vieille poudreuse peu cohésive sous la neige fraîche.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "Déficitaire, surtout en basse altitude et à l'est.",
+   "enneigement": "Skiable vers 1700-1800 m côté Briançonnais, 2000 m à l'est, 2200-2400 m en adret.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "20 à 40 km/h",
+    "haut": "45 à 60 km/h",
+    "direction": "S"
+   },
+   "iso0": "1600 à 2000 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Fortes chutes samedi après-midi, 20 à 30 cm possibles."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_17.pdf",
+   "neige_prevue": "Une dizaine de cm d'ici le soir"
+  },
+  {
+   "massif": "devoluy",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Instabilités de surface dans les versants froids d'altitude",
+   "risque": 2,
+   "risque_bas": 1,
+   "alt_limite": 2100,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Neige fraîche ventée sur vieille poudreuse peu cohésive : plaques peu épaisses mais faciles à déclencher, surtout au nord.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Vieille poudreuse peu cohésive sous les plaques.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "Peu de neige sur fond dur, poudreuse surtout en combes abritées ou en forêt.",
+   "enneigement": "Déficitaire sous 2200-2400 m, proche de la normale au-dessus.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "25 à 55 km/h",
+    "haut": "35 à 70 km/h",
+    "direction": "S"
+   },
+   "iso0": "1600 à 1900 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Fortes chutes samedi après-midi, 20 à 30 cm possibles en altitude."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_18.pdf",
+   "neige_prevue": "Environ 10 cm d'ici le soir"
+  },
+  {
+   "massif": "champsaur",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Nouvelles instabilités dans les versants froids d'altitude",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2200,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Neige fraîche ventée sur vieille poudreuse peu cohésive : plaques parfois épaisses, faciles à déclencher. Taille 2.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Vieille poudreuse peu cohésive sous les plaques.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Neige fraîche",
+     "detail": "Avalanches spontanées petites à moyennes en pente raide pendant les chutes."
+    }
+   ],
+   "qualite": "Déficitaire sous 2200-2400 m, proche de la normale au-dessus.",
+   "enneigement": "Chaussable vers 1500-1600 m, skiable en ubac dès 1800-1900 m, en adret vers 2200 m.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "20 à 40 km/h",
+    "haut": "30 à 65 km/h",
+    "direction": "S"
+   },
+   "iso0": "1600 à 1900 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 4,
+    "texte": "Fortes chutes samedi après-midi, 30 à 50 cm possibles en altitude."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_19.pdf",
+   "neige_prevue": "10 à 20 cm d'ici le soir"
+  },
+  {
+   "massif": "embrunais-parpaillon",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Instabilités résiduelles dans la neige ventée",
+   "risque": 2,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "NW",
+    "N",
+    "NE",
+    "S"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques peu épaisses mais faciles à déclencher sur une couche fragile, sous des chutes modérément ventées.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Vieille neige peu cohésive sous les plaques.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaque surchargée par le vent de sud pouvant partir seule.",
+     "orientations": [
+      "S"
+     ]
+    }
+   ],
+   "qualite": "Un peu de neige sur fond dur, rarement de la vieille poudreuse, croûte en adret.",
+   "enneigement": "Déficitaire surtout en basse altitude, proche de la normale en haute altitude.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "15 à 40 km/h",
+    "haut": "35 à 60 km/h",
+    "direction": "S"
+   },
+   "iso0": "1600 à 2000 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 3,
+    "texte": "Fortes chutes samedi après-midi, 20 à 30 cm possibles en altitude."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_20.pdf",
+   "neige_prevue": "Une dizaine de cm d'ici le soir"
+  },
+  {
+   "massif": "ubaye",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Instabilité marquée dans la neige fraîche ou ventée",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2000,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques faciles à déclencher en ubac dès 2000 m, taille 2 possible côté Alpes-Maritimes.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Neige ancienne sans cohésion sous la neige récente, notamment vers Bayasse, Bonette, Lauzanier.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "Neige fraîche sur un vieux manteau durci ou croûté en adret, et sur une neige ancienne peu cohésive en ubac.",
+   "enneigement": "Plutôt déficitaire ; 55 cm mesurés à Restefond (2550 m).",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "20 à 35 km/h",
+    "haut": "35 à 50 km/h",
+    "direction": "S"
+   },
+   "iso0": "1700 à 1800 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 4,
+    "texte": "Risque marqué samedi, puis hausse en fin de journée et la nuit avec de fortes chutes ventées."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_21.pdf",
+   "neige_prevue": "5 à 10 cm la nuit, jusqu'à 20 cm en journée"
+  },
+  {
+   "massif": "haut-var-haut-verdon",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Manteau neigeux très instable dans les pentes ombragées",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2000,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques de neige fraîche ventée très faciles à déclencher en ubac. Taille 2 sur le Haut-Var.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Instabilités plus petites et moins faciles à déclencher en adret et à basse altitude.",
+     "orientations": [
+      "SE",
+      "S",
+      "SW"
+     ],
+     "alt_max": 2000
+    }
+   ],
+   "qualite": "Déficitaire, surtout en adret et à basse altitude ; les chutes en cours vont nettement l'améliorer.",
+   "enneigement": "Trop peu de neige pour skier sans toucher de cailloux ; possible avec précaution vers 1400-1600 m sur pistes forestières.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "20 à 40 km/h",
+    "haut": "35 à 60 km/h",
+    "direction": "S"
+   },
+   "iso0": "1700 à 1800 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 4,
+    "texte": "Risque marqué samedi, puis hausse en fin d'après-midi et la nuit avec de fortes chutes ventées."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_22.pdf",
+   "neige_prevue": "10 à 20 cm la nuit et le matin (20 à 30 cm sur le Haut-Var), puis 10 à 15 cm le soir"
+  },
+  {
+   "massif": "mercantour",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 16h",
+   "titre": "Manteau très instable dans les pentes ombragées",
+   "risque": 3,
+   "risque_bas": 2,
+   "alt_limite": 2000,
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques de neige fraîche ventée très faciles à déclencher sur une couche ancienne sans cohésion ; départs spontanés et déclenchements à distance possibles. Taille 2.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Couche fragile persistante",
+     "detail": "Couche ancienne sans cohésion sous la neige fraîche.",
+     "orientations": [
+      "NW",
+      "N",
+      "NE"
+     ],
+     "alt_min": 2000
+    },
+    {
+     "type": "Plaques à vent",
+     "detail": "Quelques plaques plus localisées en adret ou à basse altitude.",
+     "orientations": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W"
+     ],
+     "alt_max": 2000
+    }
+   ],
+   "qualite": "Déficitaire à très déficitaire, nettement amélioré par les chutes qui commencent.",
+   "enneigement": "23 cm à Isola 2000, 20 cm à la Nivôse (2430 m).",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "2000 m",
+     "3000 m"
+    ],
+    "bas": "25 à 30 km/h",
+    "haut": "40 à 60 km/h",
+    "direction": "S"
+   },
+   "iso0": "1700 à 1800 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 4,
+    "texte": "Risque marqué samedi, puis hausse en fin d'après-midi et la nuit avec de fortes chutes ventées."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_23.pdf",
+   "neige_prevue": "20 à 30 cm la nuit et le matin, puis 15 à 20 cm le soir"
+  },
+  {
+   "massif": "cinto-rotondo",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 15h",
+   "titre": "Très rares plaques en altitude",
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "N",
+    "NE",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Très rares petites plaques dans les zones d'accumulation au-dessus de 2000 m.",
+     "orientations": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "Manteau très mince, rochers et végétation souvent visibles, surfaces glacées sur les crêtes et à l'ombre.",
+   "enneigement": "Très déficitaire : premières traces vers 1500-1700 m au nord, 1800-2000 m au sud.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "1500 m",
+     "3000 m"
+    ],
+    "bas": "30 à 40 km/h",
+    "haut": "70 à 80 km/h",
+    "direction": null
+   },
+   "iso0": "1600 à 2000 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Retour de la neige samedi (10-15 cm en moyenne montagne) avec vent fort, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_40.pdf",
+   "neige_prevue": "Quelques centimètres"
+  },
+  {
+   "massif": "renoso-incudine",
+   "date": "2026-12-18",
+   "redige": "2026-12-17 15h",
+   "titre": "Très rares plaques en altitude",
+   "risque": 1,
+   "risque_bas": null,
+   "alt_limite": null,
+   "orientations": [
+    "N",
+    "NE",
+    "E"
+   ],
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Très rares petites plaques en versant froid au-dessus de 2000 m.",
+     "orientations": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "Croûte en pente sud à basse altitude, neige durcie par le vent ailleurs, nombreuses surfaces glacées.",
+   "enneigement": "Très déficitaire, rochers souvent visibles ; premières neiges vers 1500-1700 m au nord, 1800-2000 m au sud.",
+   "hs": null,
+   "vent_prevu": {
+    "niveaux": [
+     "bas",
+     "haut"
+    ],
+    "bas": "60 à 70 km/h",
+    "haut": "70 à 80 km/h",
+    "direction": null
+   },
+   "iso0": "1600 à 2100 m",
+   "tendance": {
+    "date": "2026-12-19",
+    "risque": 2,
+    "texte": "Retour de la neige samedi (10-20 cm en moyenne montagne) avec vent fort, risque en hausse."
+   },
+   "source": "https://skitour.fr/neige/bulletin_avalanche_41.pdf",
+   "neige_prevue": "0 à 10 cm"
+  }
+ ],
+ "vent": {
+  "maurienne": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     35,
+     80,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     25,
+     55,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-14",
+     25,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     20,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-17",
+     60,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "thabor": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     50,
+     75,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     40,
+     60,
+     null
+    ],
+    [
+     "2026-12-13",
+     45,
+     70,
+     null
+    ],
+    [
+     "2026-12-14",
+     40,
+     70,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     45,
+     null
+    ],
+    [
+     "2026-12-17",
+     35,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "oisans": {
+   "niveaux": [
+    "2500 m",
+    "3500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     65,
+     85,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-13",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-14",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-15",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-16",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-17",
+     25,
+     45,
+     "S"
+    ]
+   ]
+  },
+  "haute-tarentaise": {
+   "niveaux": [
+    "2500 m",
+    "3500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     45,
+     70,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-13",
+     40,
+     55,
+     null
+    ],
+    [
+     "2026-12-14",
+     40,
+     55,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     20,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-17",
+     45,
+     55,
+     "S"
+    ]
+   ]
+  },
+  "vanoise": {
+   "niveaux": [
+    "2500 m",
+    "3500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     70,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-13",
+     40,
+     55,
+     null
+    ],
+    [
+     "2026-12-14",
+     40,
+     55,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     20,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-17",
+     70,
+     70,
+     "S"
+    ]
+   ]
+  },
+  "haute-maurienne": {
+   "niveaux": [
+    "2500 m",
+    "3500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     60,
+     80,
+     "NW"
+    ],
+    [
+     "2026-12-12",
+     45,
+     60,
+     null
+    ],
+    [
+     "2026-12-13",
+     55,
+     70,
+     null
+    ],
+    [
+     "2026-12-14",
+     65,
+     80,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-17",
+     40,
+     50,
+     "E"
+    ]
+   ]
+  },
+  "pays-basque": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-14",
+     15,
+     25,
+     null
+    ],
+    [
+     "2026-12-15",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-16",
+     50,
+     70,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     40,
+     null
+    ]
+   ]
+  },
+  "aspe-ossau": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     30,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     55,
+     null
+    ],
+    [
+     "2026-12-13",
+     10,
+     15,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     15,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     45,
+     null
+    ],
+    [
+     "2026-12-16",
+     50,
+     100,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     25,
+     55,
+     null
+    ]
+   ]
+  },
+  "haute-bigorre": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     55,
+     null
+    ],
+    [
+     "2026-12-13",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     45,
+     null
+    ],
+    [
+     "2026-12-16",
+     60,
+     100,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     35,
+     55,
+     null
+    ]
+   ]
+  },
+  "aure-louron": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     30,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     55,
+     null
+    ],
+    [
+     "2026-12-13",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     5,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     45,
+     null
+    ],
+    [
+     "2026-12-16",
+     50,
+     100,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     25,
+     55,
+     null
+    ]
+   ]
+  },
+  "luchonnais": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     55,
+     null
+    ],
+    [
+     "2026-12-13",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     45,
+     null
+    ],
+    [
+     "2026-12-16",
+     60,
+     100,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     35,
+     55,
+     null
+    ]
+   ]
+  },
+  "couserans": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     45,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     40,
+     55,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     40,
+     70,
+     null
+    ]
+   ]
+  },
+  "haute-ariege": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     20,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     50,
+     55,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     50,
+     65,
+     null
+    ]
+   ]
+  },
+  "orlu-st-barthelemy": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     45,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     25,
+     40,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     35,
+     45,
+     null
+    ]
+   ]
+  },
+  "capcir-puymorens": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     65,
+     95,
+     null
+    ],
+    [
+     "2026-12-12",
+     50,
+     70,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     20,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     30,
+     35,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     35,
+     60,
+     null
+    ]
+   ]
+  },
+  "cerdagne-canigou": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     65,
+     95,
+     null
+    ],
+    [
+     "2026-12-12",
+     50,
+     70,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     36,
+     null
+    ],
+    [
+     "2026-12-14",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     25,
+     45,
+     "SW"
+    ],
+    [
+     "2026-12-17",
+     40,
+     65,
+     null
+    ]
+   ]
+  },
+  "chablais": {
+   "niveaux": [
+    "2000 m",
+    "2500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     65,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     25,
+     null
+    ],
+    [
+     "2026-12-13",
+     40,
+     50,
+     null
+    ],
+    [
+     "2026-12-14",
+     25,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     25,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     30,
+     55,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     40,
+     "SW"
+    ]
+   ]
+  },
+  "aravis": {
+   "niveaux": [
+    "2000 m",
+    "2500 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     65,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     30,
+     null
+    ],
+    [
+     "2026-12-13",
+     25,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     35,
+     45,
+     null
+    ],
+    [
+     "2026-12-15",
+     30,
+     35,
+     null
+    ],
+    [
+     "2026-12-16",
+     30,
+     55,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     50,
+     "SW"
+    ]
+   ]
+  },
+  "mont-blanc": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     100,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     80,
+     null
+    ],
+    [
+     "2026-12-13",
+     25,
+     90,
+     null
+    ],
+    [
+     "2026-12-14",
+     30,
+     90,
+     null
+    ],
+    [
+     "2026-12-15",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-16",
+     40,
+     100,
+     null
+    ],
+    [
+     "2026-12-17",
+     40,
+     95,
+     "SW"
+    ]
+   ]
+  },
+  "bauges": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     25,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-14",
+     35,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     20,
+     30,
+     null
+    ],
+    [
+     "2026-12-17",
+     20,
+     40,
+     "SW"
+    ]
+   ]
+  },
+  "beaufortain": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     30,
+     65,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     35,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-14",
+     25,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     5,
+     20,
+     null
+    ],
+    [
+     "2026-12-16",
+     10,
+     35,
+     null
+    ],
+    [
+     "2026-12-17",
+     60,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "chartreuse": {
+   "niveaux": [
+    "1500 m",
+    "2000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     50,
+     65,
+     null
+    ],
+    [
+     "2026-12-12",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-13",
+     35,
+     50,
+     null
+    ],
+    [
+     "2026-12-14",
+     40,
+     55,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     35,
+     null
+    ],
+    [
+     "2026-12-16",
+     50,
+     60,
+     null
+    ],
+    [
+     "2026-12-17",
+     55,
+     55,
+     "S"
+    ]
+   ]
+  },
+  "belledonne": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     60,
+     75,
+     null
+    ],
+    [
+     "2026-12-12",
+     50,
+     60,
+     null
+    ],
+    [
+     "2026-12-13",
+     45,
+     60,
+     null
+    ],
+    [
+     "2026-12-14",
+     50,
+     70,
+     null
+    ],
+    [
+     "2026-12-15",
+     20,
+     50,
+     null
+    ],
+    [
+     "2026-12-16",
+     40,
+     60,
+     null
+    ],
+    [
+     "2026-12-17",
+     45,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "grandes-rousses": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     60,
+     75,
+     null
+    ],
+    [
+     "2026-12-12",
+     50,
+     60,
+     null
+    ],
+    [
+     "2026-12-13",
+     40,
+     65,
+     null
+    ],
+    [
+     "2026-12-14",
+     45,
+     70,
+     null
+    ],
+    [
+     "2026-12-15",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-16",
+     25,
+     45,
+     null
+    ],
+    [
+     "2026-12-17",
+     25,
+     50,
+     "S"
+    ]
+   ]
+  },
+  "vercors": {
+   "niveaux": [
+    "1500 m",
+    "2000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     50,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-13",
+     60,
+     65,
+     null
+    ],
+    [
+     "2026-12-14",
+     70,
+     75,
+     null
+    ],
+    [
+     "2026-12-15",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-16",
+     45,
+     60,
+     null
+    ],
+    [
+     "2026-12-17",
+     15,
+     65,
+     "S"
+    ]
+   ]
+  },
+  "pelvoux": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     60,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     35,
+     45,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     60,
+     null
+    ],
+    [
+     "2026-12-14",
+     30,
+     60,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     5,
+     40,
+     null
+    ],
+    [
+     "2026-12-17",
+     35,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "queyras": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     75,
+     null
+    ],
+    [
+     "2026-12-12",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     60,
+     null
+    ],
+    [
+     "2026-12-14",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-15",
+     5,
+     15,
+     null
+    ],
+    [
+     "2026-12-16",
+     10,
+     45,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     45,
+     "S"
+    ]
+   ]
+  },
+  "devoluy": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-12",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-13",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-14",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-15",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-16",
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-12-17",
+     null,
+     null,
+     "S"
+    ]
+   ],
+   "note": "Tableau du bulletin illisible ce jour"
+  },
+  "champsaur": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     65,
+     70,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     20,
+     45,
+     null
+    ],
+    [
+     "2026-12-14",
+     25,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     5,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     5,
+     40,
+     null
+    ],
+    [
+     "2026-12-17",
+     40,
+     65,
+     "S"
+    ]
+   ]
+  },
+  "embrunais-parpaillon": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     35,
+     65,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-14",
+     20,
+     50,
+     null
+    ],
+    [
+     "2026-12-15",
+     5,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     55,
+     "S"
+    ]
+   ]
+  },
+  "ubaye": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     40,
+     70,
+     null
+    ],
+    [
+     "2026-12-12",
+     25,
+     45,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-14",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-17",
+     35,
+     50,
+     "S"
+    ]
+   ]
+  },
+  "haut-var-haut-verdon": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     50,
+     70,
+     null
+    ],
+    [
+     "2026-12-12",
+     35,
+     50,
+     null
+    ],
+    [
+     "2026-12-13",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-14",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     20,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-17",
+     35,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "mercantour": {
+   "niveaux": [
+    "2000 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     30,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     20,
+     45,
+     null
+    ],
+    [
+     "2026-12-13",
+     25,
+     35,
+     null
+    ],
+    [
+     "2026-12-14",
+     25,
+     35,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     25,
+     null
+    ],
+    [
+     "2026-12-16",
+     20,
+     40,
+     null
+    ],
+    [
+     "2026-12-17",
+     30,
+     60,
+     "S"
+    ]
+   ]
+  },
+  "cinto-rotondo": {
+   "niveaux": [
+    "1500 m",
+    "3000 m"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     50,
+     80,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-14",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     15,
+     30,
+     null
+    ],
+    [
+     "2026-12-17",
+     40,
+     40,
+     null
+    ]
+   ]
+  },
+  "renoso-incudine": {
+   "niveaux": [
+    "bas",
+    "haut"
+   ],
+   "jours": [
+    [
+     "2026-12-11",
+     55,
+     60,
+     null
+    ],
+    [
+     "2026-12-12",
+     15,
+     40,
+     null
+    ],
+    [
+     "2026-12-13",
+     30,
+     50,
+     null
+    ],
+    [
+     "2026-12-14",
+     30,
+     40,
+     null
+    ],
+    [
+     "2026-12-15",
+     10,
+     30,
+     null
+    ],
+    [
+     "2026-12-16",
+     20,
+     25,
+     null
+    ],
+    [
+     "2026-12-17",
+     40,
+     40,
+     null
+    ]
+   ]
+  }
+ },
+ "neige7j": {
+  "maurienne": {
+   "cumul": 8,
+   "note": "≈ 5 cm puis 3 cm à 1800 m (11-13 déc.), puis rien"
+  },
+  "thabor": {
+   "cumul": 1,
+   "note": "≈ 1 cm à 1800 m ; hauteur à 2500 m stable vers 70 cm puis 65 cm"
+  },
+  "oisans": {
+   "cumul": null,
+   "note": "Faibles chutes, épisode un peu plus marqué vers le 14-15"
+  },
+  "haute-tarentaise": {
+   "cumul": 6,
+   "note": "≈ 3 + 3 cm à 1800 m (11-13 déc.)"
+  },
+  "vanoise": {
+   "cumul": 9,
+   "note": "≈ 5 + 4 cm à 1800 m (11-13 déc.)"
+  },
+  "haute-maurienne": {
+   "cumul": 2,
+   "note": "≈ 1 + 1 cm à 1800 m"
+  },
+  "pays-basque": {
+   "cumul": 3,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "aspe-ossau": {
+   "cumul": 3,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "haute-bigorre": {
+   "cumul": 5,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "aure-louron": {
+   "cumul": 3,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "luchonnais": {
+   "cumul": 3,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "couserans": {
+   "cumul": 5,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "haute-ariege": {
+   "cumul": 5,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "orlu-st-barthelemy": {
+   "cumul": 5,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "capcir-puymorens": {
+   "cumul": 5,
+   "note": "Total sur 7 jours d'après le bulletin"
+  },
+  "cerdagne-canigou": {
+   "cumul": null,
+   "note": "Faibles quantités, non chiffrées"
+  },
+  "chablais": {
+   "cumul": 15,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "aravis": {
+   "cumul": 17,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "mont-blanc": {
+   "cumul": 10,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "bauges": {
+   "cumul": 13,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "beaufortain": {
+   "cumul": 13,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "chartreuse": {
+   "cumul": 8,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "belledonne": {
+   "cumul": 10,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "grandes-rousses": {
+   "cumul": 5,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "vercors": {
+   "cumul": 15,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "pelvoux": {
+   "cumul": null,
+   "note": "Non chiffré"
+  },
+  "queyras": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "devoluy": {
+   "cumul": 2,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "champsaur": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "embrunais-parpaillon": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "ubaye": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "haut-var-haut-verdon": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "mercantour": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "cinto-rotondo": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  },
+  "renoso-incudine": {
+   "cumul": 0,
+   "note": "Total sur 7 jours à 1800 m d'après le bulletin"
+  }
+ },
+ "couches": [
+  {
+   "id": "cf-debut-dec",
+   "nom": "Grains anguleux de début décembre",
+   "type": "Couche fragile persistante (grains anguleux, faces planes)",
+   "formation": "Anticyclone de début décembre (jusqu'au 8 environ) : beau temps et froid en altitude, manteau mince qui se transforme en versants ombragés.",
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "altitudes": "Altitudes moyennes et hautes, versants froids",
+   "massifs": [
+    "maurienne",
+    "thabor",
+    "haute-maurienne",
+    "mont-blanc"
+   ],
+   "statut": "active",
+   "suivi": [
+    {
+     "date": "2026-12-17",
+     "profondeur": "faiblement enfouie",
+     "cm": [
+      20,
+      40
+     ],
+     "note": "BERA Maurienne : déclenchable par un skieur, avalanches de taille 2. Piémont : couches à faces planes en versants ombragés."
+    },
+    {
+     "date": "2026-12-18",
+     "profondeur": "cassures de 20 à 30 cm",
+     "cm": [
+      20,
+      30
+     ],
+     "note": "BERA Thabor : neige ventée sur couche fragile persistante. Piémont : la vieille neige à faces planes peut donner des avalanches moyennes le long de la frontière française."
+    },
+    {
+     "date": "2026-12-18",
+     "profondeur": "enfouie en ubac (Mont-Blanc)",
+     "cm": [
+      30,
+      80
+     ],
+     "note": "BERA Mont-Blanc : couche enfouie en ubac au-dessus de 2500 m, peu sollicitable mais capable de faire partir une grande avalanche."
+    }
+   ],
+   "a_surveiller": "Les 10 à 30 cm attendus les 18 et 19 vont la surcharger sans l'enfouir assez profond : c'est le scénario qui fait monter le risque. Loin du mètre de recouvrement.",
+   "region": "alpes"
+  },
+  {
+   "id": "cf-croute-15",
+   "nom": "Croûte de regel du 15-16 décembre",
+   "type": "Croûte (futur plan de glissement)",
+   "formation": "Poussée anticyclonique très douce du 14 au 16 : fonte en surface (Thabor : versants ouest fondus le 15) puis regel.",
+   "orientations": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W"
+   ],
+   "altitudes": "Adrets jusqu'en haute altitude, toutes orientations à basse et moyenne altitude",
+   "massifs": [
+    "maurienne",
+    "thabor",
+    "oisans",
+    "haute-tarentaise",
+    "vanoise",
+    "haute-maurienne"
+   ],
+   "statut": "en surface",
+   "suivi": [
+    {
+     "date": "2026-12-18",
+     "profondeur": "en surface",
+     "cm": [
+      0,
+      0
+     ],
+     "note": "Croûte de regel en versants ensoleillés dans tous les bulletins."
+    }
+   ],
+   "a_surveiller": "Une fois recouverte par la neige du 18-19, la neige fraîche peut mal y adhérer : surveiller les plaques sur croûte en adret.",
+   "region": "alpes"
+  },
+  {
+   "id": "cf-foehn-17",
+   "nom": "Plaques dures du foehn sur neige molle",
+   "type": "Plaque dure sur couche plus molle",
+   "formation": "Vent de sud (foehn, lombarde) les 17 et 18 sur une neige déjà compacte.",
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "altitudes": "Près des crêtes, ruptures de pente, bas de pente",
+   "massifs": [
+    "maurienne",
+    "haute-tarentaise",
+    "vanoise",
+    "haute-maurienne"
+   ],
+   "statut": "active",
+   "suivi": [
+    {
+     "date": "2026-12-18",
+     "profondeur": "proche de la surface",
+     "cm": [
+      0,
+      30
+     ],
+     "note": "BERA Maurienne, Haute-Tarentaise, Vanoise : neige dure sur couche plus molle, détectable au bâton."
+    }
+   ],
+   "a_surveiller": "Typique de déclenchements à distance par un skieur. Test simple : le bâton s'enfonce brusquement sous la croûte.",
+   "region": "alpes"
+  },
+  {
+   "id": "cf-pyr-grains",
+   "region": "pyrenees",
+   "nom": "Grains anguleux d'un manteau très mince",
+   "type": "Couche fragile persistante (grains anguleux, faces planes, gobelets)",
+   "formation": "Début de saison très peu enneigé : la mince couche de neige se transforme en grains sans cohésion, surtout en versant nord.",
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "altitudes": "Surtout au-dessus de 2200-2300 m en versant nord",
+   "massifs": [
+    "aspe-ossau",
+    "haute-bigorre",
+    "aure-louron",
+    "luchonnais",
+    "couserans",
+    "haute-ariege",
+    "orlu-st-barthelemy",
+    "capcir-puymorens",
+    "cerdagne-canigou"
+   ],
+   "statut": "active",
+   "suivi": [
+    {
+     "date": "2026-12-18",
+     "profondeur": "faiblement enfouie sous les plaques à vent",
+     "cm": [
+      5,
+      30
+     ],
+     "note": "Citée par 9 bulletins sur 10. Couserans, Haute-Ariège, Orlu, Capcir : plaques posées dessus, déclenchables par un skieur. Aran : 20 à 30 cm sur cette vieille neige en versants ombragés."
+    }
+   ],
+   "a_surveiller": "Toute nouvelle chute ou épisode de vent va la surcharger. Avec un manteau aussi mince, elle reste proche de la surface : on est très loin du mètre de recouvrement."
+  },
+  {
+   "id": "cf-sud-poudreuse",
+   "region": "alpes-sud",
+   "nom": "Vieille poudreuse sans cohésion des ubacs",
+   "type": "Couche fragile persistante (vieille neige peu cohésive)",
+   "formation": "Manteau mince resté froid en ubac pendant le beau temps de début décembre : la neige a perdu sa cohésion.",
+   "orientations": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "altitudes": "Au-dessus de 2000 m en ubac",
+   "massifs": [
+    "pelvoux",
+    "queyras",
+    "devoluy",
+    "champsaur",
+    "embrunais-parpaillon",
+    "ubaye",
+    "haut-var-haut-verdon",
+    "mercantour"
+   ],
+   "statut": "active",
+   "suivi": [
+    {
+     "date": "2026-12-18",
+     "profondeur": "sous 10 à 20 cm de neige fraîche ventée",
+     "cm": [
+      10,
+      20
+     ],
+     "note": "Citée par les 8 bulletins des Alpes du Sud. Plaques faciles à déclencher, déclenchements à distance possibles (Mercantour)."
+    }
+   ],
+   "a_surveiller": "20 à 50 cm attendus samedi selon les massifs vont la surcharger : risque 4 annoncé en Pelvoux, Champsaur, Ubaye, Haut-Var et Mercantour."
+  }
+ ],
+ "journal": [
+  {
+   "debut": "2026-11-01",
+   "fin": "2026-11-30",
+   "type": "neige",
+   "titre": "Novembre très enneigé",
+   "texte": "Un mois de novembre exceptionnel en Savoie, avec de gros apports en altitude dès le 19.",
+   "source": "https://www.ici.fr/emissions/l-info-d-ici-ici-pays-de-savoie/neige-vent-et-sensation-de-froid-l-hiver-s-installe-en-savoie-et-haute-savoie-8713418",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-01",
+   "fin": "2026-12-08",
+   "type": "anticyclone",
+   "titre": "Anticyclone de début décembre",
+   "texte": "Brouillard en plaine, soleil en altitude. Conditions favorables à la transformation en grains anguleux du manteau mince en versants ombragés.",
+   "source": "https://meteonews.ch/fr/News/N17055/Enfin-un-peu-d'animation!",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-09",
+   "fin": "2026-12-11",
+   "type": "neige",
+   "titre": "Retour de la neige par le nord-ouest",
+   "texte": "10 à 20 cm attendus à 1800 m le 10. Vent fort le 11 : 65 à 85 km/h à 3000-3500 m selon les massifs.",
+   "source": "https://www.ici.fr/emissions/l-info-d-ici-ici-pays-de-savoie/neige-vent-et-sensation-de-froid-l-hiver-s-installe-en-savoie-et-haute-savoie-8713418",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-13",
+   "fin": "2026-12-14",
+   "type": "vent",
+   "titre": "Nouveau coup de vent",
+   "texte": "Jusqu'à 80 km/h à 3500 m en Haute-Maurienne, 70 km/h à 3000 m sur le Thabor.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_11.pdf",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-14",
+   "fin": "2026-12-16",
+   "type": "redoux",
+   "titre": "Poussée anticyclonique très douce",
+   "texte": "Températures très élevées pour la saison. Fonte en surface (versants ouest du Thabor le 15), croûtes en adret.",
+   "source": "https://www.skipass.com/news/meteo-jeudi-17-decembre-neige-montagne.html",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-17",
+   "fin": "2026-12-18",
+   "type": "vent",
+   "titre": "Foehn et lombarde",
+   "texte": "Vent de sud à est fort, nouvelles plaques en versants nord, 5 à 10 cm vers le Galibier et le Thabor.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_9.pdf",
+   "region": "alpes"
+  },
+  {
+   "debut": "2026-12-19",
+   "fin": "2026-12-19",
+   "type": "neige",
+   "titre": "Chutes plus marquées annoncées",
+   "texte": "20 à 30 cm possibles sur le Thabor, risque 3 prévu sur Thabor, Oisans et Haute-Maurienne.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_13.pdf",
+   "prevu": true,
+   "region": "alpes"
+  },
+  {
+   "region": "pyrenees",
+   "debut": "2026-12-04",
+   "fin": "2026-12-14",
+   "type": "anticyclone",
+   "titre": "Début de saison très peu enneigé",
+   "texte": "La plupart des stations repoussent leur ouverture au 19 décembre faute de neige ; Font-Romeu et La Pierre-Saint-Martin ouvrent partiellement. Le manteau mince se transforme en grains anguleux.",
+   "source": "https://www.lechotouristique.com/france/faible-enneigement-et-debut-de-saison-de-ski-difficile-dans-les-pyrenees"
+  },
+  {
+   "region": "pyrenees",
+   "debut": "2026-12-11",
+   "fin": "2026-12-12",
+   "type": "vent",
+   "titre": "Coup de vent",
+   "texte": "Jusqu'à 80 km/h à 3000 m dans les Pyrénées centrales, 95 km/h en Cerdagne et Capcir.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_74.pdf"
+  },
+  {
+   "region": "pyrenees",
+   "debut": "2026-12-16",
+   "fin": "2026-12-16",
+   "type": "vent",
+   "titre": "Vent très fort",
+   "texte": "Jusqu'à 100 km/h à 3000 m d'Aspe-Ossau au Luchonnais, vent de sud-ouest qui forme des plaques en versants nord et est.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_66.pdf"
+  },
+  {
+   "region": "pyrenees",
+   "debut": "2026-12-17",
+   "fin": "2026-12-18",
+   "type": "neige",
+   "titre": "Quelques centimètres près de la frontière",
+   "texte": "Faibles chutes, inégalement réparties, surtout sur les secteurs frontaliers.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_68.pdf"
+  },
+  {
+   "region": "alpes-sud",
+   "debut": "2026-12-17",
+   "fin": "2026-12-18",
+   "type": "neige",
+   "titre": "Début d'une séquence neigeuse",
+   "texte": "10 à 30 cm sur les Alpes du Sud, davantage vers le Haut-Var et le Mercantour, sur un manteau déficitaire.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_23.pdf"
+  },
+  {
+   "region": "alpes-sud",
+   "debut": "2026-12-19",
+   "fin": "2026-12-19",
+   "type": "neige",
+   "titre": "Fortes chutes annoncées",
+   "texte": "20 à 50 cm possibles en altitude, risque 4 prévu sur Pelvoux, Champsaur, Ubaye, Haut-Var et Mercantour.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_19.pdf",
+   "prevu": true
+  },
+  {
+   "region": "corse",
+   "debut": "2026-12-01",
+   "fin": "2026-12-17",
+   "type": "anticyclone",
+   "titre": "Manteau très maigre",
+   "texte": "Enneigement très déficitaire à toutes altitudes, rochers souvent visibles, surfaces glacées sur les crêtes.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_40.pdf"
+  },
+  {
+   "region": "corse",
+   "debut": "2026-12-19",
+   "fin": "2026-12-19",
+   "type": "neige",
+   "titre": "Retour de la neige",
+   "texte": "10 à 20 cm en moyenne montagne avec vent fort, risque en hausse.",
+   "source": "https://skitour.fr/neige/bulletin_avalanche_41.pdf",
+   "prevu": true
+  }
+ ],
+ "italie": [
+  {
+   "date": "2026-12-18",
+   "massif": "haute-maurienne",
+   "signal": "divergence",
+   "region": "Piémont, Alpi Graie di confine",
+   "niveau_it": "1 sous 2200 m, 2 au-dessus",
+   "texte": "Le Piémont signale le long de la frontière française une vieille neige à faces planes capable de donner des avalanches moyennes. Le BERA Haute-Maurienne ne mentionne pas de couche fragile persistante.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"
+  },
+  {
+   "date": "2026-12-18",
+   "massif": "haute-maurienne",
+   "signal": "retour-est",
+   "region": "Val d'Aoste, Valsavarenche",
+   "niveau_it": "1 sous 2200 m, 2 au-dessus",
+   "texte": "10 à 30 cm, localement 40 cm, côté Valsavarenche le long de la frontière piémontaise. Les crêtes frontalières (Bonneval, Iseran) peuvent recevoir plus que le reste du massif.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-23.json"
+  },
+  {
+   "date": "2026-12-18",
+   "massif": "thabor",
+   "signal": "concordant",
+   "region": "Piémont, Alpi Cozie Nord di confine",
+   "niveau_it": "1 sous 2200 m, 2 au-dessus",
+   "texte": "Même diagnostic des deux côtés : plaques à vent sur une vieille neige fragile, 5 à 15 cm de neige fraîche.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"
+  },
+  {
+   "date": "2026-12-18",
+   "massif": "haute-tarentaise",
+   "signal": "retour-est",
+   "region": "Val d'Aoste, Valgrisenche / Rhêmes / La Thuile",
+   "niveau_it": "1",
+   "texte": "Niveau 1 côté italien, mais chutes qui s'intensifient dès le soir, surtout le long des frontières française et suisse. À surveiller pour le secteur Val d'Isère et Sainte-Foy.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-23.json"
+  },
+  {
+   "date": "2026-12-18",
+   "massif": "luchonnais",
+   "signal": "concordant",
+   "region": "Val d'Aran (Lauegi)",
+   "niveau_it": "1 sous 2000 m, 2 au-dessus",
+   "texte": "Même diagnostic : plaques à vent et vieille neige à grains anguleux en versants ombragés. Côté Aran, le risque 2 commence dès 2000 m (2200 m côté français) et les plaques concernent aussi l'ouest. Hausse légère annoncée pour samedi.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-ES-CT-L.json"
+  },
+  {
+   "date": "2026-12-18",
+   "massif": "couserans",
+   "signal": "divergence",
+   "region": "Val d'Aran (Lauegi)",
+   "niveau_it": "1 sous 2000 m, 2 au-dessus",
+   "texte": "Le bulletin d'Aran signale des plaques à vent de l'est à l'ouest en passant par le nord, dès 2000 m, sur 20 à 30 cm de neige. Le BERA Couserans ne cite que le nord au-dessus de 2200 m.",
+   "source": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-ES-CT-L.json"
+  }
+ ],
+ "limites": [
+  "Les bulletins sont lus depuis les PDF relayés par Skitour ; certaines valeurs graphiques (épaisseurs de neige nord/sud) sont des lectures approchées.",
+  "Le vent vient des tableaux du BERA (prévision et analyse Météo-France), pas encore de mesures de balises.",
+  "Avant le 11 décembre, l'historique repose sur des bulletins d'actualité, pas sur les BERA eux-mêmes.",
+  "Couverture : 35 des 36 massifs de Météo-France. Andorre n'est pas suivi (bulletin non disponible). Comparaisons avec les bulletins voisins : Italie (Piémont, Val d'Aoste) et Val d'Aran ; pas encore la Suisse."
+ ],
+ "bilans": [],
+ "centres_note": "Centres approximatifs, pour l'affichage et la détection du massif le plus proche.",
+ "regions": {
+  "alpes": "Alpes du Nord",
+  "alpes-sud": "Alpes du Sud",
+  "pyrenees": "Pyrénées",
+  "corse": "Corse"
+ }
+}

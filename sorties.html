@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idées de sorties</title>
+<meta name="claude:search" content="Moteur d'idées de sorties de ski de randonnée : on indique son point de départ, le temps de route maximum, son niveau et le dénivelé souhaité, et la page propose des itinéraires Camptocamp classés selon leur compatibilité avec le bulletin d'avalanche du lendemain. Carte avec la zone accessible en voiture et cartes de suggestions.">
+<meta name="description" content="Des idées de sorties de ski de randonnée à moins d'une heure de chez vous, classées selon le bulletin d'avalanche.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c1620">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+.tabbar{display:none}
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
+</head>
+<body>
+
+<header class="site band">
+ <div class="wrap">
+  <div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie" aria-current="page">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
+  <p class="lead">Trouvez une sortie près de chez vous</p>
+  <p>Indiquez d'où vous partez et votre niveau : le site propose des sorties proches, classées selon le bulletin.</p>
+ </div>
+</header>
+
+<style>
+#form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
+.full{grid-column:1/-1}
+.home{position:relative}
+.home .row{display:flex;gap:8px}
+.home input{flex:1}
+#sugg{position:absolute;left:0;right:0;top:100%;z-index:1000;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:4px 0 0;padding:4px;list-style:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#sugg button{display:block;width:100%;text-align:start;padding:10px;border:0;background:none;border-radius:8px;min-height:44px;cursor:pointer}
+#sugg button:hover,#sugg button:focus{background:var(--snow)}
+#status{margin:0;min-height:1.5em}
+#status.err{color:var(--r4);font-weight:600}
+.notsafe{border-inline-start:6px solid var(--acc);background:var(--snow);border-radius:10px;padding:10px 14px;font-size:15px;margin:0}
+</style>
+<section class="band">
+ <div class="wrap">
+  <div id="form">
+   <div class="field home full"><label for="home">Point de départ</label>
+    <div class="row"><input id="home" type="text" autocomplete="off" placeholder="Ville, village ou adresse" aria-autocomplete="list" aria-controls="sugg"><button class="btn" id="geo" type="button">Ma position</button></div>
+    <ul id="sugg" hidden></ul>
+   </div>
+   <div class="field"><label for="tmax">Temps de route maximum</label><select id="tmax"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option></select></div>
+   <div class="field"><label for="lvl">Niveau de ski (cotation maximale)</label><select id="lvl"><option value="1">1 · pentes douces, moins de 30°</option><option value="2" selected>2 · pentes jusqu'à 35° environ</option><option value="3">3 · pentes de 35-40°, passages à 45°</option><option value="4">4 · pentes et couloirs à 40-45°</option><option value="5">5 · très raide, 45° et plus</option></select></div>
+   <div class="field"><label for="dmax">Dénivelé maximum</label><select id="dmax"><option value="600">600 m</option><option value="900">900 m</option><option value="1200" selected>1 200 m</option><option value="1500">1 500 m</option><option value="2500">Pas de limite</option></select></div>
+   <div class="field"><label for="freq">Fréquentation</label><select id="freq"><option value="indif">Indifférent</option><option value="calme">Plutôt tranquille</option><option value="frequente">Plutôt fréquentée (traces probables)</option></select></div>
+   <div class="field"><label for="jour">Pour</label><select id="jour"><option value="demain">Demain</option><option value="auj">Aujourd'hui</option></select></div>
+   <button class="btn primary" id="find" type="button" disabled>Trouver des sorties</button>
+   <p id="status" class="small full" aria-live="polite"></p>
+   <p class="notsafe full">Aucune sortie n'est sûre par principe. Les suggestions sont des itinéraires dont la cotation, les orientations et les altitudes déclarées s'accordent avec le bulletin. Vérifiez la trace, puis les conditions sur place.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#res{display:none}
+#res.on{display:block}
+#sum{font:600 clamp(26px,4vw,40px)/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+#map{height:min(55vh,520px);min-height:340px;border-radius:14px;overflow:hidden;background:var(--snow);margin:12px 0 18px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #0c1620}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-top:8px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.card.ok{border-top-color:#2fa84f}.card.prudence{border-top-color:#ff9a1f}.card.non{border-top-color:#ff3b2f}
+.card h3{font-size:23px}
+.card.far{opacity:.6}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#0c1620}
+.badge.ok{background:#9be15d}.badge.prudence{background:#ff9a1f}.badge.non{background:#ff3b2f;color:#fff}.badge.hors{background:var(--line);color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;font-size:15px}
+.card ul{margin:0;padding-inline-start:18px;font-size:15px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.card .acts a{text-decoration:none;display:inline-flex;align-items:center}
+details.more{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:600;min-height:32px}
+details.more li{margin:4px 0;font-size:15px}
+</style>
+<section class="band" id="res" style="padding-top:0">
+ <div class="wrap">
+  <p id="sum"></p>
+  <p class="small" id="sumsub"></p>
+  <div class="keys"><span><i style="background:#9be15d"></i>Compatible avec le bulletin</span><span><i style="background:#ff9a1f"></i>Possible avec prudence</span><span><i style="background:#ff3b2f"></i>Déconseillé avec ce bulletin</span><span><i style="background:#fff"></i>Départ</span></div>
+  <div id="map" role="region" aria-label="Carte des suggestions"></div>
+  <div id="list"></div>
+  <details class="more" id="nonbox"><summary id="nonsum"></summary><ul id="nonlist"></ul></details>
+  <p class="small" id="horsnote"></p>
+ </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px}
+.how h3{font-size:22px;margin-bottom:4px}
+.how p,.how li{margin:0 0 6px;font-size:15px}
+.how ul{padding-inline-start:18px;margin:0}
+</style>
+<section class="band" style="background:var(--snow)">
+ <div class="wrap">
+  <h2>Comment les suggestions sont choisies</h2>
+  <div class="how">
+   <div>
+    <h3>La zone accessible</h3>
+    <p>Le service d'itinéraire de l'IGN calcule la zone que vous atteignez en voiture dans le temps choisi. On garde les itinéraires dont le point de référence est dans cette zone ou à moins de 6 km. Pour les meilleures suggestions, le temps de route jusqu'au parking est ensuite calculé.</p>
+   </div>
+   <div>
+    <h3>Vos critères</h3>
+    <p>Cotation de ski (échelle Toponeige, de 1 à 5) au plus égale à votre niveau, dénivelé positif au plus égal au maximum choisi. Les fiches sans dénivelé renseigné sont gardées et signalées.</p>
+   </div>
+   <div>
+    <h3>La fréquentation</h3>
+    <p>Elle est estimée à partir des sorties publiées sur Camptocamp ces 30 derniers jours pour chaque itinéraire : forte à partir de 5, moyenne de 2 à 4, faible en dessous. Seule une partie des skieurs publie ses sorties, c'est donc un ordre de grandeur. La fréquentation départage les suggestions sans jamais passer avant le bulletin.</p>
+    <p>Une pente souvent tracée a tendance à être mieux stabilisée, mais du monde au-dessus de soi est un danger de plus. Peu fréquentée veut aussi dire : pas de traces et peu d'aide en cas de problème.</p>
+   </div>
+   <div>
+    <h3>Le bulletin</h3>
+    <ul>
+     <li><b>Déconseillé</b> : au risque 4, dès la cotation 2 ; au risque 3, cotation 3 et plus, ou cotation 2 dans une orientation citée ; au risque 2, cotation 3 et plus dans une orientation citée ; exposition E3-E4 dans une orientation citée.</li>
+     <li><b>Prudence</b> : orientation citée, problème avalancheux qui concerne le secteur, ou risque 3 sur un itinéraire de cotation 2.</li>
+     <li><b>Compatible</b> : aucune de ces situations.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Limites</h3>
+    <p>Le classement repose sur ce que déclarent les fiches Camptocamp, rédigées par des bénévoles, et sur un bulletin qui décrit tout un massif. Seuls six massifs sont suivis pour l'instant. Une fiche « compatible » peut traverser une pente raide non signalée : analysez sa trace.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="site band">
+ <div class="wrap">
+  <p class="warn">Ces suggestions aident à choisir où regarder. Elles ne disent jamais qu'une sortie est sûre : l'observation sur place et votre jugement décident.</p>
+  <p>Itinéraires : Camptocamp (licence CC-BY-SA). Zone accessible, temps de route et cartes : IGN Géoplateforme. Bulletins : Météo-France.</p>
+ </div>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="assets/map.js"></script>
+<script src="assets/terrain.js"></script>
+<script src="assets/reco.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FR={N:"N",NE:"NE",E:"E",SE:"SE",S:"S",SW:"SO",W:"O",NW:"NO"};
+const COND={excellent:"excellentes",good:"bonnes",average:"moyennes",poor:"mauvaises",awful:"très mauvaises"};
+const fdate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})};
+function freqLine(f){if(!f||f.level==="inconnue")return"Fréquentation inconnue";
+ let t="Fréquentation "+f.level+" · "+(f.n30?f.n30+" sortie"+(f.n30>1?"s":"")+" publiée"+(f.n30>1?"s":"")+" en 30 jours":"aucune sortie publiée en 30 jours");
+ if(f.last)t+=" · dernière le "+fdate(f.last.date)+(f.last.cond&&COND[f.last.cond]?", conditions "+COND[f.last.cond]:"");return t}
+const LBL={ok:"Compatible avec le bulletin",prudence:"Possible avec prudence",non:"Déconseillé avec ce bulletin",hors:"Hors des massifs suivis"};
+const COL={ok:"#9be15d",prudence:"#ff9a1f",non:"#ff3b2f",hors:"#c9d5de"};
+const fr=s=>s.replace(/\b(SW|NW|W)\b/g,m=>FR[m]);
+let D=null,home=null,map=null,lyr=null;
+
+// Réglages mémorisés sur l'appareil
+let saved={};try{saved=JSON.parse(localStorage.getItem("reco")||"{}")}catch(e){}
+["tmax","lvl","dmax","freq"].forEach(id=>{if(saved[id])$(id).value=saved[id]});
+if(saved.home){home=saved.home;$("home").value=home.label;}
+const save=()=>{try{localStorage.setItem("reco",JSON.stringify({home,tmax:$("tmax").value,lvl:$("lvl").value,dmax:$("dmax").value,freq:$("freq").value}))}catch(e){}};
+["tmax","lvl","dmax","freq"].forEach(id=>$(id).addEventListener("change",save));
+const ready=()=>{$("find").disabled=!home};ready();
+
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j}).catch(()=>{});
+
+// Autocomplétion du point de départ (IGN)
+let tm=null;
+$("home").addEventListener("input",e=>{home=null;ready();clearTimeout(tm);const q=e.target.value.trim();if(q.length<3){$("sugg").hidden=true;return}
+ tm=setTimeout(async()=>{try{const r=await fetch("https://data.geopf.fr/geocodage/completion/?"+new URLSearchParams({text:q,maximumResponses:6,type:"StreetAddress,PositionOfInterest"}));const j=await r.json();
+  const res=(j.results||[]).filter(x=>isFinite(x.x)&&isFinite(x.y));
+  $("sugg").innerHTML=res.map((x,i)=>`<li><button type="button" data-i="${i}">${esc(x.fulltext||[x.street,x.zipcode,x.city].filter(Boolean).join(" "))}</button></li>`).join("");
+  $("sugg").hidden=!res.length;$("sugg").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const x=res[+b.dataset.i];home={lat:+x.y,lon:+x.x,label:b.textContent};$("home").value=home.label;$("sugg").hidden=true;save();ready()};
+ }catch(err){$("status").textContent="Recherche d'adresse indisponible. Utilisez « Ma position »."}},300)});
+document.addEventListener("click",e=>{if(!e.target.closest(".home"))$("sugg").hidden=true});
+$("geo").addEventListener("click",()=>{
+ if(!navigator.geolocation){$("status").textContent="Localisation indisponible sur cet appareil.";return}
+ $("status").textContent="Localisation en cours…";
+ navigator.geolocation.getCurrentPosition(p=>{home={lat:p.coords.latitude,lon:p.coords.longitude,label:"Ma position"};$("home").value=home.label;$("status").textContent="";save();ready()},
+  ()=>{$("status").textContent="Localisation refusée ou indisponible : tapez une ville."},{timeout:10000});
+});
+
+// Bulletin du jour visé pour un point
+function iso2(d){return iso(d)}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function bulletinFor(pt){
+ if(!D||!pt)return{b:null};
+ let m=null,bd=1e12;D.massifs.forEach(x=>{if(!x.centre)return;const d=Terrain.dist(pt,{lat:x.centre[0],lon:x.centre[1]});if(d<bd){bd=d;m=x}});
+ if(!m||bd>30000)return{b:null};
+ const t=new Date(),want=$("jour").value==="demain"?iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)):iso(t);
+ const l=D.bulletins.filter(b=>b.massif===m.id).sort((a,b)=>a.date<b.date?1:-1);
+ let b=l.find(x=>x.date===want),note="";
+ if(!b&&l[0]&&l[0].tendance&&l[0].tendance.date===want){const up=Math.max(0,l[0].tendance.risque-l[0].risque);b={...l[0],risque:l[0].risque+up,risque_bas:l[0].risque_bas!=null?l[0].risque_bas+up:null};note="tendance"}
+ if(!b)return{b:null,m,note:"absent"};
+ return{b,m,note};
+}
+
+async function isochrone(min){
+ const u="https://data.geopf.fr/navigation/isochrone?"+new URLSearchParams({point:home.lon+","+home.lat,resource:"bdtopo-valhalla",costValue:min,costType:"time",timeUnit:"minute",profile:"car",direction:"departure",geometryFormat:"geojson"});
+ try{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(j.geometry)return{g:j.geometry,approx:false}}catch(e){}
+ // Secours : cercle à vol d'oiseau (environ 0,8 km par minute)
+ const R=min*800,c=[];for(let i=0;i<=48;i++){const p=Terrain.offset(home,R*Math.sin(i/48*2*Math.PI),R*Math.cos(i/48*2*Math.PI));c.push([p.lon,p.lat])}
+ return{g:{type:"Polygon",coordinates:[c]},approx:true};
+}
+async function driveMin(to){
+ const u="https://data.geopf.fr/navigation/itineraire?"+new URLSearchParams({resource:"bdtopo-osrm",start:home.lon+","+home.lat,end:to.lon+","+to.lat,profile:"car",optimization:"fastest",timeUnit:"minute",getSteps:"false"});
+ try{const r=await fetch(u);if(!r.ok)return null;const j=await r.json();return isFinite(j.duration)?Math.round(j.duration):null}catch(e){return null}
+}
+
+$("find").addEventListener("click",async()=>{
+ if(!home)return;save();$("find").disabled=true;$("status").className="small";
+ try{
+  const min=+$("tmax").value,lvl=+$("lvl").value,dmax=+$("dmax").value;
+  $("status").textContent="Calcul de la zone accessible en "+$("tmax").selectedOptions[0].text+"…";
+  const iso=await isochrone(min);
+  $("status").textContent="Recherche des itinéraires de ski de randonnée…";
+  const bb=Reco.bbox(iso.g,6000).join(",");let docs=[],total=Infinity;
+  for(let off=0;off<total&&off<400;off+=100){const r=await fetch(`https://api.camptocamp.org/routes?act=skitouring&bbox=${bb}&limit=100&offset=${off}&pl=fr`);if(!r.ok)throw new Error("Camptocamp ne répond pas pour le moment.");const j=await r.json();total=j.total||0;docs=docs.concat(j.documents||[])}
+  let R=docs.map(Reco.route).filter(r=>r.pt&&(Reco.inPoly(r.pt,iso.g)||Reco.distToPoly(r.pt,iso.g)<=6000));
+  const before=R.length;
+  R=R.filter(r=>(Reco.ratingInt(r.rating)??2)<=lvl&&(!r.dplus||r.dplus<=dmax));
+  R.forEach(r=>{const x=bulletinFor(r.pt);r.b=x.b;r.m=x.m;r.note=x.note;r.c=x.note==="absent"?{status:"hors",why:["Pas de bulletin disponible pour ce jour"]}:Reco.classify(r,x.b);r.km=Terrain.dist(home,r.pt)/1000});
+  $("status").textContent="Lecture des sorties récentes publiées sur Camptocamp…";
+  let outs=[];
+  try{for(let off=0;off<400;off+=100){const r=await fetch(`https://api.camptocamp.org/outings?act=skitouring&bbox=${bb}&limit=100&offset=${off}&pl=fr`);if(!r.ok)break;const j=await r.json();const d=j.documents||[];outs=outs.concat(d.map(Reco.outing));if(d.length<100)break}}catch(e){}
+  Reco.attachFreq(R,outs,iso2(new Date()));
+  R.sort(Reco.rankWith($("freq").value));
+  const good=R.filter(r=>r.c.status==="ok"||r.c.status==="prudence").slice(0,12),non=R.filter(r=>r.c.status==="non"),hors=R.filter(r=>r.c.status==="hors");
+  render(iso,good,non,hors,before,R.length);
+  $("status").textContent="Calcul des temps de route…";
+  for(const r of good.slice(0,8)){
+   try{const j=await (await fetch("https://api.camptocamp.org/routes/"+r.id)).json();r.access=Reco.accessPoint(j)}catch(e){}
+   r.drive=await driveMin(r.access||r.pt);updCard(r,min);
+  }
+  $("status").textContent=iso.approx?"Zone accessible approximée à vol d'oiseau : le service de l'IGN n'a pas répondu.":"";
+ }catch(e){$("status").textContent=e.message||"Recherche impossible pour le moment.";$("status").className="err"}
+ finally{$("find").disabled=false}
+});
+
+function card(r){
+ const f=[r.dplus?r.dplus+" m D+":"D+ non renseigné",r.rating?"cotation "+r.rating:"",r.zmax?"jusqu'à "+r.zmax+" m":"",r.orientations.length?r.orientations.map(o=>FR[o]).join(", "):"",r.m?r.m.nom:""].filter(Boolean);
+ return `<article class="card ${r.c.status}" id="r${r.id}"><span class="badge ${r.c.status}">${LBL[r.c.status]}</span><h3>${esc(r.name)}</h3><p class="small" style="margin:0">${esc(r.range)} · <span class="drive">≈ ${Math.round(r.km)} km à vol d'oiseau</span></p><div class="facts">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="small" style="margin:0">${esc(freqLine(r.freq))}${r.freq&&r.freq.last?` · <a href="https://www.camptocamp.org/outings/${esc(r.freq.last.id)}">lire</a>`:""}</p><ul>${r.c.why.map(w=>`<li>${esc(fr(w))}</li>`).join("")}${r.note==="tendance"?"<li>Bulletin de demain pas encore paru : tendance prise en compte</li>":""}</ul><div class="acts"><a class="btn primary" href="itineraire.html?lien=${encodeURIComponent(r.page)}">${r.hasTrace?"Analyser la trace":"Vérifier la fiche"}</a><a class="btn" href="${esc(r.page)}">Fiche Camptocamp</a></div></article>`;
+}
+function updCard(r,min){
+ const el=document.querySelector(`#r${r.id} .drive`);if(!el)return;
+ if(r.drive!=null){el.textContent=(r.access&&r.access.name?"parking "+r.access.name+" · ":"")+"≈ "+r.drive+" min de route"+(r.drive>min?" (au-delà de votre limite)":"");if(r.drive>min+10)el.closest(".card").classList.add("far")}
+}
+function render(iso,good,non,hors,before,after){
+ $("res").classList.add("on");
+ const nok=good.filter(r=>r.c.status==="ok").length;
+ $("sum").textContent=good.length?`${good.length} idée${good.length>1?"s":""} de sortie, dont ${nok} compatible${nok>1?"s":""} avec le bulletin`:"Aucune sortie ne convient avec ces critères et ce bulletin";
+ $("sumsub").textContent=`${before} itinéraires dans la zone, ${after} à votre niveau et dans votre dénivelé.`+(non.length?` ${non.length} déconseillé${non.length>1?"s":""} avec ce bulletin, listé${non.length>1?"s":""} plus bas.`:"");
+ $("list").innerHTML=good.map(card).join("")||`<p>Essayez un temps de route plus long, un autre jour, ou restez sur des pentes de moins de 30° bien connues.</p>`;
+ $("nonbox").hidden=!non.length;$("nonsum").textContent=`${non.length} itinéraire${non.length>1?"s":""} déconseillé${non.length>1?"s":""} avec ce bulletin`;
+ $("nonlist").innerHTML=non.slice(0,40).map(r=>`<li><a href="${esc(r.page)}">${esc(r.name)}</a> · ${esc(r.rating||"?")} · ${esc(fr(r.c.why.slice(0,2).join(" ; ")))}</li>`).join("");
+ $("horsnote").textContent=hors.length?`${hors.length} itinéraire${hors.length>1?"s":""} sans bulletin suivi pour ce jour (hors des six massifs, ou bulletin pas encore paru) ne ${hors.length>1?"sont":"est"} pas classé${hors.length>1?"s":""}.`:"";
+ if(!map){map=L.map("map");const Ly=IGNMap.layers(L);Ly.plan.addTo(map);IGNMap.watchTiles(Ly.plan,()=>{})}
+ if(lyr)map.removeLayer(lyr);lyr=L.layerGroup().addTo(map);
+ const z=L.geoJSON(iso.g,{style:{color:"#0c1620",weight:2,fillOpacity:.06,dashArray:iso.approx?"6 6":null}}).addTo(lyr);
+ L.circleMarker([home.lat,home.lon],{radius:9,color:"#0c1620",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(lyr).bindTooltip("Départ");
+ good.concat(non).forEach(r=>L.circleMarker([r.pt.lat,r.pt.lon],{radius:r.c.status==="non"?5:8,color:"#0c1620",weight:1.5,fillColor:COL[r.c.status],fillOpacity:r.c.status==="non"?.6:1}).addTo(lyr).bindPopup(`<b>${esc(r.name)}</b><br>${esc(LBL[r.c.status])}<br><a href="#r${r.id}">Voir la suggestion</a>`));
+ map.fitBounds(z.getBounds().pad(0.05));setTimeout(()=>map.invalidateSize(),50);
+}
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="aide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg><span>Aide</span></a></nav>
+</body>
+</html>

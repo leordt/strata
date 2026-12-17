@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi manteau neigeux</title>
+<meta name="claude:search" content="Carte d'accueil d'un site de suivi du risque d'avalanche en France : chaque massif porte une pastille colorée avec son niveau de risque du jour ou du lendemain. On cherche sa station ou on se localise, on touche un massif pour lire un résumé en clair et ouvrir le bulletin détaillé. Couche des pentes de plus de 30° en option.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c1620">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+.tabbar{display:none}
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+header.site.slim{padding:10px max(5vw,16px)}
+header.site.slim h1{font-size:20px}
+@media(max-width:760px){header.site.slim{display:none}body{padding-bottom:0}}
+#app{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}}
+#map{height:100%;background:#dfe7ee}
+:root[data-theme=dark] #map{background:#1a2733}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #map{background:#1a2733}}
+.ov{position:absolute;top:10px;left:10px;right:410px;z-index:1100;display:grid;gap:8px;pointer-events:none}
+@media(max-width:760px){.ov{right:10px}}
+.ov>*{pointer-events:auto}
+.search{display:flex;gap:6px;background:var(--bg);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:6px;max-width:520px}
+.search input{flex:1;border:0;background:none;font-size:16px;padding:8px 10px;min-height:44px;color:var(--ink)}
+.search input:focus{outline:none}.search:focus-within{outline:3px solid var(--acc)}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:var(--snow);color:var(--ink);cursor:pointer}
+#res{list-style:none;margin:0;padding:6px;background:var(--bg);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.18);max-width:520px;max-height:50vh;overflow:auto}
+#res button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 10px;align-items:center;width:100%;text-align:start;padding:8px;border:0;background:none;border-radius:10px;cursor:pointer;min-height:52px}
+#res button:hover,#res button:focus-visible{background:var(--snow)}
+#res .n{grid-row:1/3;font:700 20px/36px "Barlow Condensed",sans-serif;height:36px;text-align:center;border-radius:8px;color:#0c1620}
+#res small{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pill{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pill.day[aria-pressed=true]{background:#ff9a1f;color:#0c1620}
+.mk{display:grid;place-items:center;border-radius:9px;border:2px solid #0c1620;font:700 18px/1 "Barlow Condensed",sans-serif;color:#0c1620;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s}
+.mk{position:relative}.mk .nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:600 14px/1.1 Barlow,sans-serif;color:#0c1620;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.mk.fav{outline:3px solid #fff;outline-offset:1px}
+.mk.sel{transform:scale(1.35);border-width:3px}
+.mk.none{background:#c9d5de!important;color:#5a6670}
+#sheet{background:var(--bg);overflow:auto;border-left:1px solid var(--line);padding:18px 18px 24px}
+@media(max-width:760px){#sheet{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:1200;max-height:46%;border:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.2);padding:8px 16px 16px}#sheet.min{max-height:64px;overflow:hidden}}
+.grab{display:none;width:100%;border:0;background:none;padding:6px 0 10px;cursor:pointer}
+.grab i{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+@media(max-width:760px){.grab{display:block}}
+.sh-head{display:flex;gap:12px;align-items:center}
+.badge{font:700 48px/1 "Barlow Condensed",sans-serif;width:64px;height:64px;display:grid;place-items:center;border-radius:12px;color:#0c1620;flex:none}
+.sh-head h2{margin:0;font-size:30px}.sh-head p{margin:2px 0 0}
+.lvl{font:600 20px/1.1 "Barlow Condensed",sans-serif}
+.brief{border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--snow);border-inline-start:6px solid var(--line);font-size:16px}
+.brief p{margin:0 0 4px}.brief p:last-child{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
+.acts .primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts button[aria-pressed=true]{color:#b8860b;border-color:#e0b400}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:8px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:20px;height:20px;border-radius:5px;border:1.5px solid #0c1620;display:inline-block}
+.regs h3{font-size:20px;margin:12px 0 2px}.regs p{margin:0;font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="site slim">
+ <div class="wrap"><div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque" aria-current="page">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div></div>
+</header>
+<main id="app">
+ <div id="map" role="region" aria-label="Carte des massifs et du risque d'avalanche"></div>
+ <div class="ov">
+  <div class="search" role="search"><input id="q" type="search" autocomplete="off" placeholder="Où skiez-vous ? Station, village, massif" aria-label="Chercher un massif, une station ou un village" aria-controls="res"><button id="geo" class="iconbtn" type="button" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <ul id="res" hidden></ul>
+  <div class="pills" id="days" role="group" aria-label="Jour"></div>
+  <div class="pills" id="regs" role="group" aria-label="Aller à une région"></div>
+ </div>
+ <section id="sheet" aria-live="polite">
+  <button class="grab" id="grab" type="button" aria-label="Agrandir ou réduire le panneau"><i></i></button>
+  <div id="sh"><p class="small">Chargement des bulletins…</p></div>
+ </section>
+</main>
+<nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="aide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg><span>Aide</span></a></nav>
+<script src="vendor/leaflet.js"></script>
+<script src="assets/map.js"></script>
+<script src="assets/common.js"></script>
+<script>
+{
+const {COL,LV,esc,fd,rel,store,norm,latest,forDate,brief}=Common;
+const $=id=>document.getElementById(id);
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>';
+let D=null,day=null,sel=null,favs=store.get("favs",[]),markers={},slopesOn=false;
+const mobile=()=>matchMedia("(max-width:760px)").matches;
+
+const map=L.map("map",{zoomControl:!mobile(),attributionControl:true,minZoom:5,maxZoom:17}).setView([45.2,4.5],6);
+if(map.zoomControl)map.zoomControl.setPosition("bottomleft");
+fetch("assets/fond.json").then(r=>r.json()).then(g=>L.geoJSON(g,{interactive:false,style:f=>({color:"#8aa0b2",weight:1,fillColor:f.properties.fr?"#f4f7fa":"#e6ecf1",fillOpacity:1})}).addTo(map).bringToBack()).catch(()=>{});
+const Ly=IGNMap.layers(L);Ly.plan.addTo(map);
+let tilesOk=true;IGNMap.watchTiles(Ly.plan,()=>{tilesOk=false;note()});
+
+function dates(){return [...new Set(D.bulletins.map(b=>b.date))].sort().slice(-2)}
+function icon(id){
+ const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<7?26:z<9?32:38;
+ const cls=["mk",b?"":"none",favs.includes(id)?"fav":"",sel===id?"sel":""].join(" ");
+ const nm=z>=8||sel===id?`<span class="nm">${esc(D.massifs.find(m=>m.id===id).nom)}</span>`:"";
+ return L.divIcon({className:"",html:`<div class="${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.6)}px;background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
+}
+function draw(){Object.entries(markers).forEach(([id,m])=>m.setIcon(icon(id)))}
+map.on("zoomend",()=>{draw();if(slopesOn&&map.getZoom()<11)note()});
+
+function regionSummary(r){
+ const ms=D.massifs.filter(m=>(m.region||"alpes")===r),bs=ms.map(m=>D.bulletins.find(b=>b.massif===m.id&&b.date===day)).filter(Boolean);
+ if(!bs.length)return"Pas de bulletin pour ce jour.";
+ const lv=[...new Set(bs.map(b=>b.risque))].sort(),hi=bs.filter(b=>b.risque===lv[lv.length-1]).map(b=>D.massifs.find(m=>m.id===b.massif).nom);
+ return (lv.length===1?"Risque "+lv[0]+" partout":"Risque "+lv[0]+" à "+lv[lv.length-1]+" · "+lv[lv.length-1]+" sur "+(hi.length>3?hi.slice(0,3).join(", ")+"…":hi.join(", ")))+".";
+}
+function overview(){
+ const R=D.regions||{alpes:"Alpes du Nord"};
+ $("sh").innerHTML=`<h2 style="font-size:30px;margin:0">Le risque d'avalanche ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
+  <p class="small" style="margin:4px 0 0">Touchez un massif sur la carte, ou cherchez votre station.</p>
+  <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
+  <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
+  <p class="note" id="nt"></p>
+  <p class="note">${esc(majTxt())} · <a href="aide.html">Comment lire ?</a></p>`;
+ note();
+}
+function majTxt(){const m=D.maj.split("T");return "Bulletins mis à jour le "+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")}
+function note(){const n=$("nt");if(!n)return;n.textContent=!tilesOk?"Le fond de carte IGN ne se charge pas ici : seuls les contours sont affichés. Sur le site public, la carte complète s'affiche.":slopesOn&&map.getZoom()<11?"Zoomez pour voir les pentes de plus de 30°.":""}
+
+function select(id,fly){
+ const m=D.massifs.find(x=>x.id===id);if(!m)return;
+ sel=id;draw();store.set("last",id);$("sheet").classList.remove("min");
+ if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);
+ if(fly&&m.centre){const z=Math.max(map.getZoom(),9),off=mobile()?Math.min($("sheet").offsetHeight||300,innerHeight*.46)/2:0;map.flyTo(map.unproject(map.project(m.centre,z).add([0,off]),z),z,{duration:.6})}
+ const b=D.bulletins.find(x=>x.massif===id&&x.date===day)||latest(D,id),isF=favs.includes(id);
+ const other=b.date!==day?`<p class="note">Pas encore de bulletin pour ${esc(rel(day).toLowerCase())} : voici celui de ${esc(rel(b.date).toLowerCase())}.</p>`:"";
+ $("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:${COL[b.risque]}">${b.risque}</div><div><p class="small" style="margin:0">${esc(rel(b.date,true))}</p><h2>${esc(m.nom)}</h2><p class="lvl">${LV[b.risque]}${b.alt_limite?" au-dessus de "+b.alt_limite+" m, "+LV[b.risque_bas||1].toLowerCase()+" en dessous":""}</p></div></div>
+  <div class="brief" style="border-color:${COL[b.risque]}">${brief(b)}</div>${other}
+  <div class="acts"><a class="primary" href="bulletin.html#${esc(id)}">Bulletin détaillé</a><a href="sorties.html">Trouver une sortie</a><button type="button" id="fav" aria-pressed="${isF}">${STAR}${isF?"Suivi":"Suivre"}</button></div>
+  <p class="note">${esc(m.zones)}</p>
+  <p class="note"><button type="button" id="back" class="pill" style="box-shadow:none;border:1px solid var(--line)">Vue d'ensemble</button></p>`;
+ $("sheet").classList.remove("min");$("sheet").scrollTop=0;
+}
+
+$("sheet").addEventListener("click",e=>{
+ if(e.target.closest("#fav")){favs=favs.includes(sel)?favs.filter(x=>x!==sel):[...favs,sel];store.set("favs",favs);select(sel,false);return}
+ if(e.target.closest("#back")){sel=null;draw();history.replaceState(null,"",location.pathname);overview();return}
+ if(e.target.closest("#grab"))$("sheet").classList.toggle("min");
+});
+
+// Recherche
+const hits=q=>{const n=norm(q);return n?D.massifs.filter(m=>norm(m.nom+" "+m.zones).includes(n)).slice(0,8):[]};
+function showRes(list,msg){
+ $("res").innerHTML=(msg?`<li class="small" style="padding:6px 8px">${esc(msg)}</li>`:"")+list.map(m=>{const b=D.bulletins.find(x=>x.massif===m.id&&x.date===day)||latest(D,m.id);return `<li><button type="button" data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${esc(m.zones)}</small></button></li>`}).join("");
+ $("res").hidden=!list.length&&!msg;
+}
+$("q").addEventListener("input",e=>{const q=e.target.value.trim();showRes(hits(q),q.length>1&&!hits(q).length?"Aucun massif ne correspond. Essayez une station ou une vallée proche.":"")});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("res").querySelector("button");if(f)f.click()}if(e.key==="Escape")$("res").hidden=true});
+$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("res").hidden=true;$("q").value="";$("q").blur();select(b.dataset.id,true)});
+document.addEventListener("click",e=>{if(!e.target.closest(".search,#res"))$("res").hidden=true});
+let me=null;
+$("geo").addEventListener("click",()=>{
+ if(!navigator.geolocation){showRes([],"Localisation indisponible sur cet appareil.");return}
+ showRes([],"Localisation…");
+ navigator.geolocation.getCurrentPosition(p=>{const h=[p.coords.latitude,p.coords.longitude];
+  if(me)map.removeLayer(me);me=L.circleMarker(h,{radius:8,color:"#fff",weight:3,fillColor:"#2f7cff",fillOpacity:1}).addTo(map);
+  const d=c=>Math.hypot(c[0]-h[0],(c[1]-h[1])*Math.cos(h[0]*Math.PI/180));
+  const near=D.massifs.filter(m=>m.centre).sort((a,b)=>d(a.centre)-d(b.centre));
+  showRes(near.slice(0,4),"Massifs les plus proches :");map.flyTo(h,8,{duration:.6})},
+  ()=>showRes([],"Localisation refusée ou indisponible : tapez un nom."),{timeout:10000});
+});
+
+// Jours, régions, pentes
+function pills(){
+ const ds=dates();
+ $("days").innerHTML=ds.map(d=>`<button type="button" class="pill day" data-d="${d}" aria-pressed="${d===day}">${esc(rel(d))}</button>`).join("")+`<button type="button" class="pill" id="slp" aria-pressed="${slopesOn}">Pentes &gt; 30°</button>`;
+ const R=D.regions||{};
+ $("regs").innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" class="pill" data-r="${esc(k)}">${esc(v)}</button>`).join("");
+}
+$("days").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="slp"){slopesOn=!slopesOn;slopesOn?Ly.pentes.addTo(map):map.removeLayer(Ly.pentes);if(slopesOn&&map.getZoom()<11&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,12)}pills();note();return}
+ day=b.dataset.d;pills();draw();sel?select(sel,false):overview();
+});
+$("regs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const pts=D.massifs.filter(m=>(m.region||"alpes")===b.dataset.r&&m.centre).map(m=>m.centre);if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(0.3),{duration:.6})});
+
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ D=j;const ds=dates();
+ const t=new Date(),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)),today=Common.iso(t);
+ day=ds.includes(tom)?tom:ds.includes(today)?today:ds[ds.length-1];
+ pills();
+ D.massifs.forEach(m=>{if(!m.centre)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
+ const h=location.hash.slice(1),last=store.get("last",null),known=id=>D.massifs.some(m=>m.id===id);
+ const start=known(h)?h:null;
+ if(start)select(start,true);else{overview();
+  const focus=known(last)?last:favs.find(known);
+  if(focus){const m=D.massifs.find(x=>x.id===focus);map.setView(m.centre,7)}else map.fitBounds(L.latLngBounds(D.massifs.filter(m=>m.centre).map(m=>m.centre)).pad(0.1))}
+ if(mobile())$("sheet").classList.toggle("min",!start);
+}).catch(()=>{$("sh").innerHTML='<p>Impossible de charger les bulletins pour le moment.</p>'});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==sel&&D.massifs.some(m=>m.id===h))select(h,true)});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
