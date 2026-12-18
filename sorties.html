@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
@@ -139,10 +139,10 @@ details.more li{margin:4px 0;font-size:15px}
 </footer>
 
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js"></script>
-<script src="assets/terrain.js"></script>
-<script src="assets/reco.js"></script>
-<script src="assets/common.js"></script>
+<script src="assets/map.js?v=6"></script>
+<script src="assets/terrain.js?v=6"></script>
+<script src="assets/reco.js?v=6"></script>
+<script src="assets/common.js?v=6"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -187,10 +187,10 @@ $("geo").addEventListener("click",()=>{
 // Bulletin du jour visé pour un point
 function iso2(d){return iso(d)}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-let MG=null;Common.loadMassifs().then(g=>{MG=g});
+let MG=null;(Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(g=>{MG=g});
 function bulletinFor(pt){
  if(!D||!pt)return{b:null};
- const inId=Common.massifAt(MG,pt.lat,pt.lon);let m=inId?D.massifs.find(x=>x.id===inId):null,bd=0;
+ const inId=(Common.massifAt||(()=>null))(MG,pt.lat,pt.lon);let m=inId?D.massifs.find(x=>x.id===inId):null,bd=0;
  if(!m){bd=1e12;D.massifs.forEach(x=>{if(!x.centre)return;const d=Terrain.dist(pt,{lat:x.centre[0],lon:x.centre[1]});if(d<bd){bd=d;m=x}})}
  if(!m||bd>(MG?15000:30000))return{b:null};
  const t=new Date(),want=$("jour").value==="demain"?iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)):iso(t);

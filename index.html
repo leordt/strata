@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
@@ -84,8 +84,8 @@ header.site.slim h1{font-size:20px}
 </main>
 <nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="aide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg><span>Aide</span></a></nav>
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js"></script>
-<script src="assets/common.js"></script>
+<script src="assets/map.js?v=6"></script>
+<script src="assets/common.js?v=6"></script>
 <script>
 {
 const {COL,LV,esc,fd,rel,store,norm,latest,forDate,brief}=Common;
@@ -179,7 +179,7 @@ $("geo").addEventListener("click",()=>{
  navigator.geolocation.getCurrentPosition(p=>{const h=[p.coords.latitude,p.coords.longitude];
   if(me)map.removeLayer(me);me=L.circleMarker(h,{radius:8,color:"#fff",weight:3,fillColor:"#2f7cff",fillOpacity:1}).addTo(map);
   const d=c=>Math.hypot(c[0]-h[0],(c[1]-h[1])*Math.cos(h[0]*Math.PI/180));
-  const inside=Common.massifAt(G,h[0],h[1]),near=D.massifs.filter(m=>m.centre).sort((a,b)=>(b.id===inside)-(a.id===inside)||d(a.centre)-d(b.centre));
+  const inside=(Common.massifAt||(()=>null))(G,h[0],h[1]),near=D.massifs.filter(m=>m.centre).sort((a,b)=>(b.id===inside)-(a.id===inside)||d(a.centre)-d(b.centre));
   showRes(near.slice(0,4),inside?"Vous êtes dans le massif "+D.massifs.find(m=>m.id===inside).nom+" :":"Massifs les plus proches :");map.flyTo(h,8,{duration:.6})},
   ()=>showRes([],"Localisation refusée ou indisponible : tapez un nom."),{timeout:10000});
 });
@@ -203,7 +203,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  const t=new Date(),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)),today=Common.iso(t);
  day=ds.includes(tom)?tom:ds.includes(today)?today:ds[ds.length-1];
  pills();
- Common.loadMassifs().then(drawZones);
+ (Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(drawZones);
  D.massifs.forEach(m=>{if(!m.centre)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
  const h=location.hash.slice(1),last=store.get("last",null),known=id=>D.massifs.some(m=>m.id===id);
  const start=known(h)?h:null;

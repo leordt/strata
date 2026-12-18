@@ -34,5 +34,25 @@
     if (t && t.risque !== b.risque) P.push(`<b>${esc(rel(t.date))} :</b> risque ${t.risque} (${t.risque > b.risque ? "en hausse" : "en baisse"}).`);
     return P.map(x => `<p>${x}</p>`).join("");
   }
-  root.Common = { COL, LV, FR, esc, pd, fd, iso, rel, store, norm, bulletinsOf, latest, forDate, brief };
+  // Contours officiels des massifs (Météo-France), chargés une seule fois.
+  let massifsP = null;
+  function loadMassifs() {
+    if (!massifsP) massifsP = fetch("assets/massifs.json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => (massifsP = null, null));
+    return massifsP;
+  }
+  function inRing(x, y, r) {
+    let ins = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [xi, yi] = r[i], [xj, yj] = r[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins;
+    }
+    return ins;
+  }
+  // Identifiant du massif qui contient le point, ou null.
+  function massifAt(G, lat, lon) {
+    if (!G) return null;
+    const f = G.features.find(f => f.geometry.coordinates.some(p => inRing(lon, lat, p[0]) && !p.slice(1).some(h => inRing(lon, lat, h))));
+    return f ? f.properties.id : null;
+  }
+  root.Common = { COL, LV, FR, esc, pd, fd, iso, rel, store, norm, bulletinsOf, latest, forDate, brief, loadMassifs, massifAt };
 })(typeof window !== "undefined" ? window : globalThis);
