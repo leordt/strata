@@ -16,8 +16,9 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="assets/fonts.css?v=6">
-<style>
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#0c1620,#eef3f7);--soft:light-dark(#5a6670,#9fb0bd);--line:light-dark(#dfe5ea,#24333f);--snow:light-dark(#f2f6f9,#13212c);--deep:#0c1620;--r1:#9be15d;--r2:#ffe23a;--r3:#ff9a1f;--r4:#ff3b2f;--r5:#8a1010;--acc:#ff9a1f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -69,7 +70,7 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 </style>
 <header class="band" style="padding-bottom:18px">
  <div class="wrap">
-  <div class="top"><h1 style="font-size:20px;letter-spacing:.01em">La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif" aria-current="page">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div>
+  <div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif" aria-current="page">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div>
   <div class="pick"><button id="pickbtn" class="pickbtn" type="button" aria-haspopup="dialog"><span>Massif</span><b id="pickname">Choisir un massif</b><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="fav" class="favbtn" type="button" aria-pressed="false" title="Ajouter à mes massifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg><span id="favlbl">Suivre</span></button></div>
   <nav id="chips" aria-label="Mes massifs"></nav>
   <p class="small" id="maj" style="color:#9fb0bd;margin:10px 0 0">Chargement des bulletins…</p>
@@ -390,6 +391,10 @@ function massif(id,date){
  coupe(b);rose(b.orientations,COL[b.risque]);
  const vp=b.vent_prevu,kv=[["Rédigé",String(b.redige||"").replace(/^(\d{4}-\d\d-\d\d)/,m=>fd(m))]];
  if(vp)kv.push(["Vent prévu",`${esc(vp.niveaux[0])} : ${esc(vp.bas)}<br>${esc(vp.niveaux[1])} : ${esc(vp.haut)}${vp.direction?"<br>Secteur "+esc(FR[vp.direction]||vp.direction):""}`]);
+ const me=b.meteo&&b.meteo.echeances||[];
+ if(me.some(e=>e.lib))kv.unshift(["Ciel",me.filter(e=>e.lib&&e.h>=6).map(e=>e.h+"h "+esc(e.lib)).join(" · ")+` <a class="gl" href="aide.html#methode-meteo" aria-label="Méthode météo">?</a>`]);
+ const mer=Math.max(0,...me.map(e=>e.mer_nuages||0));if(mer)kv.push(["Mer de nuages","vers "+mer+" m"]);
+ const pn=me.map(e=>e.pluie_neige).filter(x=>x>0);if(pn.length)kv.push(["Pluie-neige",(Math.min(...pn)===Math.max(...pn)?"":Math.min(...pn)+" à ")+Math.max(...pn)+" m"]);
  if(b.iso0)kv.push(["Iso 0 °C",esc(b.iso0)]);
  if(b.neige_prevue)kv.push(["Neige prévue",esc(b.neige_prevue)]);
  const longEn=b.enneigement&&b.enneigement.length>140;

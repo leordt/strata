@@ -26,6 +26,11 @@ API = "https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif={i
 UA = {"User-Agent": "labonnetrace-robot/1.0 (+https://labonnetrace.fr)"}
 DIRS = {"N": "N", "NE": "NE", "E": "E", "SE": "SE", "S": "S", "SO": "SW", "SW": "SW", "O": "W", "W": "W", "NO": "NW", "NW": "NW"}
 ORDRE = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+# Codes de « temps sensible » du bulletin (descriptif technique Météo-France).
+CIEL = {0: "clair", 1: "peu nuageux", 2: "nuageux", 3: "très nuageux", 4: "couvert", 6: "voilé", 7: "mer de nuages",
+        32: "brouillard", 38: "brouillard givrant", 51: "pluie faible", 53: "pluie forte", 58: "pluie et neige mêlées",
+        59: "pluie verglaçante", 61: "neige faible", 63: "neige forte", 70: "averses", 71: "rares averses",
+        77: "averses de pluie et neige mêlées", 80: "averses de neige", 85: "averses de grêle", 90: "orages", 99: "orages violents"}
 
 
 def get(url, headers=None, timeout=40):
@@ -126,7 +131,7 @@ def parse(raw):
     valid = day(A.get("DATEVALIDITE") or txt(root.find("DateValidite")))
     redige = A.get("DATEBULLETIN", "")
     met = root.find("METEO")
-    vent_prevu, iso0 = None, None
+    vent_prevu, iso0, meteo = None, None, None
     if met is not None:
         ech = [e.attrib for e in met.findall("ECHEANCE") if day(e.attrib.get("DATE")) == valid] or [e.attrib for e in met.findall("ECHEANCE")]
         a1, a2 = num(met.attrib.get("ALTITUDEVENT1")), num(met.attrib.get("ALTITUDEVENT2"))
@@ -139,6 +144,15 @@ def parse(raw):
         iso = [(e.get("DATE", "")[11:13], num(e.get("ISO0"))) for e in ech if num(e.get("ISO0"))]
         if iso:
             iso0 = " · ".join(f"{v} m ({int(h)}h)" for h, v in iso)
+        meteo = {"alt": [a1, a2], "commentaire": txt(met.find("COMMENTAIRE")) or None, "echeances": []}
+        for e in met.findall("ECHEANCE"):
+            E = e.attrib
+            if day(E.get("DATE")) != valid:
+                continue
+            code = num(E.get("TEMPSSENSIBLE"))
+            meteo["echeances"].append({"h": int(E.get("DATE", "T00")[11:13] or 0), "ciel": code, "lib": CIEL.get(code),
+                                       "iso0": num(E.get("ISO0")), "pluie_neige": num(E.get("PLUIENEIGE")), "mer_nuages": num(E.get("MERNUAGES")),
+                                       "vent": [[num(E.get("FF1")), DIRS.get((E.get("DD1") or "").upper())], [num(E.get("FF2")), DIRS.get((E.get("DD2") or "").upper())]]})
     neige_prevue = None
     for n in root.findall("NEIGEFRAICHE/NEIGE24H"):
         if day(n.attrib.get("DATE")) == valid:
@@ -161,7 +175,7 @@ def parse(raw):
             "orientations": orient,
             "problemes": problemes(corps, sat, orient, alt_limite if risque_bas and risque_bas < rmax else None),
             "qualite": qualite, "enneigement": enneigement, "hs": hs,
-            "vent_prevu": vent_prevu, "iso0": iso0, "neige_prevue": neige_prevue, "tendance": j2,
+            "vent_prevu": vent_prevu, "iso0": iso0, "neige_prevue": neige_prevue, "tendance": j2, "meteo": meteo,
             "stabilite": brut(stab.find("TEXTESANSTITRE") if stab is not None and stab.find("TEXTESANSTITRE") is not None else (stab.find("TEXTE") if stab is not None else None)),
             "resume": brut(root.find("CARTOUCHERISQUE/RESUME")),
         },

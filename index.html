@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Bonne Trace · risque d'avalanche et idées de sorties</title>
-<meta name="description" content="Carte du risque d'avalanche pour les 35 massifs des Alpes, des Pyrénées et de Corse, d'après le bulletin Météo-France, expliqué simplement.">
+<meta name="description" content="Où et quand partir en ski de randonnée pour profiter de la descente : le bulletin d'avalanche des 35 massifs expliqué, la météo, la qualité de neige probable et des idées de sorties près de chez vous.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La Bonne Trace">
-<meta property="og:title" content="La Bonne Trace · la bonne sortie, au bon moment">
-<meta property="og:description" content="Carte du risque d'avalanche pour les 35 massifs des Alpes, des Pyrénées et de Corse, d'après le bulletin Météo-France, expliqué simplement.">
+<meta property="og:title" content="La Bonne Trace · Bon spot. Bon jour. Belle descente.">
+<meta property="og:description" content="Où et quand partir en ski de randonnée pour profiter de la descente : bulletin d'avalanche expliqué, météo, neige et idées de sorties.">
 <meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
 <meta property="og:url" content="https://labonnetrace.fr/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,10 +17,11 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="assets/fonts.css?v=6">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
 html,body{height:100%}
@@ -73,15 +74,27 @@ header.site.slim h1{font-size:20px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:20px;height:20px;border-radius:5px;border:1.5px solid #0c1620;display:inline-block}
 .regs h3{font-size:20px;margin:12px 0 2px}.regs p{margin:0;font-size:15px;color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin:12px 0 0}
+@media(max-width:760px){#sheet.first{max-height:68%}}
+.mbrand{display:none}
+@media(max-width:760px){.mbrand{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0c1620;border-radius:14px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,0,0,.25)}.mbrand .brand b{font-size:20px}.mbrand .brand small{font-size:12px}}
+@media(max-width:440px){.about{width:36px;padding:0!important;font-size:18px!important}.about span{display:none}.about::before{content:"?"}}
+.about{flex:none;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid #33475a;background:none;color:#eef3f7;font-weight:600;font-size:14px;cursor:pointer}
+.hello .tagl{font:600 24px/1.15 "Barlow Condensed",sans-serif;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg);min-height:44px}
+.tile svg{width:22px;height:22px;color:var(--acc);margin-top:2px}.tile b{display:block;font-size:15px;line-height:1.2}.tile small{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
+.tile:hover,.tile:focus-visible{border-color:var(--acc)}
+@media(max-width:360px){.tiles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="site slim">
- <div class="wrap"><div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque" aria-current="page">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div></div>
+ <div class="wrap"><div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque" aria-current="page">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div></div>
 </header>
 <main id="app">
  <div id="map" role="region" aria-label="Carte des massifs et du risque d'avalanche"></div>
  <div class="ov">
+  <div class="mbrand"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="30" height="30"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a><button type="button" id="about" class="about" aria-label="À quoi sert ce site ?"><span>À quoi ça sert ?</span></button></div>
   <div class="search" role="search"><input id="q" type="search" autocomplete="off" placeholder="Où skiez-vous ? Station, village, massif" aria-label="Chercher un massif, une station ou un village" aria-controls="res"><button id="geo" class="iconbtn" type="button" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <ul id="res" hidden></ul>
   <div class="pills" id="days" role="group" aria-label="Jour"></div>
@@ -94,8 +107,8 @@ header.site.slim h1{font-size:20px}
 </main>
 <nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js?v=6"></script>
-<script src="assets/common.js?v=6"></script>
+<script src="assets/map.js?v=9"></script>
+<script src="assets/common.js?v=9"></script>
 <script>
 {
 const {COL,LV,esc,fd,rel,store,norm,latest,forDate,brief}=Common;
@@ -139,14 +152,16 @@ function regionSummary(r){
  return (lv.length===1?"Risque "+lv[0]+" partout":"Risque "+lv[0]+" à "+lv[lv.length-1]+" · "+lv[lv.length-1]+" sur "+(hi.length>3?hi.slice(0,3).join(", ")+"…":hi.join(", ")))+".";
 }
 function overview(){
- const R=D.regions||{alpes:"Alpes du Nord"};
- $("sh").innerHTML=`<h2 style="font-size:30px;margin:0">Le risque d'avalanche ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
-  <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte, ou cherchez votre station. Les zones sont les massifs officiels du bulletin Météo-France.</p>
+ const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
+ $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier demain ? Avalanche, météo, neige : tout au même endroit.</p>
+  <p class="small" style="margin:4px 0 10px">Gratuit, sans compte, 35 massifs. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
+  <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}</div></div>
+  <h2 style="font-size:28px;margin:18px 0 0">Le risque ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
+  <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte ou cherchez votre station : chaque zone est un massif du bulletin Météo-France.</p>
   <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
   <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
-  <p style="margin:12px 0 0"><a class="pill" href="sorties.html" style="display:inline-block;text-decoration:none;background:var(--ink);color:var(--bg);box-shadow:none">Trouver une sortie près de chez moi</a></p>
   <p class="note" id="nt"></p>
-  <p class="note">${esc(majTxt())} · <a href="aide.html">Comment lire ?</a></p>`;
+  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a></p>`;
  note();
 }
 function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
@@ -221,8 +236,10 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  if(start)select(start,true);else{overview();
   const focus=known(last)?last:favs.find(known);
   if(focus){const m=D.massifs.find(x=>x.id===focus);map.setView(m.centre,7)}else{const ms=D.massifs.filter(m=>m.centre&&(!mobile()||/^alpes/.test(m.region||"alpes")));map.fitBounds(L.latLngBounds(ms.map(m=>m.centre)).pad(0.1))}}
- if(mobile())$("sheet").classList.toggle("min",!start);
+ const first=!store.get("vu",false);store.set("vu",true);
+ if(mobile())$("sheet").classList.toggle("min",!start&&!first);if(first&&!start)$("sheet").classList.add("first");
 }).catch(()=>{$("sh").innerHTML='<p>Impossible de charger les bulletins pour le moment.</p>'});
+$("about").addEventListener("click",()=>{if(sel){sel=null;draw();history.replaceState(null,"",location.pathname)}if(D)overview();$("sheet").classList.remove("min");$("sheet").scrollTop=0});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==sel&&D.massifs.some(m=>m.id===h))select(h,true)});
 }
 </script>

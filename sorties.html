@@ -16,10 +16,11 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="assets/fonts.css?v=6">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
 </head>
@@ -27,9 +28,9 @@
 
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie" aria-current="page">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div>
-  <p class="lead">Trouvez une sortie près de chez vous</p>
-  <p>Indiquez d'où vous partez et votre niveau : le site propose des sorties proches, classées selon le bulletin.</p>
+  <div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie" aria-current="page">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div>
+  <p class="lead">Où skier demain ?</p>
+  <p>Votre départ, votre niveau : les plus belles descentes compatibles avec le bulletin, avec la météo et la neige en prime.</p>
  </div>
 </header>
 
@@ -57,6 +58,8 @@
    <div class="field"><label for="lvl">Niveau de ski (cotation maximale)</label><select id="lvl"><option value="1">1 · pentes douces, moins de 30°</option><option value="2" selected>2 · pentes jusqu'à 35° environ</option><option value="3">3 · pentes de 35-40°, passages à 45°</option><option value="4">4 · pentes et couloirs à 40-45°</option><option value="5">5 · très raide, 45° et plus</option></select></div>
    <div class="field"><label for="dmax">Dénivelé maximum</label><select id="dmax"><option value="600">600 m</option><option value="900">900 m</option><option value="1200" selected>1 200 m</option><option value="1500">1 500 m</option><option value="2500">Pas de limite</option></select></div>
    <div class="field"><label for="freq">Fréquentation</label><select id="freq"><option value="indif">Indifférent</option><option value="calme">Plutôt tranquille</option><option value="frequente">Plutôt fréquentée (traces probables)</option></select></div>
+   <div class="field"><label for="envie">Envie</label><select id="envie"><option value="indif">Indifférent</option><option value="neige">La plus belle neige d'abord</option></select></div>
+   <div class="field"><label for="meteo">Météo</label><select id="meteo"><option value="indif">Indifférent</option><option value="beau">Privilégier le beau temps</option><option value="eviter">Écarter le mauvais temps</option></select></div>
    <div class="field"><label for="jour">Pour</label><select id="jour"><option value="demain">Demain</option><option value="auj">Aujourd'hui</option></select></div>
    <button class="btn primary" id="find" type="button" disabled>Trouver des sorties</button>
    <p id="status" class="small full" aria-live="polite"></p>
@@ -81,6 +84,8 @@
 .badge{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#0c1620}
 .badge.ok{background:#9be15d}.badge.prudence{background:#ff9a1f}.badge.non{background:#ff3b2f;color:#fff}.badge.hors{background:var(--line);color:var(--ink)}
 .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;font-size:15px}
+.snow{margin:4px 0 0;font-size:15px}.snow summary{cursor:pointer;list-style:none}.snow summary::-webkit-details-marker{display:none}.snow summary::after{content:" ▾";color:var(--soft)}.snow.good b{color:light-dark(#1f7a1f,#9be15d)}.snow.bad b{color:var(--soft)}.snow ul{margin:4px 0;padding-inline-start:20px;font-size:14px}.snow p{margin:2px 0}
+.wx{margin:6px 0 0;font-size:15px}.wx .conf{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--snow);border:1px solid var(--line);white-space:nowrap}.wx .conf.inc{border-color:var(--r3)}.wxb{display:block;font-size:13px;color:var(--soft)}.wx b{font-weight:600}.wx span{color:var(--soft);font-size:14px}.wx.bad b{color:light-dark(#b3261e,#ff8a80)}
 .card ul{margin:0;padding-inline-start:18px;font-size:15px}
 .card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .card .acts a{text-decoration:none;display:inline-flex;align-items:center}
@@ -95,8 +100,10 @@ details.more li{margin:4px 0;font-size:15px}
   <div class="keys"><span><i style="background:#9be15d"></i>Compatible avec le bulletin</span><span><i style="background:#ff9a1f"></i>Possible avec prudence</span><span><i style="background:#ff3b2f"></i>Déconseillé avec ce bulletin</span><span><i style="background:#fff"></i>Départ</span></div>
   <div id="map" role="region" aria-label="Carte des suggestions"></div>
   <div id="list"></div>
+  <details class="more" id="uglybox" hidden><summary id="uglysum"></summary><ul id="uglylist"></ul></details>
   <details class="more" id="nonbox"><summary id="nonsum"></summary><ul id="nonlist"></ul></details>
   <p class="small" id="horsnote"></p>
+  <p class="small" id="wxnote"></p>
  </div>
 </section>
 
@@ -119,6 +126,10 @@ details.more li{margin:4px 0;font-size:15px}
     <p>Cotation de ski (échelle Toponeige, de 1 à 5) au plus égale à votre niveau, dénivelé positif au plus égal au maximum choisi. Les fiches sans dénivelé renseigné sont gardées et signalées.</p>
    </div>
    <div>
+    <h3>La qualité de la neige</h3>
+    <p>Parce qu'une bonne trace, c'est aussi une belle descente, chaque suggestion indique une qualité de neige probable : conditions décrites dans les sorties publiées ces 10 derniers jours sur Camptocamp, neige froide ou de printemps citée par le bulletin selon l'orientation, neige fraîche des 7 derniers jours, lumière et vent. C'est une estimation à confirmer sur place. Comme la météo, elle ne départage que des sorties qui ont le même avis du bulletin.</p>
+    <h3>La météo</h3>
+    <p>Pour chaque suggestion : le ciel prévu entre 8h et 14h, les rafales et l'isotherme, un indice de fiabilité, et ce qu'en dit le bulletin du massif. On part du bulletin de Météo-France, on affine au point de départ avec le modèle AROME, et on compare avec deux autres modèles. La météo ne départage que des sorties qui ont le même avis du bulletin avalanche. <a href="aide.html#methode-meteo">Toute la méthode</a>.</p>
     <h3>La fréquentation</h3>
     <p>Elle est estimée à partir des sorties publiées sur Camptocamp ces 30 derniers jours pour chaque itinéraire : forte à partir de 5, moyenne de 2 à 4, faible en dessous. Seule une partie des skieurs publie ses sorties, c'est donc un ordre de grandeur. La fréquentation départage les suggestions sans jamais passer avant le bulletin.</p>
     <p>Une pente souvent tracée a tendance à être mieux stabilisée, mais du monde au-dessus de soi est un danger de plus. Peu fréquentée veut aussi dire : pas de traces et peu d'aide en cas de problème.</p>
@@ -147,10 +158,10 @@ details.more li{margin:4px 0;font-size:15px}
 </footer>
 
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js?v=6"></script>
-<script src="assets/terrain.js?v=6"></script>
-<script src="assets/reco.js?v=6"></script>
-<script src="assets/common.js?v=6"></script>
+<script src="assets/map.js?v=9"></script>
+<script src="assets/terrain.js?v=9"></script>
+<script src="assets/reco.js?v=9"></script>
+<script src="assets/common.js?v=9"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -168,10 +179,10 @@ let D=null,home=null,map=null,lyr=null;
 
 // Réglages mémorisés sur l'appareil
 let saved={};try{saved=JSON.parse(localStorage.getItem("reco")||"{}")}catch(e){}
-["tmax","lvl","dmax","freq"].forEach(id=>{if(saved[id])$(id).value=saved[id]});
+["tmax","lvl","dmax","freq","meteo","envie"].forEach(id=>{if(saved[id])$(id).value=saved[id]});
 if(saved.home){home=saved.home;$("home").value=home.label;}
-const save=()=>{try{localStorage.setItem("reco",JSON.stringify({home,tmax:$("tmax").value,lvl:$("lvl").value,dmax:$("dmax").value,freq:$("freq").value}))}catch(e){}};
-["tmax","lvl","dmax","freq"].forEach(id=>$(id).addEventListener("change",save));
+const save=()=>{try{localStorage.setItem("reco",JSON.stringify({home,tmax:$("tmax").value,lvl:$("lvl").value,dmax:$("dmax").value,freq:$("freq").value,meteo:$("meteo").value,envie:$("envie").value}))}catch(e){}};
+["tmax","lvl","dmax","freq","meteo","envie"].forEach(id=>$(id).addEventListener("change",save));
 const ready=()=>{$("find").disabled=!home};ready();
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j}).catch(()=>{});
@@ -238,9 +249,18 @@ $("find").addEventListener("click",async()=>{
   let outs=[];
   try{for(let off=0;off<400;off+=100){const r=await fetch(`https://api.camptocamp.org/outings?act=skitouring&bbox=${bb}&limit=100&offset=${off}&pl=fr`);if(!r.ok)break;const j=await r.json();const d=j.documents||[];outs=outs.concat(d.map(Reco.outing));if(d.length<100)break}}catch(e){}
   Reco.attachFreq(R,outs,iso2(new Date()));
+  $("status").textContent="Prévisions météo des itinéraires…";
+  const day=wantDate(),wx=await meteo(R.filter(r=>r.c.status==="ok"||r.c.status==="prudence").slice(0,80),day);
   R.sort(Reco.rankWith($("freq").value));
-  const good=R.filter(r=>r.c.status==="ok"||r.c.status==="prudence").slice(0,12),non=R.filter(r=>r.c.status==="non"),hors=R.filter(r=>r.c.status==="hors");
-  render(iso,good,non,hors,before,R.length);
+  // Le bulletin passe toujours avant la météo : on ne trie par le temps qu'à l'intérieur d'un même statut.
+  const S={ok:0,prudence:1,non:2,hors:3},mode=$("meteo").value,envie=$("envie").value;
+  R.forEach(r=>{if(r.c.status==="ok"||r.c.status==="prudence")r.p=Reco.plaisir(r,r.b,r.m&&D.neige7j?D.neige7j[r.m.id]:null,r.w,iso2(new Date()))});
+  const ps=r=>r.p&&r.p.score!=null?r.p.score:0.5,ws=r=>r.w?r.w.score:2;
+  if(envie==="neige"||(mode!=="indif"&&wx))R.sort((a,b)=>S[a.c.status]-S[b.c.status]||(envie==="neige"?ps(b)-ps(a):0)||(mode!=="indif"&&wx?ws(a)-ws(b):0));
+  const cand=R.filter(r=>r.c.status==="ok"||r.c.status==="prudence");
+  const ugly=mode==="eviter"&&wx?cand.filter(r=>r.w&&r.w.bad):[];
+  const good=cand.filter(r=>!ugly.includes(r)).slice(0,12),non=R.filter(r=>r.c.status==="non"),hors=R.filter(r=>r.c.status==="hors");
+  render(iso,good,non,hors,before,R.length,ugly,wx);
   $("status").textContent="Calcul des temps de route…";
   for(const r of good.slice(0,8)){
    try{const j=await (await fetch("https://api.camptocamp.org/routes/"+r.id)).json();r.access=Reco.accessPoint(j)}catch(e){}
@@ -251,20 +271,66 @@ $("find").addEventListener("click",async()=>{
  finally{$("find").disabled=false}
 });
 
+function wantDate(){const t=new Date();return iso($("jour").value==="demain"?new Date(t.getFullYear(),t.getMonth(),t.getDate()+1):t)}
+// Météo : méthode détaillée dans aide.html#methode-meteo.
+// 1) le bulletin de Météo-France (ciel, mer de nuages) sert de socle ; 2) AROME via Open-Meteo donne le détail au point ;
+// 3) ICON et ECMWF servent à mesurer l'accord entre modèles ; 4) en cas de désaccord avec des précipitations, le bulletin tranche.
+const MODELS=["meteofrance_seamless","icon_seamless","ecmwf_ifs025"],HV="cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation,snowfall,wind_gusts_10m,freezing_level_height";
+const PRECIP=c=>c!=null&&c>=50,CIELI={0:"☀️",1:"🌤️",2:"⛅",3:"🌥️",4:"☁️",6:"🌤️",7:"☀️",32:"🌫️",38:"🌫️"};
+function pickModel(h,m){if(!h)return null;if(!m)return h;const o={time:h.time};let n=0;HV.split(",").forEach(k=>{const v=h[k+"_"+m];if(v){o[k]=v;n++}});return n?o:null}
+function beraMeteo(r,day){const b=r.m&&D.bulletins.find(x=>x.massif===r.m.id&&x.date===day);return b&&b.meteo&&b.meteo.echeances&&b.meteo.echeances.length?b.meteo:null}
+async function omFetch(L5,day,models){
+ const el=r=>{const a=r.zmin||r.zmax,b=r.zmax||r.zmin;return a&&b?Math.round((a+b)/2):"nan"};
+ const q={latitude:L5.map(r=>r.pt.lat.toFixed(3)).join(","),longitude:L5.map(r=>r.pt.lon.toFixed(3)).join(","),elevation:L5.map(el).join(","),hourly:HV,timezone:"Europe/Paris",start_date:day,end_date:day};
+ if(models)q.models=models.join(",");
+ const r=await fetch("https://api.open-meteo.com/v1/forecast?"+new URLSearchParams(q));if(!r.ok)throw r.status;let j=await r.json();return Array.isArray(j)?j:[j];
+}
+function wxOf(r,h,models,day){
+ const sums=(models||[null]).map(m=>Reco.meteoResume(pickModel(h,m),day)).filter(Boolean);
+ if(!sums.length)return null;
+ const bm=beraMeteo(r,day),day12=bm?(bm.echeances.find(e=>e.h===12)||bm.echeances[0]):null;
+ const mer=bm?Math.max(0,...bm.echeances.filter(e=>e.h>=6&&e.h<=12).map(e=>e.mer_nuages||0)):0,alt=r.zmax||r.zmin||0;
+ let w=sums[0];const above=mer>0&&alt>mer+100;
+ if(above){const ww=Reco.meteoResume(pickModel(h,models?models[0]:null),day,true);if(ww&&!ww.bad){w={...ww,label:"☀️ Beau au-dessus de "+mer+" m",k:"beau",score:0,bad:false}}}
+ const sc=sums.map(x=>x.score),spread=Math.max(...sc)-Math.min(...sc);
+ let conf=sums.length<2?null:spread<=1?"Prévision fiable":spread<=2?"Assez fiable":"Incertaine";
+ // Le bulletin tranche : s'il annonce des précipitations en journée et que le modèle ne les voit pas, on retient le bulletin.
+ const bp=bm?bm.echeances.filter(e=>e.h>=6&&e.h<=12).find(e=>PRECIP(e.ciel)):null;
+ if(bp&&!(w.k==="pluie"||w.k==="neige"||w.k==="averses")){w={...w,k:"bera",label:"🌨️ "+((bp.lib||"précipitations")[0].toUpperCase()+(bp.lib||"précipitations").slice(1))+" (bulletin)",score:3.5,bad:true};conf="Incertaine"}
+ else if(day12&&(day12.ciel===0||day12.ciel===1)&&w.score>=2&&!above&&conf)conf="Incertaine";
+ return{...w,conf,bera:bm?{lib:day12&&day12.lib,mer,pn:day12&&day12.pluie_neige}:null};
+}
+async function meteo(list,day){
+ if(!list.length)return false;let ok=false;
+ for(let i=0;i<list.length;i+=50){
+  const L5=list.slice(i,i+50);let res=null,models=MODELS;
+  try{res=await omFetch(L5,day,MODELS)}catch(e){try{res=await omFetch(L5,day,["meteofrance_seamless"]);models=["meteofrance_seamless"]}catch(e2){try{res=await omFetch(L5,day,null);models=null}catch(e3){}}}
+  if(!res)continue;ok=true;
+  res.forEach((x,k)=>{if(L5[k])L5[k].w=wxOf(L5[k],x.hourly,models,day)});
+ }
+ return ok;
+}
+function wxLine(w){if(!w)return"";const d=[w.g!=null?"rafales "+w.g+" km/h":"",w.pr>0?w.pr+" mm":"",w.iso?"iso 0 : "+w.iso+" m":""].filter(Boolean);
+ const b=w.bera&&(w.bera.lib||w.bera.mer)?`<span class="wxb">Bulletin : ${esc([w.bera.lib?w.bera.lib+" à midi":"",w.bera.mer?"mer de nuages vers "+w.bera.mer+" m":"",w.bera.pn>0?"pluie-neige "+w.bera.pn+" m":""].filter(Boolean).join(" · "))}</span>`:"";
+ return `<p class="wx ${w.bad?"bad":""}"><b>${esc(w.label)}</b> <span>8h-14h${d.length?" · "+d.join(" · "):""}</span>${w.conf?` <em class="conf ${w.conf==="Incertaine"?"inc":""}">${w.conf}</em>`:""}${b}</p>`}
+function snowLine(p){if(!p)return"";const c=p.score==null?"":p.score>=1.5?"good":p.score<-0.5?"bad":"";return `<details class="snow ${c}"><summary><b>❄️ ${esc(p.label)}</b></summary>${p.why.length?`<ul>${p.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p class='small'>Aucune sortie récente ni indice dans le bulletin.</p>"}<p class="small">Estimation à partir des sorties publiées, du bulletin et de la météo : à confirmer sur place.</p></details>`}
 function card(r){
  const f=[r.dplus?r.dplus+" m D+":"D+ non renseigné",r.rating?"cotation "+r.rating:"",r.zmax?"jusqu'à "+r.zmax+" m":"",r.orientations.length?r.orientations.map(o=>FR[o]).join(", "):"",r.m?r.m.nom:""].filter(Boolean);
- return `<article class="card ${r.c.status}" id="r${r.id}"><span class="badge ${r.c.status}">${LBL[r.c.status]}</span><h3>${esc(r.name)}</h3><p class="small" style="margin:0">${esc(r.range)} · <span class="drive">≈ ${Math.round(r.km)} km à vol d'oiseau</span></p><div class="facts">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="small" style="margin:0">${esc(freqLine(r.freq))}${r.freq&&r.freq.last?` · <a href="https://www.camptocamp.org/outings/${esc(r.freq.last.id)}">lire</a>`:""}</p><ul>${r.c.why.map(w=>`<li>${esc(fr(w))}</li>`).join("")}${r.note==="tendance"?"<li>Bulletin de demain pas encore paru : tendance prise en compte</li>":""}</ul><div class="acts"><a class="btn primary" href="itineraire.html?lien=${encodeURIComponent(r.page)}">${r.hasTrace?"Analyser la trace":"Vérifier la fiche"}</a><a class="btn" href="${esc(r.page)}">Fiche Camptocamp</a></div></article>`;
+ return `<article class="card ${r.c.status}" id="r${r.id}"><span class="badge ${r.c.status}">${LBL[r.c.status]}</span><h3>${esc(r.name)}</h3><p class="small" style="margin:0">${esc(r.range)} · <span class="drive">≈ ${Math.round(r.km)} km à vol d'oiseau</span></p><div class="facts">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${wxLine(r.w)}${snowLine(r.p)}<p class="small" style="margin:0">${esc(freqLine(r.freq))}${r.freq&&r.freq.last?` · <a href="https://www.camptocamp.org/outings/${esc(r.freq.last.id)}">lire</a>`:""}</p><ul>${r.c.why.map(w=>`<li>${esc(fr(w))}</li>`).join("")}${r.note==="tendance"?"<li>Bulletin de demain pas encore paru : tendance prise en compte</li>":""}</ul><div class="acts"><a class="btn primary" href="itineraire.html?lien=${encodeURIComponent(r.page)}">${r.hasTrace?"Analyser la trace":"Vérifier la fiche"}</a><a class="btn" href="${esc(r.page)}">Fiche Camptocamp</a></div></article>`;
 }
 function updCard(r,min){
  const el=document.querySelector(`#r${r.id} .drive`);if(!el)return;
  if(r.drive!=null){el.textContent=(r.access&&r.access.name?"parking "+r.access.name+" · ":"")+"≈ "+r.drive+" min de route"+(r.drive>min?" (au-delà de votre limite)":"");if(r.drive>min+10)el.closest(".card").classList.add("far")}
 }
-function render(iso,good,non,hors,before,after){
+function render(iso,good,non,hors,before,after,ugly=[],wx=null){
  $("res").classList.add("on");
  const nok=good.filter(r=>r.c.status==="ok").length;
  $("sum").textContent=good.length?`${good.length} idée${good.length>1?"s":""} de sortie, dont ${nok} compatible${nok>1?"s":""} avec le bulletin`:"Aucune sortie ne convient avec ces critères et ce bulletin";
  $("sumsub").textContent=`${before} itinéraires dans la zone, ${after} à votre niveau et dans votre dénivelé.`+(non.length?` ${non.length} déconseillé${non.length>1?"s":""} avec ce bulletin, listé${non.length>1?"s":""} plus bas.`:"");
  $("list").innerHTML=good.map(card).join("")||`<p>Essayez un temps de route plus long, un autre jour, ou restez sur des pentes de moins de 30° bien connues.</p>`;
+ $("uglybox").hidden=!ugly.length;$("uglysum").textContent=`${ugly.length} sortie${ugly.length>1?"s":""} compatible${ugly.length>1?"s":""} avec le bulletin mais avec du mauvais temps prévu`;
+ $("uglylist").innerHTML=ugly.map(r=>`<li><a href="${esc(r.page)}">${esc(r.name)}</a> · ${esc(r.w.label)}${r.w.g!=null?" · rafales "+r.w.g+" km/h":""}</li>`).join("");
+ $("wxnote").innerHTML=wx?`Météo : bulletin de Météo-France + modèle AROME au point de départ (via <a href="https://open-meteo.com/">Open-Meteo</a>), comparé à deux autres modèles. <a href="aide.html#methode-meteo">Notre méthode météo</a>.`:`Météo indisponible pour le moment : les suggestions sont classées selon le bulletin seulement.`;
  $("nonbox").hidden=!non.length;$("nonsum").textContent=`${non.length} itinéraire${non.length>1?"s":""} déconseillé${non.length>1?"s":""} avec ce bulletin`;
  $("nonlist").innerHTML=non.slice(0,40).map(r=>`<li><a href="${esc(r.page)}">${esc(r.name)}</a> · ${esc(r.rating||"?")} · ${esc(fr(r.c.why.slice(0,2).join(" ; ")))}</li>`).join("");
  $("horsnote").textContent=hors.length?`${hors.length} itinéraire${hors.length>1?"s":""} sans bulletin suivi pour ce jour (hors des massifs du bulletin, ou bulletin pas encore paru) ne ${hors.length>1?"sont":"est"} pas classé${hors.length>1?"s":""}.`:"";

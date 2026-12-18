@@ -132,11 +132,56 @@
       (pref === "calme" ? (a.freq ? a.freq.n30 : 0) - (b.freq ? b.freq.n30 : 0) : pref === "frequente" ? (b.freq ? b.freq.n30 : 0) - (a.freq ? a.freq.n30 : 0) : 0) ||
       rank(a, b);
   }
+  // Météo d'un itinéraire pour la journée de ski (8h-14h), à partir des prévisions horaires d'Open-Meteo.
+  const METEO = { beau: "☀️ Beau", variable: "🌤️ Éclaircies", nuageux: "⛅ Nuageux", couvert: "☁️ Couvert", averses: "🌦️ Quelques averses", pluie: "🌧️ Pluie", neige: "🌨️ Neige", vent: "💨 Vent fort", inconnu: "Météo indisponible" };
+  function meteoResume(h, date, sansBas) {
+    if (!h || !h.time) return null;
+    const idx = h.time.map((t, i) => [t, i]).filter(([t]) => t.slice(0, 10) === date && +t.slice(11, 13) >= 8 && +t.slice(11, 13) <= 14).map(x => x[1]);
+    if (!idx.length) return null;
+    const v = k => idx.map(i => (h[k] || [])[i]).filter(x => x != null && isFinite(x));
+    const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null, sum = a => a.reduce((s, x) => s + x, 0);
+    const cloud = sansBas ? avg(idx.map(i => Math.max((h.cloud_cover_mid || [])[i] ?? 0, (h.cloud_cover_high || [])[i] ?? 0))) : avg(v("cloud_cover")), pr = sum(v("precipitation")), sn = sum(v("snowfall")), gs = v("wind_gusts_10m"), g = gs.length ? Math.max(...gs) : null, iso = avg(v("freezing_level_height"));
+    let k, score;
+    if (pr >= 2) { k = sn >= 1 ? "neige" : "pluie"; score = 4; }
+    else if (g != null && g >= 60) { k = "vent"; score = 3.5; }
+    else if (pr >= 0.3) { k = "averses"; score = 3; }
+    else if (cloud == null) { k = "inconnu"; score = 2; }
+    else if (cloud < 30) { k = "beau"; score = 0; }
+    else if (cloud < 60) { k = "variable"; score = 1; }
+    else if (cloud < 85) { k = "nuageux"; score = 2; }
+    else { k = "couvert"; score = 2.5; }
+    return { k, label: METEO[k], score, bad: score >= 2.5, cloud: cloud == null ? null : Math.round(cloud), pr: Math.round(pr * 10) / 10, sn: Math.round(sn * 10) / 10, g: g == null ? null : Math.round(g), iso: iso == null ? null : Math.round(iso / 100) * 100 };
+  }
+  // Plaisir de descente : estimation de la qualité de la neige, d'après les sorties récentes publiées,
+  // le texte du bulletin, la neige fraîche des 7 derniers jours, l'orientation et la météo. Ce n'est qu'une indication.
+  const OMBRE = ["N", "NE", "NW"], SOLEIL = ["SE", "S", "SW"];
+  function plaisir(r, b, n7, w, today) {
+    const day = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+    let s = 0, k = 0, spring = false; const why = [];
+    const o = r.orientations || [], ombre = o.some(x => OMBRE.includes(x)), soleil = o.some(x => SOLEIL.includes(x));
+    const C = { excellent: 3, good: 2, average: 1, poor: -0.5, awful: -1.5 }, CL = { excellent: "excellentes", good: "bonnes", average: "moyennes", poor: "mauvaises", awful: "très mauvaises" };
+    const last = r.freq && r.freq.last;
+    if (last && last.cond && C[last.cond] != null && last.date && day(today) - day(last.date) <= 10) {
+      s += C[last.cond] * 1.5; k++; why.push("Conditions " + CL[last.cond] + " dans une sortie publiée le " + last.date.slice(8, 10) + "/" + last.date.slice(5, 7));
+    }
+    const t = ((b && b.qualite) || "") + " " + ((b && b.enneigement) || "");
+    if (/poudr|neige (fra[iî]che|l[ée]g[èe]re|froide)/i.test(t) && ombre) { s += 1; k++; why.push("Neige froide ou poudreuse citée par le bulletin, et pentes à l'ombre"); }
+    if (/printemps|moquette|transform[ée]e|d[ée]caill/i.test(t) && soleil) { s += 1; k++; spring = true; why.push("Neige de printemps citée par le bulletin, en pentes au soleil"); }
+    if (/cro[uû]t|carton|neige dure|durcie|gel[ée]e|verglac|soupe|lourde|pel[ée]s?/i.test(t)) { s -= 0.5; k++; why.push("Le bulletin signale aussi de la neige difficile (croûte, neige dure ou lourde) par endroits"); }
+    if (n7 && n7.cumul != null) {
+      if (n7.cumul >= 15 && ombre) { s += n7.cumul >= 30 ? 1.5 : 1; k++; why.push("≈ " + n7.cumul + " cm de neige fraîche en 7 jours"); }
+      else if (n7.cumul < 5) { s -= 0.25; why.push("Peu de neige fraîche ces 7 derniers jours"); }
+    }
+    if (w) { if (w.k === "beau") s += 0.5; if (w.k === "couvert" || w.k === "averses") { s -= 0.5; why.push("Lumière plate probable : relief moins lisible à la descente"); } if (w.k === "vent") { s -= 0.5; why.push("Vent fort : neige souvent travaillée"); } }
+    if (!k) return { score: null, label: "Neige : pas d'info", why };
+    const label = s >= 3 ? (spring ? "Moquette probable" : "Poudre probable") : s >= 1.5 ? "Belle neige possible" : s >= -0.5 ? "Neige mitigée" : "Neige pénible";
+    return { score: Math.round(s * 10) / 10, label, why };
+  }
   // Point d'accès (parking) d'une fiche détaillée.
   function accessPoint(doc) {
     const w = ((doc.associations || {}).waypoints || []).find(x => x.waypoint_type === "access");
     try { if (w) { const c = JSON.parse(w.geometry.geom).coordinates; return { ...T.merc(c[0], c[1]), name: ((w.locales || [])[0] || {}).title || "" }; } } catch (e) {}
     return null;
   }
-  root.Reco = { outing, attachFreq, rankWith, FQ, toMerc, rings, inPoly, distToPoly, bbox, route, classify, rank, accessPoint, ratingInt };
+  root.Reco = { plaisir, meteoResume, METEO, outing, attachFreq, rankWith, FQ, toMerc, rings, inPoly, distToPoly, bbox, route, classify, rank, accessPoint, ratingInt };
 })(typeof window !== "undefined" ? window : globalThis);

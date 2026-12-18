@@ -16,9 +16,10 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="assets/fonts.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
 .start{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -32,9 +33,9 @@
 <body>
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide" aria-current="page">Apprendre</a></nav></div>
+  <div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide" aria-current="page">Apprendre</a></nav></div>
   <p class="lead">Comment se servir du site, et ce que veulent dire les mots</p>
-  <div class="toc"><a href="apprendre.html">← Modules de formation</a><a href="#demarrer">Par où commencer</a><a href="#lire">Lire le bulletin</a><a href="#glossaire">Glossaire</a><a href="#ressources">Sources</a></div>
+  <div class="toc"><a href="apprendre.html">← Modules de formation</a><a href="#demarrer">Par où commencer</a><a href="#lire">Lire le bulletin</a><a href="#glossaire">Glossaire</a><a href="#methode-meteo">Méthode météo</a><a href="#ressources">Sources</a></div>
  </div>
 </header>
 
@@ -166,12 +167,12 @@
    <a class="r" href="https://www.data.gouv.fr/datasets/archive-des-bulletins-avalanches"><b>Contours des massifs<em class="st">utilisé</em></b><span>Limites officielles des massifs du BERA publiées par Météo-France sur data.gouv.fr (Licence Ouverte 2.0). Ce sont les zones colorées de la carte.</span></a>
    <a class="r" href="https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"><b>Bulletins voisins (EAWS)<em class="st">utilisé</em></b><span>AINEVA Piémont (IT-21), Val d'Aoste (IT-23) et Centre de Lauegi d'Aran (ES-CT-L), publiés par avalanche.report au format européen.</span></a>
    <a class="r" href="https://geoservices.ign.fr/"><b>IGN Géoplateforme<em class="st">utilisé</em></b><span>Fonds de carte (plan, photos aériennes), carte des pentes, altitudes du relief (RGE ALTI) pour calculer pente et orientation, recherche d'adresse et temps de route.</span></a>
+   <a class="r" href="https://open-meteo.com/"><b>Open-Meteo<em class="st">utilisé</em></b><span>Prévisions météo horaires (nuages, précipitations, rafales, isotherme) pour classer les idées de sorties dans « Trouver ». Données sous licence CC BY 4.0, issues notamment des modèles de Météo-France.</span></a>
    <a class="r" href="https://www.camptocamp.org/"><b>Camptocamp<em class="st">utilisé</em></b><span>Itinéraires de ski de randonnée et sorties récentes pour « Vérifier » et « Trouver » (licence CC-BY-SA). Chaque suggestion renvoie à sa fiche.</span></a>
    <a class="r" href="https://www.skipass.com/news/meteo-jeudi-17-decembre-neige-montagne.html"><b>Actualité météo montagne<em class="st">utilisé</em></b><span>Skipass, ICI Pays de Savoie, MeteoNews : récit de la saison avant les BERA disponibles (voir le journal).</span></a>
   </div>
   <h3>Prévues ou consultées pour le bilan du samedi</h3>
   <div class="res">
-   <a class="r" href="https://open-meteo.com/"><b>Open-Meteo<em class="st p">prévu</em></b><span>Vent horaire en altitude et nuits claires, gratuit et sans clé. Bloqué depuis l'outil pour l'instant.</span></a>
    <a class="r" href="https://www.data.gouv.fr/datasets/reseau-de-balises-et-donnees-meteo-de-la-ffvl"><b>Balises FFVL<em class="st p">prévu</em></b><span>Vent mesuré par le réseau des parapentistes, toutes les 5 minutes, 72 h d'historique.</span></a>
    <a class="r" href="https://www.meteociel.fr/obs/neige_nivoses.php"><b>Stations Nivôse<em class="st p">prévu</em></b><span>Hauteurs de neige mesurées (Galibier, Meije…) et variation sur 24 h.</span></a>
    <a class="r" href="https://www.data-avalanche.org/"><b>data-avalanche.org<em class="st p">bilan hebdo</em></b><span>Avalanches et accidents observés, partenaire de l'ANENA.</span></a>
@@ -180,6 +181,28 @@
    <a class="r" href="https://www.data.gouv.fr/reuses/analyse-des-bulletins-de-risques-avalanches-depuis-2016"><b>BERA depuis 2016<em class="st p">à venir</em></b><span>Historique pour comparer la saison à une saison normale.</span></a>
    <a class="r" href="https://anena.org/"><b>ANENA<em class="st p">pour apprendre</em></b><span>Association nationale pour l'étude de la neige et des avalanches : formations, ressources sur la nivologie.</span></a>
   </div>
+ </div>
+</section>
+
+<section class="band" id="methode-meteo">
+ <div class="wrap" style="max-width:76ch">
+  <h2>Notre méthode météo</h2>
+  <p>En montagne, aucune source météo n'est parfaite seule. On croise donc trois niveaux, du plus fiable au plus fin.</p>
+  <h3>1. Le bulletin de Météo-France, en socle</h3>
+  <p>Chaque BERA contient une prévision rédigée par les prévisionnistes montagne de Météo-France, pour le massif : ciel à 6h, 12h et 18h, vent à deux altitudes, isotherme 0 °C, limite pluie-neige et altitude de la mer de nuages. C'est l'avis d'un humain, cohérent avec le risque d'avalanche. Sa limite : une seule valeur pour tout le massif.</p>
+  <h3>2. AROME au point de départ, pour le détail</h3>
+  <p>Pour chaque itinéraire, on interroge le modèle AROME de Météo-France (maille d'environ 1,5 km), via le service Open-Meteo, au point de départ de la fiche et à mi-altitude de l'itinéraire. On retient la tranche 8h-14h : nuages, précipitations, rafales, isotherme. Sa limite : c'est la sortie brute d'un modèle, sans relecture humaine, et le relief fin des montagnes reste difficile à simuler.</p>
+  <h3>3. La mer de nuages</h3>
+  <p>Un modèle compte les nuages bas dans la couverture totale : la vallée apparaît « couverte » alors qu'il fait beau plus haut. Quand le bulletin annonce une mer de nuages et que l'itinéraire monte au-dessus, on ne regarde que les nuages moyens et hauts, et on affiche « Beau au-dessus de … m ».</p>
+  <h3>4. L'accord entre modèles</h3>
+  <p>On compare AROME à deux autres modèles, ICON (service météo allemand) et ECMWF (centre européen). S'ils annoncent le même temps : « Prévision fiable ». S'ils divergent un peu : « Assez fiable ». S'ils divergent franchement : « Incertaine ».</p>
+  <h3>5. Le bulletin tranche</h3>
+  <p>Si le bulletin annonce des précipitations en journée et que le modèle ne les voit pas, on retient le bulletin et la prévision est marquée « Incertaine ». Si le bulletin annonce un ciel clair et le modèle un ciel chargé, la prévision est aussi marquée « Incertaine ».</p>
+  <h3>Ce que la météo ne fait jamais</h3>
+  <p>Elle ne fait jamais remonter une sortie déconseillée par le bulletin d'avalanche : elle départage seulement des sorties qui ont le même avis du bulletin. Le beau temps ne rend pas une pente plus sûre ; il la rend plus agréable.</p>
+  <h3>Pour aller plus loin</h3>
+  <p>Avant de partir, regardez aussi la <a href="https://meteofrance.com/meteo-montagne">météo montagne de Météo-France</a>. Les pratiquants complètent souvent avec une prévision en un point précis (comme Meteoblue) ou des cartes de modèles (comme Windy ou Meteociel). Et sur place, le ciel a toujours le dernier mot.</p>
+  <p class="small">Sources : bulletins Météo-France (Licence Ouverte) ; prévisions Open-Meteo (CC BY 4.0), modèles Météo-France AROME et ARPEGE, DWD ICON, ECMWF IFS.</p>
  </div>
 </section>
 
@@ -192,9 +215,9 @@
   <h3>Responsabilité</h3>
   <p>Les informations sont reprises des bulletins officiels de Météo-France et de sources ouvertes, sans garantie d'exactitude ni de mise à jour. Elles ne remplacent ni le bulletin officiel, ni une formation, ni l'observation sur le terrain. Chaque pratiquant reste seul juge de ses choix en montagne.</p>
   <h3>Vos données</h3>
-  <p>Pas de compte, pas de cookie, pas de mesure d'audience. Les massifs suivis et vos critères de recherche restent dans votre navigateur. Votre position, si vous l'autorisez, n'est enregistrée nulle part : elle est envoyée à l'IGN uniquement pour calculer la zone accessible en voiture. Un lien ou une trace que vous analysez reste sur votre appareil ; seules les altitudes des points sont demandées à l'IGN.</p>
+  <p>Pas de compte, pas de cookie, pas de mesure d'audience. Les massifs suivis et vos critères de recherche restent dans votre navigateur. Votre position, si vous l'autorisez, n'est enregistrée nulle part : elle est envoyée à l'IGN uniquement pour calculer la zone accessible en voiture. Un lien ou une trace que vous analysez reste sur votre appareil ; seules les altitudes des points sont demandées à l'IGN. Pour la météo, seules les coordonnées des itinéraires proposés sont envoyées à Open-Meteo.</p>
   <h3>Licences</h3>
-  <p>Bulletins et contours des massifs : Météo-France, Licence Ouverte. Cartes et relief : IGN. Itinéraires : Camptocamp, CC-BY-SA. Carte interactive : Leaflet (BSD-2). Contours des pays : Natural Earth (domaine public). Polices Barlow : SIL Open Font License.</p>
+  <p>Bulletins et contours des massifs : Météo-France, Licence Ouverte. Cartes et relief : IGN. Itinéraires : Camptocamp, CC-BY-SA. Météo : Open-Meteo, CC BY 4.0. Carte interactive : Leaflet (BSD-2). Contours des pays : Natural Earth (domaine public). Polices Barlow : SIL Open Font License.</p>
  </div>
 </section>
 

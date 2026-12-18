@@ -1,7 +1,7 @@
 {
  "name": "La Bonne Trace",
  "short_name": "Bonne Trace",
- "description": "Risque d'avalanche expliqué massif par massif, vérification d'itinéraire et idées de sorties, pour les Alpes, les Pyrénées et la Corse.",
+ "description": "Bon spot. Bon jour. Belle descente. Avalanche, météo et neige pour le ski de randonnée, dans 35 massifs.",
  "lang": "fr",
  "start_url": "./index.html",
  "scope": "./",
@@ -9,7 +9,17 @@
  "background_color": "#0c1620",
  "theme_color": "#0c1620",
  "icons": [
-  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
  ]
 }

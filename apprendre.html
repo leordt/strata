@@ -16,9 +16,10 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="assets/fonts.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
 .prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:#c9d5de}.prog i{flex:0 1 260px;height:10px;border-radius:99px;background:#24333f;overflow:hidden}.prog i span{display:block;height:100%;background:var(--r3)}
@@ -55,10 +56,10 @@ article.mod{max-width:760px;margin:0 auto}
 <body>
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide" aria-current="page">Apprendre</a></nav></div>
+  <div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide" aria-current="page">Apprendre</a></nav></div>
   <div id="hhub">
    <p class="lead">Apprendre la neige et le terrain</p>
-   <p>Des modules courts pour comprendre les avalanches et mieux choisir sa sortie, illustrés avec le bulletin du jour. Chaque module se termine par un quiz facultatif.</p>
+   <p>Des modules courts pour comprendre les avalanches et mieux choisir sa sortie, illustrés avec le bulletin du jour. Mieux lire la neige, c'est partir plus serein et profiter davantage de la descente. Chaque module se termine par un quiz facultatif.</p>
    <div class="prog" id="prog"></div>
   </div>
   <div id="hmod" hidden>
@@ -86,6 +87,7 @@ article.mod{max-width:760px;margin:0 auto}
     <a href="https://anena.org/"><b>ANENA</b><span>Association nationale pour l'étude de la neige et des avalanches : stages et ressources.</span></a>
     <a href="https://www.ffcam.fr/"><b>Club alpin (FFCAM)</b><span>Formations encadrées par des bénévoles dans les sections locales.</span></a>
     <a href="https://meteofrance.fr/sites/default/files/files/editorial/guide-avalanche-2025-meteo-france.pdf"><b>Guide avalanche de Météo-France</b><span>La référence officielle pour comprendre le bulletin (PDF).</span></a>
+    <a href="aide.html#methode-meteo"><b>Notre méthode météo</b><span>D'où vient la météo affichée, comment on la croise avec le bulletin, et ses limites.</span></a>
     <a href="aide.html"><b>Aide et glossaire</b><span>Le vocabulaire du bulletin, les sources du site et les mentions légales.</span></a>
    </div>
   </div>
