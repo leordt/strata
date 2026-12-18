@@ -1,11 +1,14 @@
 {
- "passage": "2026-12-18T13:49",
+ "passage": "2026-12-18T13:53",
  "source": null,
  "bulletins_lus": 0,
  "mis_a_jour": 0,
  "dates": [],
  "journal": [
   "archive 2026-12-17: 0 fichiers",
-  "archive 2026-12-18: 0 fichiers"
+  "  réponse : <html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>No Files Available for Listing</title> </head> <body><h1>No Files Available for Listing</h1></body> </html> ",
+  "archive 2026-12-18: 0 fichiers",
+  "  réponse : <html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>No Files Available for Listing</title> </head> <body><h1>No Files Available for Listing</h1></body> </html> ",
+  "api: pas de clé MF_API_KEY"
  ]
 }
