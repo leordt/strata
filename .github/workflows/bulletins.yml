@@ -21,9 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lire les bulletins Météo-France
+      - name: Lire les bulletins (France et pays voisins)
         env:
           MF_API_KEY: ${{ secrets.MF_API_KEY }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: python3 robot/bra.py data.json
       - name: Enregistrer et republier le site
         run: |
