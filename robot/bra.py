@@ -215,8 +215,12 @@ def from_archive(days, log):
         except Exception as e:  # dossier pas encore publié
             log.append(f"archive {d}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
             continue
-        names = sorted(set(re.findall(r'href="[^"]*/xml/([^"]+\.xml)"', html, re.I)) | set(re.findall(r'href="([^"/]+\.xml)"', html, re.I)))
+        # Liste au format page web (href) ou au format stockage S3 (<Key>).
+        cands = re.findall(r'href="([^"]+\.xml)"', html, re.I) + re.findall(r"<Key>([^<]+\.xml)</Key>", html, re.I)
+        names = sorted({c.rsplit("/", 1)[-1] for c in cands})
         log.append(f"archive {d}: {len(names)} fichiers")
+        if not names:
+            log.append("  réponse : " + re.sub(r"\s+", " ", html)[:400])
         for n in names:
             try:
                 raw = get(url + n)
@@ -235,7 +239,12 @@ def from_api(ids, key, log):
             if is_xml(raw):
                 found.append(raw)
         except Exception as e:
-            log.append(f"api {i}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
+            body = ""
+            try:
+                body = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:200]
+            except Exception:
+                pass
+            log.append(f"api {i}: {type(e).__name__} {getattr(e, 'code', '')} {body}".strip())
     log.append(f"api: {len(found)} bulletins")
     return found
 
@@ -259,11 +268,14 @@ def main(path="data.json"):
             k = (b["id"], b["valid"])
             if k not in parsed or b["diffusion"] > parsed[k]["diffusion"]:
                 parsed[k] = b
-    tomorrow = (today + timedelta(days=1)).isoformat()
-    have_tomorrow = {k[0] for k in parsed if k[1] == tomorrow}
+    # Bulletin attendu : celui du lendemain après 16h, sinon celui du jour.
+    target = (today + timedelta(days=1 if now.hour >= 16 else 0)).isoformat()
+    have = {k[0] for k in parsed if k[1] == target}
     key = os.environ.get("MF_API_KEY", "").strip()
-    if key and now.hour >= 17 and len(have_tomorrow) < len(bynum) - 2:
-        for raw in from_api([n for n in bynum if n not in have_tomorrow], key, log):
+    if not key:
+        log.append("api: pas de clé MF_API_KEY")
+    if key and len(have) < len(bynum):
+        for raw in from_api([n for n in bynum if n not in have], key, log):
             try:
                 b = parse(raw)
             except ET.ParseError:
