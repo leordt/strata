@@ -340,11 +340,13 @@ function coupe(b){
  if(lim)s+=`<rect x="0" y="0" width="${W}" height="${y(lim)}" fill="${col}" opacity=".9"/>`;
  s+=`<rect x="0" y="0" width="${W/2}" height="${H}" fill="#0c1620" opacity=".10"/></g>`;
  s+=`<path d="M0 ${base}L70 ${y(1800)}L120 ${y(2300)}L160 ${y(2700)}L210 ${top}L255 ${y(2800)}L300 ${y(2350)}L350 ${y(1900)}L${W} ${base}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
- [1500,2000,2500].forEach(a=>{s+=`<line x1="0" x2="${W}" y1="${y(a)}" y2="${y(a)}" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 4"/><text x="${W/2}" y="${y(a)-4}" text-anchor="middle" font-size="12" fill="var(--soft)">${a} m</text>`});
+ const hs0=b.hs,alts=hs0?[...new Set(Object.values(hs0).filter(v=>v&&typeof v==="object").flatMap(v=>Object.keys(v)).map(Number))].filter(a=>a>=1000&&a<=3300).sort((p,q)=>p-q):[];
+ const ly=a=>Math.min(y(a),base-16);
+ (alts.length?alts:[1500,2000,2500]).forEach(a=>{s+=`<line x1="0" x2="${W}" y1="${y(a)}" y2="${y(a)}" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 4"/><text x="${W/2}" y="${ly(a)-4}" text-anchor="middle" font-size="12" fill="var(--soft)">${a} m</text>`});
  if(lim)s+=`<line x1="0" x2="${W}" y1="${y(lim)}" y2="${y(lim)}" stroke="var(--ink)" stroke-width="2"/><text x="6" y="${y(lim)-6}" font-size="13" font-weight="600" fill="var(--ink)">${b.risque} au-dessus de ${lim} m · ${b.risque_bas||1} en dessous</text>`;
  const hs=b.hs;
- const lab=(x,a,v,anchor)=>`<g><rect x="${anchor==="end"?x-58:x}" y="${y(a)-11}" width="58" height="22" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><text x="${anchor==="end"?x-29:x+29}" y="${y(a)+1}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="var(--ink)">${v} cm</text></g>`;
- const xAt=(a,side)=>{const t=(a-1500)/1000;return side==="n"?Math.round(14+t*70):Math.round(W-14-t*70)};
+ const lab=(x,a,v,anchor)=>`<g><rect x="${anchor==="end"?x-58:x}" y="${ly(a)-11}" width="58" height="22" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><text x="${anchor==="end"?x-29:x+29}" y="${ly(a)+1}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="var(--ink)">${v} cm</text></g>`;
+ const xAt=(a,side)=>{const t=Math.max(0,Math.min(1,(a-1000)/2000));return side==="n"?Math.round(6+t*116):Math.round(W-6-t*116)};
  if(hs){
   const sides=hs.nord?[["n",hs.nord],["s",hs.sud]]:[["n",hs.tout]];
   sides.forEach(([sd,v])=>{if(!v)return;Object.entries(v).forEach(([a,c])=>{s+=lab(sd==="n"?xAt(+a,"n"):xAt(+a,"s")+0,+a,c,sd==="n"?"start":"end")})});
@@ -352,7 +354,7 @@ function coupe(b){
  s+=`<text x="8" y="${H-4}" font-size="13" font-weight="600" fill="var(--ink)">${hs&&!hs.nord?"Tous versants":"Versant nord"}</text>`;
  if(!hs||hs.nord)s+=`<text x="${W-8}" y="${H-4}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">Versant sud</text>`;
  $("coupe").innerHTML=s;
- $("hsnote").textContent=!hs?"Épaisseurs de neige non relevées dans ce bulletin.":hs.approx?"Épaisseurs hors-piste lues sur le graphique du bulletin, valeurs approchées.":"Hauteurs de neige du tableau du bulletin.";
+ $("hsnote").textContent=!hs?"Épaisseurs de neige non relevées dans ce bulletin.":hs.approx?"Épaisseurs hors-piste lues sur le graphique du bulletin, valeurs approchées.":"Épaisseurs de neige hors-piste données par Météo-France"+(hs.date?" (relevé du "+fd(hs.date,{day:"numeric",month:"long"})+")":"")+".";
 }
 
 function massif(id,date){
