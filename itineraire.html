@@ -192,6 +192,7 @@
 <script src="vendor/leaflet.js"></script>
 <script src="assets/map.js"></script>
 <script src="assets/terrain.js"></script>
+<script src="assets/common.js"></script>
 <script>
 {
 const TC=["#9fb0bd","#ffe23a","#ff9a1f","#ff3b2f"];
@@ -235,9 +236,12 @@ function fillDays(){
 $("massif").addEventListener("change",fillDays);$("jour").addEventListener("change",fiche);
 function bulletin(){const id=$("massif").value,dt=$("jour").value;return D&&id?D.bulletins.find(b=>b.massif===id&&b.date===dt):null}
 
+let MG=null;Common.loadMassifs().then(g=>{MG=g});
 function detect(c){
- if(!D||!c)return;let best=null,bd=1e12;D.massifs.forEach(m=>{if(!m.centre)return;const d=Terrain.dist(c,{lat:m.centre[0],lon:m.centre[1]});if(d<bd){bd=d;best=m}});
- if(best&&bd<40000){$("massif").value=best.id;fillDays();$("status").textContent="Massif le plus proche : "+best.nom+". Vérifiez-le, les limites des massifs ne sont pas tracées ici."}else{$("massif").value="";fillDays();$("status").textContent="Itinéraire hors des 6 massifs suivis : analyse des pentes seules."}
+ if(!D||!c)return;const inId=Common.massifAt(MG,c.lat,c.lon);
+ if(inId){const m=D.massifs.find(x=>x.id===inId);$("massif").value=m.id;fillDays();$("status").textContent="Itinéraire dans le massif "+m.nom+" (contours officiels Météo-France).";return}
+ let best=null,bd=1e12;D.massifs.forEach(m=>{if(!m.centre)return;const d=Terrain.dist(c,{lat:m.centre[0],lon:m.centre[1]});if(d<bd){bd=d;best=m}});
+ if(best&&bd<(MG?15000:40000)){$("massif").value=best.id;fillDays();$("status").textContent="Itinéraire juste en dehors des massifs du bulletin. Massif le plus proche : "+best.nom+". Vérifiez-le."}else{$("massif").value="";fillDays();$("status").textContent="Itinéraire hors des massifs couverts par le bulletin : analyse des pentes seules."}
 }
 function setTrack(t,name){
  $("fname").hidden=false;

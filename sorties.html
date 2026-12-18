@@ -142,6 +142,7 @@ details.more li{margin:4px 0;font-size:15px}
 <script src="assets/map.js"></script>
 <script src="assets/terrain.js"></script>
 <script src="assets/reco.js"></script>
+<script src="assets/common.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -186,10 +187,12 @@ $("geo").addEventListener("click",()=>{
 // Bulletin du jour visé pour un point
 function iso2(d){return iso(d)}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let MG=null;Common.loadMassifs().then(g=>{MG=g});
 function bulletinFor(pt){
  if(!D||!pt)return{b:null};
- let m=null,bd=1e12;D.massifs.forEach(x=>{if(!x.centre)return;const d=Terrain.dist(pt,{lat:x.centre[0],lon:x.centre[1]});if(d<bd){bd=d;m=x}});
- if(!m||bd>30000)return{b:null};
+ const inId=Common.massifAt(MG,pt.lat,pt.lon);let m=inId?D.massifs.find(x=>x.id===inId):null,bd=0;
+ if(!m){bd=1e12;D.massifs.forEach(x=>{if(!x.centre)return;const d=Terrain.dist(pt,{lat:x.centre[0],lon:x.centre[1]});if(d<bd){bd=d;m=x}})}
+ if(!m||bd>(MG?15000:30000))return{b:null};
  const t=new Date(),want=$("jour").value==="demain"?iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)):iso(t);
  const l=D.bulletins.filter(b=>b.massif===m.id).sort((a,b)=>a.date<b.date?1:-1);
  let b=l.find(x=>x.date===want),note="";
