@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T14:15",
+ "maj": "2026-12-18T14:49",
  "seuil_vent": 35,
  "massifs": [
   {
@@ -555,7 +555,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
+     "detail": "Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
      "orientations": [
       "N",
       "NE",
@@ -566,7 +566,7 @@
     },
     {
      "type": "Glissement",
-     "detail": "* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
+     "detail": "Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
      "orientations": [
       "N",
       "NE",
@@ -576,8 +576,8 @@
      ]
     }
    ],
-   "qualite": null,
-   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 1800. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Qualité de la neige ce vendredi : - Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement. Limite d'enneigement : 1100 m au nord, 1100 m au sud.",
+   "qualite": "- Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.",
+   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 1800. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Limite d'enneigement : 1100 m au nord, 1100 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -608,6 +608,8 @@
     "risque": 2,
     "texte": "Le vent se poursuit, les instabilités sont encore présentes."
    },
+   "stabilite": "Déclenchements provoqués :\n* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit). Elles sont rares du fait du peu de neige transportable par le vent, mais une plaque de petite taille voire de taille moyenne (taille 1/2) n'est pas exclue dans des pentes d'un large secteur nord ou combes et parfois loin des crêtes. Elles se situent plutôt en altitude. \nObservables : Zones d'accumulations, fissures sous les skis, etc...\n\nDéparts spontanés :\n* Rares départs de petites plaques à vent, très peu probable. Taille 1.\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille petite, rarement moyenne dans les versants nord où le manteau est plus épais. Taille 1 à 2.",
+   "resume": "Départs spontanés : Avalanches de fond\nDéclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest",
    "source": "https://skitour.fr/neige/bulletin_avalanche_2.pdf"
   },
   {
@@ -638,7 +640,7 @@
     },
     {
      "type": "Plaques à vent",
-     "detail": "Sur le secteur frontalier, de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest.",
+     "detail": "Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.",
      "orientations": [
       "N",
       "NE",
@@ -680,6 +682,8 @@
     "risque": 2,
     "texte": "Quelques nouvelles plaques en secteurs frontaliers d'altitude"
    },
+   "stabilite": "Déclenchements provoqués : Dans un large secteur nord, au-dessus de 2200 m, des structures de plaques sont en place, reposant sur une couche fragile de grains anguleux plus ancienne. Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.\nL'enneigement encore très déficitaire limite l'extension de ces plaques, pouvant occasionner des avalanches de taille 1 à 2 (petite à moyenne). Sur le secteur frontalier, de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest. Elles sont principalement présentes en Nord et Est, près des crêtes et sommets et au niveau des ruptures de pentes. Leur présence accentuant la sensibilité du manteau neigeux à toutes sollicitations et leur déclenchement peut occasionner une avalanche de taille 2. \n\nDéparts spontanés : De petits départs ponctuels sont possibles dans les pentes raides des secteurs frontaliers pendant les chutes de neige.",
+   "resume": "Départs spontanés : Rares et de petite taille, en secteurs frontaliers\nDéclenchements skieurs : Plaques à vent facilement déclenchables en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_65.pdf"
   },
   {
@@ -710,7 +714,7 @@
     },
     {
      "type": "Plaques à vent",
-     "detail": "Sur le secteur frontalier, les plaques anciennes sont assez rares avec de faibles quantités déjà tombées mais de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest.",
+     "detail": "Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.",
      "orientations": [
       "N",
       "NE",
@@ -752,6 +756,8 @@
     "risque": 2,
     "texte": "Quelques nouvelles plaques en secteurs frontaliers d'altitude"
    },
+   "stabilite": "Déclenchements provoqués : Dans un large secteur nord, au-dessus de 2200 m, des structures de plaques sont en place, reposant sur une couche fragile de grains anguleux plus ancienne. Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.\n L'enneigement encore très déficitaire limite l'extension de ces plaques, pouvant occasionner des avalanches de taille 1 à 2 (petite à moyenne). Sur le secteur frontalier, les plaques anciennes sont assez rares avec de faibles quantités déjà tombées mais de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest. Elles sont principalement présentes en Nord et Est, près des crêtes et sommets et au niveau des ruptures de pentes. Leur présence accentuant la sensibilité du manteau neigeux à toutes sollicitations et leur déclenchement peut occasionner une avalanche de taille 2. \n\nDéparts spontanés : De petits départs ponctuels sont possibles dans les pentes raides des secteurs frontaliers pendant les chutes de neige.",
+   "resume": "Départs spontanés : Rares et de petite taille, en secteurs frontaliers\nDéclenchements skieurs : Plaques à vent facilement déclenchables en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_67.pdf"
   },
   {
@@ -772,7 +778,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
+     "detail": "Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
      "orientations": [
       "N",
       "NE",
@@ -783,7 +789,7 @@
     },
     {
      "type": "Glissement",
-     "detail": "* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
+     "detail": "Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
      "orientations": [
       "N",
       "NE",
@@ -793,8 +799,8 @@
      ]
     }
    ],
-   "qualite": null,
-   "enneigement": "Pour la saison, l'enneigement est déficitaire sous 1500m, et normal au-delà. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Qualité de la neige ce vendredi : - Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement. Limite d'enneigement : 1300 m au nord, 1400 m au sud.",
+   "qualite": "- Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.",
+   "enneigement": "Pour la saison, l'enneigement est déficitaire sous 1500m, et normal au-delà. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Limite d'enneigement : 1300 m au nord, 1400 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -825,6 +831,8 @@
     "risque": 2,
     "texte": "Le vent continue de souffler, les rares plaques à vent continuent de se former en journée."
    },
+   "stabilite": "Déclenchements provoqués :\n* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit). Elles sont rares du fait du peu de neige transportable par le vent, mais une plaque de petite taille (taille 1) n'est pas exclue dans des pentes d'un large secteur nord ou combes.Taille 1.\nObservables : Zones d'accumulations, fissures sous les skis, etc...\n\nDéparts spontanés :\n* Rares départs de petites plaques à vent, très peu probable. Taille 1.\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille petite, rarement moyenne dans les versants nord où le manteau est plus épais. Taille 1 à 2.",
+   "resume": "Départs spontanés : Avalanches de fond\nDéclenchements skieurs : Rares plaques à vent sous le vent de sud-ouest",
    "source": "https://skitour.fr/neige/bulletin_avalanche_4.pdf"
   },
   {
@@ -843,7 +851,7 @@
    "problemes": [
     {
      "type": "Glissement",
-     "detail": "- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+     "detail": "rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
      "orientations": [
       "N",
       "NE",
@@ -883,6 +891,8 @@
     "risque": 2,
     "texte": "Temps maussade avec quelques averses de neige au fil de la journée. Le vent de sud se renforce à nouveau. Le cumul de neige est très faible d'ici samedi soir, le risque reste limité."
    },
+   "stabilite": "Bien noter que ce bulletin est dorénavant valable pour Beaufortain et Lauzière.\n\nDéclenchements provoqués : quelques plaques nouvellement formées par l'épisode de foehn en cours (vent de secteur sud à est en général sur le massif), notamment dans un large secteur nord où se trouvait encore par endroit de la neige poudreuse. Elles sont assez réactives car récentes voire même encore en cours de formation. Les volumes de neige transportables sont faibles, ce qui limite la taille des avalanches (de petite taille, voire de taille moyenne dans une configuration de terrain très favorable). On pourra trouver ces plaques aussi bien près des crêtes qu'en bas de pente, derrière les ruptures de pentes, partout où le vent dépose la neige.\nObservables : transport de neige en cours, neige soudainement dure dans un secteur plutôt poudreux, neige dense/dure qui surmonte une couche bien plus molle (décelable au bâton).\n\nDéparts spontanés : \n- des petits départs linéaires (ruptures de plaques spontanées) pourront se produire dans les pentes qui chargent sous le foehn. Très localement, au pied des falaises ou dans un couloir qui se charge en continu, une avalanche moyenne (taille 2) est possible.\n- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+   "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement. \nDéclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_5.pdf"
   },
   {
@@ -900,6 +910,16 @@
    ],
    "problemes": [
     {
+     "type": "Plaques à vent",
+     "detail": "Le vent de Sud reste fort sur les prochaines 24h avec de faibles précipitations en fin de journée de vendredi, de nouvelles plaques peuvent se former au-dessus de 1800/2000m.",
+     "orientations": [
+      "N",
+      "NE",
+      "NW"
+     ],
+     "alt_min": 2200
+    },
+    {
      "type": "Glissement",
      "detail": "En pente raide herbeuse / secteur de reptation, une avalanche de glissement avec départ au terrain est possible.",
      "orientations": [
@@ -910,7 +930,7 @@
     }
    ],
    "qualite": "Neige soufflée ou travaillée par le vent vers les crêtes d'altitude, avec alternance de congères et de secteurs dégarnis. En large Sud, et même plein Ouest et plein Est sous 2700m, neige souvent croûtée. Fine couche de neige fraiche dès 1300/1400m en cours de journée de vendredi.",
-   "enneigement": "L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
+   "enneigement": "Qualification de l' L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
    "hs": {
     "nord": {
      "1500": 3,
@@ -941,6 +961,8 @@
     "risque": 3,
     "texte": "Risque en augmentation avec des chutes de neige qui s'intensifient en journée de samedi."
    },
+   "stabilite": "Le vent de Sud continue de travailler la neige amenant quelques nouvelles instabilités. Sur la journée de vendredi de faibles chutes de neige ont lieu, 3/5cm localement 10cm au-dessus de 1400/1500m.\n\nDéclenchements provoqués : Dans les versants froids d'altitude, quelques plaques dures sont encore présentes localement, formées par le vent des derniers jours. La plupart du temps elles sont difficiles à déclencher. \nLe vent de Sud reste fort sur les prochaines 24h avec de faibles précipitations en fin de journée de vendredi, de nouvelles plaques peuvent se former au-dessus de 1800/2000m.\nCes plaques sont la plupart du temps facilement identifiables dans les zones de transport de neige par le vent et fortes accumulations.\nDans les versants ensoleillés, l'humidification des derniers jours a stabilisé la majeure partie des pentes.\n\nDéparts spontanés : En fin de journée de vendredi, fine couche de neige fraiche avec parfois des petites accumulations, des départs de petites tailles sont possibles, au-dessus de 1600/1800m.\nEn pente raide herbeuse / secteur de reptation, une avalanche de glissement avec départ au terrain est possible. \n\nAutres : Neige souvent durcie soit par le vent fort des derniers jours ou par regel en versants ensoleillés.",
+   "resume": "Départs spontanés : Peu probables, petites avalanches de neige récente en fin de journée de vendredi.\nDéclenchements skieurs : Quelques plaques à vent dures résiduelles en versants nord d'altitude et d'éventuelles nouvelles petites plaques en formation sous le vent de Sud en cours de journée.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_8.pdf"
   },
   {
@@ -993,7 +1015,7 @@
     }
    ],
    "qualite": "Ce vendredi matin, on retrouve quelques centimètres de neige fraîche au-dessus de 2000m. Selon les secteurs, elle s'est déposée sur différents supports : en versants ombragés, une petite couche de neige récente et de la vieille poudre au-dessus de 2300m, plus bas, de la neige dure. En versants ensoleillés, elle repose en général à même le sol et subit des cycles de gel/dégel. Une croûte de glace peut être présente par endroits liée à un bref épisode de pluie verglaçante. Dès 1800m en nord et souvent nettement plus haut en sud, on retrouve une petite couche de neige fraîche, souvent travaillée par le vent. Selon les secteurs, elle s'est déposée sur différents supports : en versants ombragés, de la vieille poudre au-dessus de 2300m, plus bas, de la neige dure. En versants ensoleillés, elle repose en général à même le sol et subit des cycles de gel/dégel.",
-   "enneigement": "L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1800 m au nord, 2200 m au sud.",
+   "enneigement": "Nos massifs ont pris leur couleur hivernale au dessus de 2000m d'altitude mais le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation ! L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1800 m au nord, 2200 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1024,6 +1046,8 @@
     "risque": 2,
     "texte": "Pas d'évolution du risque prévue au vu du faible cumul neigeux attendu."
    },
+   "stabilite": "Déclenchements provoqués :\nAu-dessus de 2300m, plus fréquemment sur le Capcir mieux enneigé que le secteur de Puymorens, dans les contrepentes des versants nord à l'ombre, des plaques à vent ont pu se former après les chutes de neige de la semaine dernière. Cette neige récente repose sur une couche de neige sans cohésion de grains anguleux (faces planes/gobelets) faisant office de couche fragile persistante. Ces structures de plaques peuvent être facilement déclenchées au passage d'un pratiquante. L'épaisseur encore généralement modeste du manteau neigeux fait qu'on s'attend à des coulées susceptibles de bousculer une pratiquante. Dans de rares configurations de terrain, un ensevelissement n'est pas exclu.\nPlus bas, dans les secteurs à l'ombre, des plaques se sont formées, mais sont déjà en cours de stabilisation. Les aspérités du terrain souvent encore visibles sont autant de points d'ancrage qui rendent des déclenchements d'avalanches de volume significatif assez improbables.\n\nObservables : neige changeante en surface, travaillée par le vent (qualité/quantité), woumfs (bruit sourd), fissures devant les skis. Seule une coupe rapide du manteau neigeux peut mettre à jour la présence de grains anguleux enfouis.\n\nDéparts spontanés :\nPas de départs envisagés. Dans les versants ensoleillés, le manteau neigeux est souvent inexistant ou ayant subi des cycles gel/dégel l'ayant bien stabilisé..",
+   "resume": "Départs spontanés : Peu probables.\nDéclenchements skieurs : Possibles structures de plaque au-dessus de 2300m dans un large secteur nord.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_73.pdf"
   },
   {
@@ -1074,6 +1098,8 @@
     "risque": 1,
     "texte": "Pas d'évolution du risque prévue au vu du faible cumul neigeux attendu."
    },
+   "stabilite": "Le manteau neigeux est encore très peu épais, insuffisant pour déclencher une avalanche significative.\n\nDéclenchements provoqués :\nTrès peu probable même si dans les secteurs à l'ombre une fine couche de neige se dépose localement sur une fine couche de grains anguleux. Les aspérités du terrain souvent encore visibles sont autant de points d'ancrage qui rendent des déclenchements d'avalanches de volume significatif improbables.\n\nDéparts spontanés :\nTrès peu probables\n\nAutre : La neige très dure, voire glacée, présente par endroits est favorable aux chutes et glissades.",
+   "resume": "Départs spontanés : Très peu probables.\nDéclenchements skieurs : Très peu probables.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_74.pdf"
   },
   {
@@ -1094,7 +1120,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
+     "detail": "Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
      "orientations": [
       "N",
       "NE",
@@ -1105,7 +1131,7 @@
     },
     {
      "type": "Glissement",
-     "detail": "* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
+     "detail": "Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
      "orientations": [
       "N",
       "NE",
@@ -1115,8 +1141,8 @@
      ]
     }
    ],
-   "qualite": null,
-   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 2100. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Qualité de la neige ce vendredi : - Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Seul en Sud, la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, une petite croute en surface est présente sous 2800 m, le dessous est resté froid. Plus haut, la neige est ventée avec une alternance de neige cartonnée, de neige dure et de zones en poudreuse dense. Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement. Limite d'enneigement : 1200 m au nord, 1200 m au sud.",
+   "qualite": "- Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Seul en Sud, la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, une petite croute en surface est présente sous 2800 m, le dessous est resté froid. Plus haut, la neige est ventée avec une alternance de neige cartonnée, de neige dure et de zones en poudreuse dense. Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.",
+   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 2100. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Limite d'enneigement : 1200 m au nord, 1200 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -1147,6 +1173,8 @@
     "risque": 2,
     "texte": "Le vent se poursuit, les instabilités sont encore présentes."
    },
+   "stabilite": "Déclenchements provoqués :\n* Plaques de neige ventée, elles se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit). Elles sont rares du fait du peu de neige transportable par le vent, mais une plaque de petite taille, voire de taille moyenne (taille 1/2) n'est pas exclue dans des pentes d'un large secteur nord ou combes et parfois loin des crêtes. Elles se situent plutôt en altitude.\nObservables : Zones d'accumulations, fissures sous les skis, etc...\n\nDéparts spontanés :\n* Rares départs de petites plaques à vent, très peu probable. Taille 1.\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille petite, rarement moyenne dans les versants nord où le manteau est plus épais. Taille 1 à 2.",
+   "resume": "Départs spontanés : Avalanches de fond\nDéclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest",
    "source": "https://skitour.fr/neige/bulletin_avalanche_1.pdf"
   },
   {
@@ -1178,8 +1206,8 @@
      "alt_min": 2200
     }
    ],
-   "qualite": null,
-   "enneigement": "déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Données observées : 51 cm de neige totale à la Nivôse d'Orcières à 2280 m, 74 cm au-dessus de Prapic à 2480 m. Limite de l'enneigement skiable : on peut chausser vers 1500/1600 m, mais il faut monter vers 1800/1900 m pour pouvoir skier en ubacs, et vers 2200 m en adrets. État de la neige de surface : on retrouve 10/20 cm de fraîche dès 1800 m reposant sur un fond dur, soit cartonné ou durci par le vent, alternant avec des zones en vieille poudreuse, plus fréquente dans les combes abritées par le vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1600 m au nord, 2000 m au sud.",
+   "qualite": "on retrouve 10/20 cm de fraîche dès 1800 m reposant sur un fond dur, soit cartonné ou durci par le vent, alternant avec des zones en vieille poudreuse, plus fréquente dans les combes abritées par le vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Skiable : on peut chausser vers 1500/1600 m, mais il faut monter vers 1800/1900 m pour pouvoir skier en ubacs, et vers 2200 m en adrets. Observé : 51 cm de neige totale à la Nivôse d'Orcières à 2280 m, 74 cm au-dessus de Prapic à 2480 m. Limite d'enneigement : 1600 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1210,6 +1238,8 @@
     "risque": 4,
     "texte": "Risque devenant fort avec de fortes chutes de neige l'après-midi et fin de journée. 30/50 cm possibles en altitude."
    },
+   "stabilite": "Départs spontanés : des avalanches de fraîche petites ou moyennes sont possibles en pentes raides au fil des chute de neige. Taille 1 à 2.\n\nDéclenchements provoqués : plaques à vent en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques parfois épaisses et facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de taille moyenne (taille 2). Plus bas, risque accidentel plus limité avec un manteau neigeux peu épais et moins de vent à priori.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille 1 à 2.\nDéclenchements skieurs : plaques en formation avec les faibles chutes ventées, parfois épaisses en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_19.pdf"
   },
   {
@@ -1234,7 +1264,7 @@
     }
    ],
    "qualite": "Neige humide souvent croûtée au petit matin. Vers les sommets, alternance de congères et de secteurs dégarnis/glacés. En versant Nord, neige croutée voire très localement vitrifiée. En fin de journée de vendredi, possibles couche de neige fraiche peu épaisse dès 1400m.",
-   "enneigement": "Enneigement faible pour la saison. Hautes crêtes souvent dégarnies et skiabilité limitée en versants Sud. Skiable : Vers 1500/1800m avec de plus en plus de précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
+   "enneigement": "Qualification de l' Enneigement faible pour la saison. Hautes crêtes souvent dégarnies et skiabilité limitée en versants Sud. Skiable : Vers 1500/1800m avec de plus en plus de précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -1265,6 +1295,8 @@
     "risque": 2,
     "texte": "Nouvelles chutes de neige à venir, risque en augmentation sur le massif."
    },
+   "stabilite": "Départs spontanés : Déclenchements peu probables, ou de rares petites coulées dans la neige qui continue à s'humidifier. Très rare reptation encore possible, en tout versant, en pente raide ( terrain herbeux / dalle rocheuse). \n\nDéclenchements provoqués : Peu probables mais d'éventuelles nouvelles plaques à vent formées en fin de journée de vendredi dans les secteurs d'altitude.\n\nAutres : Neige travaillée par le vent avec beaucoup de surfaces durcies vers les crêtes et regelées ailleurs.",
+   "resume": "Départs spontanés : Rares petites coulées humides.\nDéclenchements skieurs : Rares plaques à vent en secteurs d'altitude.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_7.pdf"
   },
   {
@@ -1283,8 +1315,8 @@
      "orientations": null
     }
    ],
-   "qualite": null,
-   "enneigement": "Enneigement très maigre sur le massif, très déficitaire à toutes les altitudes. Le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation. Les premières traces de neige apparaissent vers 1500/1700m en versants nord et plutôt 1800/2000m en versants sud. Limites de l'enneigement skiable : la pratique du ski est impossible. État de la neige de surface : Dans les pentes sud, la neige, quand elle est présente, est maintenant croûtée à basse altitude . Ailleurs manteau neigeux hétérogène souvent en neige plus ou moins durcie par le vent, notamment près des crêtes quand elles ne sont pas dégarnies ou en glace. Dans les pentes raides et ombragées à l'abri du vent la neige est restée poudreuse et froide. Le manteau neigeux est encore mal stabilisé (présence de neige roulée). Limite d'enneigement : 1600 m au nord, 1900 m au sud.",
+   "qualite": "Dans les pentes sud, la neige, quand elle est présente, est maintenant croûtée à basse altitude . Ailleurs manteau neigeux hétérogène souvent en neige plus ou moins durcie par le vent, notamment près des crêtes quand elles ne sont pas dégarnies ou en glace. Dans les pentes raides et ombragées à l'abri du vent la neige est restée poudreuse et froide. Le manteau neigeux est encore mal stabilisé (présence de neige roulée).",
+   "enneigement": "Qualification de l' Enneigement très maigre sur le massif, très déficitaire à toutes les altitudes. Le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation. Les premières traces de neige apparaissent vers 1500/1700m en versants nord et plutôt 1800/2000m en versants sud. Skiable : la pratique du ski est impossible. Limite d'enneigement : 1600 m au nord, 1900 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -1315,6 +1347,8 @@
     "risque": 2,
     "texte": "retour de chutes de neige en moyenne montagne 10-15cm localement plus avec du vent fort. Le risque est en hausse"
    },
+   "stabilite": "Les quelques cm qui vont tomber sont trop faibles pour engendrer des phénomènes avalancheux.\nDéclenchements provoqués : De très rares plaques peuvent être encore présentes dans les zones d’accumulation de neige par le vent, à partir de 2000 m dans les versants froids. Elles sont généralement de petite taille et peu larges.\nDéparts spontanés : Peu probables.\nAutres : Nombreuses surfaces glacées présentes, notamment sur les crêtes et en zones ombragées, même dans les fonds de vallées peu ensoleillés.",
+   "resume": "Départs spontanés : Peu probables\nDéclenchements skieurs : Rares petites plaques à vent, en pentes Nord à Est",
    "source": "https://skitour.fr/neige/bulletin_avalanche_40.pdf"
   },
   {
@@ -1367,7 +1401,7 @@
     }
    ],
    "qualite": "Ce vendredi matin, on retrouve un saupoudrage de neige voire quelques centimètres de neige fraîche au-dessus de 2000m. Selon les secteurs, elle s'est déposée sur différents supports : en versants ombragés, une petite couche de neige récente et de la vieille poudre au-dessus de 2300m, plus bas, de la neige dure. En versants ensoleillés, elle repose en général à même le sol et subit des cycles de gel/dégel. Une croûte de glace peut être présente par endroits liée à un bref épisode de pluie verglaçante.",
-   "enneigement": "L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2000 m au sud.",
+   "enneigement": "Nos massifs ont pris leur couleur hivernale au dessus de 2000m d'altitude mais le manteau reste bien mince en de nombreux endroits ! L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1398,6 +1432,8 @@
     "risque": 2,
     "texte": "Pas d'évolution du risque prévue au vu du faible cumul neigeux attendu."
    },
+   "stabilite": "Déclenchements provoqués :\nAu-dessus de 2300m, dans les contrepentes des versants nord à l'ombre, des plaques à vent ont pu se former après les chutes de neige de la semaine dernière qui se sont produites par un vent de nord à nord-ouest. Cette neige récente repose sur une couche de neige sans cohésion de grains anguleux (faces planes/gobelets) faisant office de couche fragile persistante. Ces structures de plaques peuvent être facilement déclenchées au passage d'un.e pratiquant.e. L'épaisseur encore généralement modeste du manteau neigeux fait qu'on s'attend à des coulées susceptibles de bousculer un pratiquant. Dans de rares configurations de terrain, un ensevelissement n'est pas exclu.\nPlus bas, dans les secteurs à l'ombre, des plaques se sont formées, mais sont déjà en cours de stabilisation. Les aspérités du terrain souvent encore visibles sont autant de points d'ancrage qui rendent des déclenchements d'avalanches de volume significatif assez improbables.\n\nObservables : neige changeante en surface, travaillée par le vent (qualité/quantité), woumfs (bruit sourd), fissures devant les skis. Seule une coupe rapide du manteau neigeux peut mettre à jour la présence de grains anguleux enfouis.\n\nDéparts spontanés :\nPas de départs envisagés. Dans les versants ensoleillés, le manteau neigeux est souvent inexistant ou ayant subi des cycles gel/dégel l'ayant bien stabilisé..",
+   "resume": "Départs spontanés : Peu probables.\nDéclenchements skieurs : Possibles structures de plaque au-dessus de 2200m dans un large secteur nord.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_69.pdf"
   },
   {
@@ -1415,9 +1451,21 @@
     "W",
     "NW"
    ],
-   "problemes": [],
-   "qualite": null,
-   "enneigement": "déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre neigeux à haute altitude. Limite de l'enneigement skiable : on peut chausser vers 1400/1500 m, mais il faut monter vers 1700/1800 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. État de la neige de surface : un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1500 m au nord, 2000 m au sud.",
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ]
+    }
+   ],
+   "qualite": "un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre neigeux à haute altitude. Skiable : on peut chausser vers 1400/1500 m, mais il faut monter vers 1700/1800 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. Limite d'enneigement : 1500 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1500": 10,
@@ -1448,6 +1496,8 @@
     "risque": 3,
     "texte": "Risque devenant marqué avec de fortes chutes de neige l'après-midi et fin de journée. 20/30 cm possibles en altitude. ."
    },
+   "stabilite": "Déclenchements provoqués : manteau neigeux généralement stabilisé mais des plaques sont en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de petite taille (taille 1), rarement moyenne (taille 2) à haute altitude. Plus bas, risque accidentel faible avec un manteau neigeux peu épais et moins de vent à priori.\n\nDéparts spontanés : une plaque surchargée par le vent de sud peut céder spontanément. Taille 1, rarement 2.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille limitée.\nDéclenchements skieurs : plaques à vent en formation avec les faibles chutes ventées",
    "source": "https://skitour.fr/neige/bulletin_avalanche_18.pdf"
   },
   {
@@ -1465,9 +1515,21 @@
     "W",
     "NW"
    ],
-   "problemes": [],
-   "qualite": null,
-   "enneigement": "généralement déficitaire, notamment aux basses altitudes . Il est un peu plus proche des normales pour une mi-décembre à haute altitude , en lien avec le mois de novembre neigeux à haute altitude. Données observées : 37 cm de neige totale à la Nivôse du Parpaillon à 2550 m. Limite de l'enneigement skiable : on peut chausser vers 1500/1600 m, mais il faut monter vers 1800/1900 m pour pouvoir skier en ubacs, et vers 2200 m en adrets. État de la neige de surface : un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1600 m au nord, 2200 m au sud.",
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ]
+    }
+   ],
+   "qualite": "un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' généralement déficitaire, notamment aux basses altitudes . Il est un peu plus proche des normales pour une mi-décembre à haute altitude , en lien avec le mois de novembre neigeux à haute altitude. Skiable : on peut chausser vers 1500/1600 m, mais il faut monter vers 1800/1900 m pour pouvoir skier en ubacs, et vers 2200 m en adrets. Observé : 37 cm de neige totale à la Nivôse du Parpaillon à 2550 m. Limite d'enneigement : 1600 m au nord, 2200 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1498,6 +1560,8 @@
     "risque": 3,
     "texte": "Risque devenant marqué avec de fortes chutes de neige l'après-midi et fin de journée. 20/30 cm possibles en altitude."
    },
+   "stabilite": "Déclenchements provoqués : manteau neigeux généralement stabilisé mais des plaques sont en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de petite taille (taille 1), rarement moyenne (taille 2) à haute altitude. Plus bas, risque accidentel faible avec un manteau neigeux peu épais et moins de vent à priori.\n\nDéparts spontanés : une plaque surchargée par le vent de sud peut céder spontanément. Taille 1, rarement 2.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille limitée.\nDéclenchements skieurs : plaques à vent en formation avec les faibles chutes ventées",
    "source": "https://skitour.fr/neige/bulletin_avalanche_20.pdf"
   },
   {
@@ -1516,6 +1580,18 @@
     "NW"
    ],
    "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Ces plaques sont la plupart du temps facilement identifiables dans les zones de transport de neige par le vent et fortes accumulations.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "alt_min": 2200
+    },
     {
      "type": "Neige fraîche",
      "detail": "En cours de journée de vendredi, à la faveur de cumuls de neige fraiche jusqu'à 5/10cm avec parfois des accumulations plus importantes, des départs de petites tailles en neige fraiche sont possibles, au-dessus de 1600/1800m.",
@@ -1541,7 +1617,7 @@
     }
    ],
    "qualite": "Neige soufflée ou travaillée par le vent vers les crêtes d'altitude, avec alternance de congères et de secteurs dégarnis. En large Sud, et même plein Ouest et plein Est sous 2700m, neige souvent croûtée. Fine couche de neige fraiche dès 1300/1400m en cours de journée de vendredi.",
-   "enneigement": "L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
+   "enneigement": "Qualification de l' L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
    "hs": {
     "nord": {
      "1500": 3,
@@ -1572,6 +1648,8 @@
     "risque": 3,
     "texte": "Risque en augmentation avec des chutes de neige qui s'intensifient en journée de samedi."
    },
+   "stabilite": "Le vent de Sud continue de travailler la neige amenant quelques nouvelles instabilités. Sur la journée de vendredi de faibles chutes de neige ont lieu, 5/10cm au-dessus de 1400/1500m.\n\nDéclenchements provoqués : Dans les versants froids d'altitude, quelques plaques dures sont encore présentes localement, formées par le vent des derniers jours. La plupart du temps elles sont difficiles à déclencher. \nLe vent de Sud reste fort sur les prochaines 24h avec des chutes de neige faible et de nouvelles plaques se forment au-dessus de 1800/2000m, assez réactives au passage d'un unique skieur. \nCes plaques sont la plupart du temps facilement identifiables dans les zones de transport de neige par le vent et fortes accumulations.\nDans les versants ensoleillés, l'humidification des derniers jours a stabilisé la majeure partie des pentes.\n\nDéparts spontanés : En cours de journée de vendredi, à la faveur de cumuls de neige fraiche jusqu'à 5/10cm avec parfois des accumulations plus importantes, des départs de petites tailles en neige fraiche sont possibles, au-dessus de 1600/1800m.\nEn pente raide herbeuse / secteur de reptation, une avalanche de glissement avec départ au terrain est possible. \n\nAutres : Neige souvent durcie soit par le vent fort des derniers jours ou par regel en versants ensoleillés.",
+   "resume": "Départs spontanés : Peu probables, petites avalanches de neige récente en cours de journée de vendredi.\nDéclenchements skieurs : Quelques plaques à vent dures résiduelles en versants nord d'altitude et d'éventuelles nouvelles petites plaques en formation sous le vent de Sud en cours de journée.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_12.pdf"
   },
   {
@@ -1592,7 +1670,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "Sur le reste du Haut-Verdon, avalanches petites à moyennes (taille 1 à 2), plutôt concentrées dans les accumulations de neige par le vent, avec des quantités de neige mobilisables qui diminuent en allant vers la partie ouest du massif (La Foux, la Bléone etc.).",
+     "detail": "Dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées.",
      "orientations": [
       "N",
       "NE",
@@ -1603,8 +1681,8 @@
      "alt_min": 2000
     }
    ],
-   "qualite": null,
-   "enneigement": "plutôt déficitaire, en particulier dans les adrets ainsi qu'à basse altitude, mais il va nettement s'améliorer avec la séquence neigeuse de plusieurs jours qui démarre. Données observées : vers 2000 m en fond de vallon, 40 cm dans le Haut-Verdon, 25 cm dans le Haut-Var. 9 cm à Valberg à 1784 m. Limites de l'enneigement skiable : avec les chutes de neige attendues, on peut espérer chausser les skis avec précaution vers 1400/1600 m sur pistes forestières ou pentes herbeuses très favorables et peu pentues. Dans les ubacs, il faut monter au-delà de 2000 m pour avoir un enneigement un peu plus confortable. Les hauteurs de neige actuelles ne permettent pas encore de skier de façon détendue quant au risque de toucher des cailloux. État de la neige de surface : vendredi matin dès 1300 m, une couche de neige fraîche est présente en surface du manteau neigeux ou bien à même le sol sous 1600 m en ubacs, sous 2000/2100 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux fréquemment durci par le vent ou croûté, ou alors en neige ancienne encore assez légère dans les ubacs abrités. Limite d'enneigement : 1600 m au nord, 2100 m au sud.",
+   "qualite": "vendredi matin dès 1300 m, une couche de neige fraîche est présente en surface du manteau neigeux ou bien à même le sol sous 1600 m en ubacs, sous 2000/2100 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux fréquemment durci par le vent ou croûté, ou alors en neige ancienne encore assez légère dans les ubacs abrités.",
+   "enneigement": "Qualification de l' plutôt déficitaire, en particulier dans les adrets ainsi qu'à basse altitude, mais il va nettement s'améliorer avec la séquence neigeuse de plusieurs jours qui démarre. Skiable : avec les chutes de neige attendues, on peut espérer chausser les skis avec précaution vers 1400/1600 m sur pistes forestières ou pentes herbeuses très favorables et peu pentues. Dans les ubacs, il faut monter au-delà de 2000 m pour avoir un enneigement un peu plus confortable. Les hauteurs de neige actuelles ne permettent pas encore de skier de façon détendue quant au risque de toucher des cailloux. Observé : vers 2000 m en fond de vallon, 40 cm dans le Haut-Verdon, 25 cm dans le Haut-Var. 9 cm à Valberg à 1784 m. Limite d'enneigement : 1600 m au nord, 2100 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1635,6 +1713,8 @@
     "risque": 3,
     "texte": "Maintien d'un risque marqué une grande partie de la journée, avec des plaques encore très faciles à déclencher dans les ubacs. \nRisque en hausse à partir de samedi fin d'après-midi et surtout nuit suivante, avec de fortes chutes de neige ventées attendues."
    },
+   "stabilite": "Déclenchements provoqués : - Dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées. Ces plaques souvent d'aspect poudreux sont très faciles à déclencher, car elles reposent sur une épaisse couche de neige ancienne sans cohésion. Danger présent aussi en forêts peu denses. Déclenchements à distance possibles.\nSur le Haut-Var et à proximité (bordure est du Haut-Verdon), avalanches atteignant fréquemment la taille moyenne (taille 2), avec des cassures ponctuellement assez larges dans les grandes pentes d'altitude à la topographie homogène. \nSur le reste du Haut-Verdon, avalanches petites à moyennes (taille 1 à 2), plutôt concentrées dans les accumulations de neige par le vent, avec des quantités de neige mobilisables qui diminuent en allant vers la partie ouest du massif (La Foux, la Bléone etc.).\n- Dans les adrets ou à basse altitude, quelques plaques se forment aussi de façon plus localisée. Instabilités plus petites et moins faciles à déclencher. La neige fraîche se dépose sur des surfaces plus favorables (vieux manteau croûté), ou bien à même le sol. \n\nDéparts spontanés : dans les ubacs, quelques départs de plaques sous les crêtes suite au transport de neige par le vent de sud. Avalanches petites à moyennes (taille 1 à 2), cassures parfois assez larges sur le Haut-Var et à proximité.",
+   "resume": "Départs spontanés : en plaques, suite aux chutes de neige ventées.\nDéclenchements skieurs : plaques très faciles à déclencher dans les ubacs, souvent de taille moyenne (taille 2) sur le Haut-Var et à proximité, moins volumineuses (taille 1 à 2) en allant vers l'ouest du Haut-Verdon.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_22.pdf"
   },
   {
@@ -1687,7 +1767,7 @@
     }
    ],
    "qualite": "Ce vendredi matin, on retrouve un saupoudrage de neige voire quelques centimètres de neige fraîche au-dessus de 2000m. Selon les secteurs, elle s'est déposée sur différents supports : en versants ombragés, une petite couche de neige récente et de la vieille poudre au-dessus de 2300m, plus bas, de la neige dure. En versants ensoleillés, elle repose en général à même le sol et subit des cycles de gel/dégel. Une croûte de glace peut être présente par endroits liée à un bref épisode de pluie verglaçante.",
-   "enneigement": "L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2000 m au sud.",
+   "enneigement": "Nos massifs ont pris leur couleur hivernale au dessus de 2000m d'altitude mais le manteau reste bien mince en de nombreux endroits ! L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -1718,6 +1798,8 @@
     "risque": 2,
     "texte": "Pas d'évolution du risque prévue au vu du faible cumul neigeux attendu."
    },
+   "stabilite": "Déclenchements provoqués :\nAu-dessus de 2300m, dans les contrepentes des versants nord à l'ombre, des plaques à vent ont pu se former après les chutes de neige de la semaine dernière qui se sont produites par un vent de nord à nord-ouest. Cette neige récente repose sur une couche de neige sans cohésion de grains anguleux (faces planes/gobelets) faisant office de couche fragile persistante. Ces structures de plaques peuvent être facilement déclenchées au passage d'un.e pratiquant.e. L'épaisseur encore généralement modeste du manteau neigeux fait qu'on s'attend à des coulées susceptibles de bousculer un.e pratiquant.e. Dans de rares configurations de terrain, un ensevelissement n'est pas exclu.\nPlus bas, dans les secteurs à l'ombre, des plaques se sont formées, mais sont déjà en cours de stabilisation. Les aspérités du terrain souvent encore visibles sont autant de points d'ancrage qui rendent des déclenchements d'avalanches de volume significatif assez improbables.\n\nObservables : neige changeante en surface, travaillée par le vent (qualité/quantité), woumfs (bruit sourd), fissures devant les skis. Seule une coupe rapide du manteau neigeux peut mettre à jour la présence de grains anguleux enfouis.\n\nDéparts spontanés :\nPas de départs envisagés. Dans les versants ensoleillés, le manteau neigeux est souvent inexistant ou ayant subi des cycles gel/dégel l'ayant bien stabilisé..",
+   "resume": "Départs spontanés : Peu probables.\nDéclenchements skieurs : Possibles structures de plaque au-dessus de 2200m dans un large secteur nord.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_70.pdf"
   },
   {
@@ -1748,7 +1830,7 @@
     },
     {
      "type": "Plaques à vent",
-     "detail": "Sur le secteur frontalier, les plaques anciennes sont assez rares avec de faibles quantités déjà tombées mais de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest.",
+     "detail": "Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.",
      "orientations": [
       "N",
       "NE",
@@ -1790,6 +1872,8 @@
     "risque": 2,
     "texte": "Quelques nouvelles plaques en secteurs frontaliers d'altitude"
    },
+   "stabilite": "Déclenchements provoqués : Dans un large secteur nord, au-dessus de 2200 m, des structures de plaques sont en place, reposant sur une couche fragile de grains anguleux plus ancienne. Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.\n L'enneigement encore très déficitaire limite l'extension de ces plaques, pouvant occasionner des avalanches de taille 1 à 2 (petite à moyenne). Sur le secteur frontalier, les plaques anciennes sont assez rares avec de faibles quantités déjà tombées mais de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest. Elles sont principalement présentes en Nord et Est, près des crêtes et sommets et au niveau des ruptures de pentes. Leur présence accentuant la sensibilité du manteau neigeux à toutes sollicitations et leur déclenchement peut occasionner une avalanche de taille 2. \n\nDéparts spontanés : De petits départs ponctuels sont possibles dans les pentes raides des secteurs frontaliers pendant les chutes de neige.",
+   "resume": "Départs spontanés : Rares et de petite taille, en secteurs frontaliers\nDéclenchements skieurs : Plaques à vent facilement déclenchables en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_66.pdf"
   },
   {
@@ -1813,7 +1897,7 @@
    "problemes": [
     {
      "type": "Glissement",
-     "detail": "- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+     "detail": "rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
      "orientations": [
       "N",
       "NE",
@@ -1858,6 +1942,8 @@
     "risque": 3,
     "texte": "Les chutes de neige reprennent un peu plus activement à partir de samedi après-midi. Les cumuls restent modestes, mais, associés à un vent de Sud qui reprend du service, de nombreuses petites plaques se forment : le risque d'avalanche devient marqué."
    },
+   "stabilite": "Déclenchements provoqués : quelques nouvelles plaques se forment avec l'épisode de lombarde en cours accompagné de faibles chutes de neige. Elles sont faciles à déclencher car toujours en cours de formation. Les quantités de neige fraîche (et de manière générale les volumes de neige transportables) sont faibles, ce qui limite bien souvent les cassures à 20-30 cm avec avalanches de tailles petites à moyennes. On pourra trouver ces plaques aussi bien près des crêtes qu'en bas de pente, derrière les ruptures de pentes, partout où le vent dépose la neige.\nObservables : transport de neige en cours, neige soudainement dure dans un secteur plutôt poudreux, neige dense/dure qui surmonte une couche bien plus molle (décelable au bâton).\n\nDéparts spontanés : \n- des petits départs linéaires (ruptures de plaques spontanées) pourront se produire dans les pentes qui chargent sous la lombarde. Très localement, au pied des falaises ou dans un couloir qui se charge en continu, une avalanche moyenne (taille 2) est possible.\n- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+   "resume": "Départs spontanés : petits départs linéaires sous la lombarde / rares avalanches de glissement.\nDéclenchements skieurs : quelques plaques réactives dans la neige ventée.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_11.pdf"
   },
   {
@@ -1876,7 +1962,7 @@
    "problemes": [
     {
      "type": "Glissement",
-     "detail": "- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+     "detail": "rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
      "orientations": [
       "N",
       "NE",
@@ -1916,6 +2002,8 @@
     "risque": 2,
     "texte": "Temps maussade avec quelques averses de neige au fil de la journée. Le vent de sud se renforce à nouveau. Le cumul de neige est très faible d'ici samedi soir, le risque reste limité."
    },
+   "stabilite": "Déclenchements provoqués : quelques plaques nouvellement formées par l'épisode de foehn en cours (vent de secteur sud à est/nord-est en général sur le massif), notamment dans un large secteur nord où se trouvait encore par endroit de la neige poudreuse. Elles sont assez réactives car récentes voire même encore en cours de formation. Les volumes de neige transportables sont faibles, ce qui limite la taille des avalanches (de petite taille, voire de taille moyenne dans une configuration de terrain très favorable). On pourra trouver ces plaques aussi bien près des crêtes qu'en bas de pente, derrière les ruptures de pentes, partout où le vent dépose la neige.\n==> Secteur Prariond/Aiguille Rousse, les 5/7 cm de neige fraîche tombés dans la nuit contribuent à la formation des nouvelles plaques cette fois-ci en toutes orientations.\nObservables : transport de neige en cours, neige soudainement dure dans un secteur plutôt poudreux, neige dense/dure qui surmonte une couche bien plus molle (décelable au bâton).\n\nDéparts spontanés :\n- des petits départs linéaires (ruptures de plaques spontanées) pourront se produire dans les pentes qui chargent sous le foehn. Très localement, au pied des falaises ou dans un couloir qui se charge en continu, une avalanche moyenne (taille 2) est possible.\n- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+   "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement.\nDéclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_6.pdf"
   },
   {
@@ -1946,7 +2034,7 @@
     },
     {
      "type": "Plaques à vent",
-     "detail": "Sur le secteur frontalier, de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest.",
+     "detail": "Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.",
      "orientations": [
       "N",
       "NE",
@@ -1988,6 +2076,8 @@
     "risque": 2,
     "texte": "Quelques nouvelles plaques en secteurs frontaliers d'altitude"
    },
+   "stabilite": "Déclenchements provoqués : Dans un large secteur nord, au-dessus de 2200 m, des structures de plaques sont en place, reposant sur une couche fragile de grains anguleux plus ancienne. Bien qu'en voie de destruction, leur déclenchement reste possible localement même par faible surcharge, plutôt dans les accumulations les plus épaisses où les transformations sont plus lentes.\n L'enneigement encore très déficitaire limite l'extension de ces plaques, pouvant occasionner des avalanches de taille 1 à 2 (petite à moyenne). Sur le secteur frontalier, de nouvelles plaques à vent sont en cours de formation sous le vent de sud-ouest. Elles sont principalement présentes en Nord et Est, près des crêtes et sommets et au niveau des ruptures de pentes. Leur présence accentuant la sensibilité du manteau neigeux à toutes sollicitations et leur déclenchement peut occasionner une avalanche de taille 2. \n\nDéparts spontanés : De petits départs ponctuels sont possibles dans les pentes raides des secteurs frontaliers pendant les chutes de neige.",
+   "resume": "Départs spontanés : Rares et de petite taille, en secteurs frontaliers\nDéclenchements skieurs : Plaques à vent facilement déclenchables en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_68.pdf"
   },
   {
@@ -2006,7 +2096,7 @@
    "problemes": [
     {
      "type": "Glissement",
-     "detail": "- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+     "detail": "rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
      "orientations": [
       "N",
       "NE",
@@ -2046,6 +2136,8 @@
     "risque": 2,
     "texte": "Temps maussade avec quelques averses de neige au fil de la journée. Le vent de sud se renforce à nouveau. Le cumul de neige est très faible d'ici samedi soir, le risque reste limité."
    },
+   "stabilite": "Déclenchements provoqués : quelques plaques nouvellement formées par l'épisode de foehn en cours (vent de secteur sud en général sur le massif), notamment dans un large secteur nord où se trouvait encore par endroit de la neige poudreuse. Elles sont assez réactives car récentes voire même encore en cours de formation. Les volumes de neige transportables sont faibles, ce qui limite la taille des avalanches (de petite taille, voire de taille moyenne dans une configuration de terrain très favorable). On pourra trouver ces plaques aussi bien près des crêtes qu'en bas de pente, derrière les ruptures de pentes, partout où le vent dépose la neige.\n==> Secteur frontalier Galibier/Thabor, les 5/10 cm de neige fraîche tombés dans la nuit contribuent à la formation des nouvelles plaques cette fois-ci en toutes orientations.\nObservables : transport de neige en cours, neige soudainement dure dans un secteur plutôt poudreux, neige dense/dure qui surmonte une couche bien plus molle (décelable au bâton).\n\nDéparts spontanés : \n- des petits départs linéaires (ruptures de plaques spontanées) pourront se produire dans les pentes qui chargent sous le foehn. Très localement, au pied des falaises ou dans un couloir qui se charge en continu, une avalanche moyenne (taille 2) est possible.\n- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+   "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement.\nDéclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_9.pdf"
   },
   {
@@ -2063,9 +2155,22 @@
     "W",
     "NW"
    ],
-   "problemes": [],
-   "qualite": null,
-   "enneigement": "encore déficitaire à très déficitaire sur l'ensemble du massif, mais il va nettement s'améliorer avec la séquence neigeuse de plusieurs jours qui démarre. Données observées : 23 cm à Isola 2000 et 20 cm à la station Nivôse de Millefonts à 2430 m. Limites de l'enneigement skiable : avec les chutes de neige attendues, on peut espérer chausser les skis avec précaution vers 1800 m sur terrain favorables en ubacs, voire plus bas sur pentes herbeuses très favorables. Les cailloux vont rester dans un premier temps très peu enfouis, même à haute altitude. Les adrets ne seront en général pas encore skiables ce vendredi, hors pentes herbeuses peu pentues. État de la neige de surface : vendredi matin dès 1200/1300 m, une couche de neige fraîche est présente en surface du manteau neigeux ou se dépose à même le sol sous 1700 m en ubacs, sous 2300 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux hétérogène : durci par le vent ou croûté, ou alors en neige ancienne encore assez légère dans les ubacs abrités. Limite d'enneigement : 1700 m au nord, 2300 m au sud.",
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "alt_min": 2000
+    }
+   ],
+   "qualite": "vendredi matin dès 1200/1300 m, une couche de neige fraîche est présente en surface du manteau neigeux ou se dépose à même le sol sous 1700 m en ubacs, sous 2300 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux hétérogène : durci par le vent ou croûté, ou alors en neige ancienne encore assez légère dans les ubacs abrités.",
+   "enneigement": "Qualification de l' encore déficitaire à très déficitaire sur l'ensemble du massif, mais il va nettement s'améliorer avec la séquence neigeuse de plusieurs jours qui démarre. Skiable : avec les chutes de neige attendues, on peut espérer chausser les skis avec précaution vers 1800 m sur terrain favorables en ubacs, voire plus bas sur pentes herbeuses très favorables. Les cailloux vont rester dans un premier temps très peu enfouis, même à haute altitude. Les adrets ne seront en général pas encore skiables ce vendredi, hors pentes herbeuses peu pentues. Observé : 23 cm à Isola 2000 et 20 cm à la station Nivôse de Millefonts à 2430 m. Limite d'enneigement : 1700 m au nord, 2300 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -2096,6 +2201,8 @@
     "risque": 3,
     "texte": "Maintien d'un risque marqué une grande partie de la journée, avec des plaques encore très faciles à déclencher dans les ubacs. \nRisque en hausse à partir de samedi fin d'après-midi et surtout nuit suivante, avec de fortes chutes de neige ventées attendues."
    },
+   "stabilite": "Déclenchements provoqués : dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées. Ces plaques souvent d'aspect poudreux sont très faciles à déclencher, car elles reposent sur une épaisse couche de neige ancienne sans cohésion. Danger présent aussi en forêts peu denses. Avalanches atteignant fréquemment la taille moyenne (taille 2), avec des cassures ponctuellement assez larges dans les grandes pentes d'altitude à la topographie homogène. Déclenchement à distance possibles.\nDans les adrets ou à basse altitude, quelques plaques peuvent aussi se former de façon localisée, mais la neige fraîche se dépose sur des surfaces plus favorables (vieux manteau irrégulier croûté), ou bien à même le sol.\n\nDéparts spontanés : dans les ubacs, quelques départs de plaques sous les crêtes à partir de la seconde partie de nuit de jeudi à vendredi, et en journée de vendredi. Avalanches moyennes (taille 2), cassures parfois assez larges quand la topographie s'y prête.",
+   "resume": "Départs spontanés : en plaques, suite aux chutes de neige ventées.\nDéclenchements skieurs : plaques très faciles à déclencher dans les ubacs, souvent de taille moyenne (taille 2).",
    "source": "https://skitour.fr/neige/bulletin_avalanche_23.pdf"
   },
   {
@@ -2116,7 +2223,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "* Des plaques à vent se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
+     "detail": "Des plaques à vent se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit).",
      "orientations": [
       "N",
       "NE",
@@ -2128,7 +2235,7 @@
     },
     {
      "type": "Couche fragile persistante",
-     "detail": "* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie.",
+     "detail": "ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie.",
      "orientations": [
       "N",
       "NE",
@@ -2140,7 +2247,7 @@
     },
     {
      "type": "Glissement",
-     "detail": "* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
+     "detail": "Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures.",
      "orientations": [
       "N",
       "NE",
@@ -2150,8 +2257,8 @@
      ]
     }
    ],
-   "qualite": null,
-   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 2100m. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés. Qualité de la neige ce vendredi : - Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement. Limite d'enneigement : 1200 m au nord, 1200 m au sud.",
+   "qualite": "- Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent. - En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.",
+   "enneigement": "L'enneigement est normal pour la saison, voire excédentaire au-delà de 2100m. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés. Limite d'enneigement : 1200 m au nord, 1200 m au sud.",
    "hs": {
     "nord": {
      "1500": 70,
@@ -2182,6 +2289,8 @@
     "risque": 3,
     "texte": "Le vent se poursuit, les instabilités sont encore présentes."
    },
+   "stabilite": "Déclenchements provoqués :\n* Des plaques à vent se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit). Plus on monte en altitude, plus ces instabilités sont nombreuses, et au-delà de 2800m, on peut les retrouver en toutes orientations, et parfois loin des crêtes. Taille 1 à 2 (petite à moyenne). Observables : Zones d'accumulations, fissures sous les skis, etc...\n* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie. Cette dernière est difficilement sollicitable par un skieur, mais pourrait, dans le cas d'une avalanche en cascade, engendré une grande avalanche (taille 3).\n\nDéparts spontanés :\n* Rares départs de petites plaques à vent, très peu probable. Taille 1.\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille petite, rarement moyenne dans les versants nord où le manteau est plus épais. Taille 1 à 2.",
+   "resume": "Départs spontanés : Peu probable à basse altitude\nDéclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest",
    "source": "https://skitour.fr/neige/bulletin_avalanche_3.pdf"
   },
   {
@@ -2200,6 +2309,18 @@
     "NW"
    ],
    "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Ces plaques sont la plupart du temps facilement identifiables dans les zones de transport de neige par le vent et fortes accumulations.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ],
+     "alt_min": 2000
+    },
     {
      "type": "Neige fraîche",
      "detail": "En cours de journée de vendredi, à la faveur de cumuls de neige fraiche jusqu'à 10/15cm avec parfois des accumulations plus importantes, des départs de petites tailles en neige fraiche sont possibles, au-dessus de 1600/1800m.",
@@ -2225,7 +2346,7 @@
     }
    ],
    "qualite": "Neige soufflée ou travaillée par le vent vers les crêtes d'altitude, avec alternance de congères et de secteurs dégarnis. En large Sud, et même plein Ouest et plein Est sous 2700m, neige souvent croûtée. Fine couche de neige fraiche dès 1300/1400m en cours de journée de vendredi.",
-   "enneigement": "L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
+   "enneigement": "Qualification de l' L'enneigement est correct à bon en combes d'altitude, mais il est déficitaire pour la saison en moyenne montagne/vallées. Hautes crêtes et certains versants plus dégarnis. Skiable : Vers 1500/1800m, avec précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
    "hs": {
     "nord": {
      "1500": 3,
@@ -2256,6 +2377,8 @@
     "risque": 3,
     "texte": "Risque en augmentation avec des chutes de neige qui s'intensifient en journée de samedi."
    },
+   "stabilite": "Le vent de Sud continue de travailler la neige amenant quelques nouvelles instabilités. Sur la journée de vendredi de faibles chutes de neige ont lieu, 10/15cm au-dessus de 1400/1500m.\n\nDéclenchements provoqués : Dans les versants froids d'altitude, quelques plaques dures sont encore présentes localement, formées par le vent des derniers jours. La plupart du temps elles sont difficiles à déclencher. \nLe vent de Sud reste fort sur les prochaines 24h avec des chutes de neige faible et de nouvelles plaques se forment au-dessus de 1800/2000m, assez réactives au passage d'un unique skieur. \nCes plaques sont la plupart du temps facilement identifiables dans les zones de transport de neige par le vent et fortes accumulations.\nDans les versants ensoleillés, l'humidification des derniers jours a stabilisé la majeure partie des pentes.\n\nDéparts spontanés : En cours de journée de vendredi, à la faveur de cumuls de neige fraiche jusqu'à 10/15cm avec parfois des accumulations plus importantes, des départs de petites tailles en neige fraiche sont possibles, au-dessus de 1600/1800m.\nEn pente raide herbeuse / secteur de reptation, une avalanche de glissement avec départ au terrain est possible. \n\nAutres : Neige souvent durcie soit par le vent fort des derniers jours ou par regel en versants ensoleillés.",
+   "resume": "Départs spontanés : Peu probables, petites avalanches de neige récente en de journée de vendredi.\nDéclenchements skieurs : Quelques plaques à vent dures résiduelles en versants nord d'altitude et d'éventuelles nouvelles petites plaques en formation sous le vent de Sud en cours de journée.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_15.pdf"
   },
   {
@@ -2308,7 +2431,7 @@
     }
    ],
    "qualite": "Ce vendredi matin, on retrouve un saupoudrage de neige voire quelques centimètres de neige fraîche au-dessus de 2000m. Selon les secteurs, elle s'est déposée sur différents supports : en versants ombragés, une petite couche de neige récente et de la vieille poudre au-dessus de 2300m, plus bas, de la neige dure. En versants ensoleillés, elle repose en général à même le sol et subit des cycles de gel/dégel. Une croûte de glace peut être présente par endroits liée à un bref épisode de pluie verglaçante.",
-   "enneigement": "L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2100 m au sud.",
+   "enneigement": "Nos massifs ont pris leur couleur hivernale au dessus de 2000m d'altitude mais le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation ! L'enneigement reste modeste et très déficitaire pour une mi-décembre. On trouve quelques accumulations dans les versants nord. Les versants ensoleillés ont été légèrement regarnis par la petite couche de neige de vendredi, mais déjà mise à rude épreuve par le soleil bien présent en altitude. Limite d'enneigement : 1700 m au nord, 2100 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -2339,6 +2462,8 @@
     "risque": 2,
     "texte": "Pas d'évolution du risque prévue au vu du faible cumul neigeux attendu."
    },
+   "stabilite": "Déclenchements provoqués :\nAu-dessus de 2300m, soit essentiellement sur le secteur en amont d'Orlu à proximité du Capcir, dans les contrepentes des versants nord à l'ombre, des plaques à vent ont pu se former après les chutes de neige de la semaine dernière. Cette neige récente repose sur une couche de neige sans cohésion de grains anguleux (faces planes/gobelets) faisant office de couche fragile persistante. Ces structures de plaques peuvent être facilement déclenchées au passage d'un.e pratiquant.e. L'épaisseur encore généralement modeste du manteau neigeux fait qu'on s'attend à des coulées susceptibles de bousculer un.e pratiquant.e. Dans de rares configurations de terrain, un ensevelissement n'est pas exclu.\nPlus bas, dans les secteurs à l'ombre, des plaques se sont formées, mais sont déjà en cours de stabilisation. Les aspérités du terrain souvent encore visibles sont autant de points d'ancrage qui rendent des déclenchements d'avalanches de volume significatif assez improbables.\n\nObservables : neige changeante en surface, travaillée par le vent (qualité/quantité), woumfs (bruit sourd), fissures devant les skis. Seule une coupe rapide du manteau neigeux peut mettre à jour la présence de grains anguleux enfouis.\n\nDéparts spontanés :\nPas de départs envisagés. Dans les versants ensoleillés, le manteau neigeux est souvent inexistant ou ayant subi des cycles gel/dégel l'ayant bien stabilisé..",
+   "resume": "Départs spontanés : Peu probables.\nDéclenchements skieurs : Possibles structures de plaque au-dessus de 2300m dans un large secteur nord.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_72.pdf"
   },
   {
@@ -2350,7 +2475,13 @@
    "risque_bas": null,
    "alt_limite": null,
    "orientations": [],
-   "problemes": [],
+   "problemes": [
+    {
+     "type": "Plaques",
+     "detail": "Pas de déclenchements attendus.",
+     "orientations": null
+    }
+   ],
    "qualite": "Léger saupoudrage à partir de 1500/1600m, reposant sur le sol nu en versants sud, sur une sous-couche gelée et dure en expositions nord. Répartition souvent très influencée par le vent avec des zones érodées déneigées en glace et de petites accumulations.",
    "enneigement": "Il est déficitaire pour la saison, même s'il est encore continu en nord à partir de 1600-1700 m. Limite d'enneigement : 1700 m au nord, 2000 m au sud.",
    "hs": {
@@ -2383,6 +2514,8 @@
     "risque": 1,
     "texte": "Vent et précipitations, mais majoritairement en pluies"
    },
+   "stabilite": "Déclenchements provoqués : Pas de déclenchements attendus. Les nouvelles chutes en cours depuis jeudi après-midi tombent sur une sous-couche dure et stable.\nDéparts spontanés : Les quantités de neige récentes sont insuffisantes pour entraîner des départs spontanés.",
+   "resume": "Départs spontanés : Quantités mobilisables trop faibles\nDéclenchements skieurs : Pas de structure de plaque",
    "source": "https://skitour.fr/neige/bulletin_avalanche_64.pdf"
   },
   {
@@ -2414,8 +2547,8 @@
      "alt_min": 2200
     }
    ],
-   "qualite": null,
-   "enneigement": "déficitaire sous 2200/2400 m, plus proche des normales à excédentaire pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Données observées : 190 cm à la Nivôse des Écrins à 2970 m, 74 cm de neige totale au Pré de Mme Carle à 1900 m, secteur pas forcément représentatif en cœur de massif, en général à 2000 m on observe 30/50 cm. Limite de l'enneigement skiable : on peut chausser vers 1300/1400 m, mais il faut monter vers 1600/1700 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. État de la neige de surface : on retrouve 10/20 cm de fraîche dès 1800 m reposant sur un fond dur, soit cartonné ou durci par le vent, alternant avec des zones en vieille poudreuse, plus fréquente dans les combes abritées par le vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1300 m au nord, 2000 m au sud.",
+   "qualite": "on retrouve 10/20 cm de fraîche dès 1800 m reposant sur un fond dur, soit cartonné ou durci par le vent, alternant avec des zones en vieille poudreuse, plus fréquente dans les combes abritées par le vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' déficitaire sous 2200/2400 m, plus proche des normales à excédentaire pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Skiable : on peut chausser vers 1300/1400 m, mais il faut monter vers 1600/1700 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. Observé : 190 cm à la Nivôse des Écrins à 2970 m, 74 cm de neige totale au Pré de Mme Carle à 1900 m, secteur pas forcément représentatif en cœur de massif, en général à 2000 m on observe 30/50 cm. Limite d'enneigement : 1300 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1500": 20,
@@ -2446,6 +2579,8 @@
     "risque": 4,
     "texte": "Risque devenant fort avec de fortes chutes de neige l'après-midi et fin de journée. 30/50 cm possibles en altitude."
    },
+   "stabilite": "Départs spontanés : des avalanches de fraîche petites ou moyennes sont possibles en pentes raides au fil des chute de neige. Taille 1 à 2.\n\nDéclenchements provoqués : plaques à vent en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques parfois épaisses et facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de taille moyenne (taille 2). Plus bas, risque accidentel plus limité avec un manteau neigeux peu épais et moins de vent à priori.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille 1 à 2.\nDéclenchements skieurs : plaques en formation avec les faibles chutes ventées, parfois épaisses en altitude",
    "source": "https://skitour.fr/neige/bulletin_avalanche_16.pdf"
   },
   {
@@ -2463,9 +2598,21 @@
     "W",
     "NW"
    ],
-   "problemes": [],
-   "qualite": null,
-   "enneigement": "généralement déficitaire, notamment aux basses altitudes, et sur l'est du massif. Il est un peu plus proche des normales pour une mi-décembre à haute altitude vers le Briançonnais et le Guillestrois, en lien avec le mois de novembre neigeux à haute altitude. Données observées : 59 cm de neige totale en versant nord du col Izoard à 2300 m, 41 cm dans le secteur de la Blanche au-dessus de St Véran à 2700 m. Limite de l'enneigement skiable : au plus bas 1700/1800 m vers le Briançonnais, plutôt 2000 m sur l'est du massif, et rarement sous 2200/2400 m en adrets. État de la neige de surface : un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1500 m au nord, 2300 m au sud.",
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ]
+    }
+   ],
+   "qualite": "un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' généralement déficitaire, notamment aux basses altitudes, et sur l'est du massif. Il est un peu plus proche des normales pour une mi-décembre à haute altitude vers le Briançonnais et le Guillestrois, en lien avec le mois de novembre neigeux à haute altitude. Skiable : au plus bas 1700/1800 m vers le Briançonnais, plutôt 2000 m sur l'est du massif, et rarement sous 2200/2400 m en adrets. Observé : 59 cm de neige totale en versant nord du col Izoard à 2300 m, 41 cm dans le secteur de la Blanche au-dessus de St Véran à 2700 m. Limite d'enneigement : 1500 m au nord, 2300 m au sud.",
    "hs": {
     "nord": {
      "1500": 5,
@@ -2496,6 +2643,8 @@
     "risque": 3,
     "texte": "Risque devenant marqué avec de fortes chutes de neige l'après-midi et fin de journée. 20/30 cm possibles."
    },
+   "stabilite": "Déclenchements provoqués : manteau neigeux généralement stabilisé mais des plaques sont en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de petite taille (taille 1), rarement moyenne (taille 2) à haute altitude. Plus bas, risque accidentel faible avec un manteau neigeux peu épais et moins de vent à priori.\n\nDéparts spontanés : une plaque surchargée par le vent de sud peut céder spontanément. Taille 1, rarement 2.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille limitée.\nDéclenchements skieurs : plaques à vent en formation avec les faibles chutes ventées",
    "source": "https://skitour.fr/neige/bulletin_avalanche_17.pdf"
   },
   {
@@ -2514,8 +2663,8 @@
      "orientations": null
     }
    ],
-   "qualite": null,
-   "enneigement": "Enneigement très maigre sur le massif, très déficitaire à toutes les altitudes. Le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation. Les premières traces de neige apparaissent vers 1500/1700m en versants nord et plutôt 1800/2000m en versants sud. Limites de l'enneigement skiable : la pratique du ski est impossible. État de la neige de surface : Dans les pentes sud, la neige, quand elle est présente, est maintenant croûtée à basse altitude . Ailleurs manteau neigeux hétérogène souvent en neige plus ou moins durcie par le vent, notamment près des crêtes quand elles ne sont pas dégarnies ou en glace. Dans les pentes raides et ombragées à l'abri du vent la neige est restée poudreuse et froide. Le manteau neigeux est encore mal stabilisé (présence de neige roulée). Limite d'enneigement : 1600 m au nord, 2000 m au sud.",
+   "qualite": "Dans les pentes sud, la neige, quand elle est présente, est maintenant croûtée à basse altitude . Ailleurs manteau neigeux hétérogène souvent en neige plus ou moins durcie par le vent, notamment près des crêtes quand elles ne sont pas dégarnies ou en glace. Dans les pentes raides et ombragées à l'abri du vent la neige est restée poudreuse et froide. Le manteau neigeux est encore mal stabilisé (présence de neige roulée).",
+   "enneigement": "Qualification de l' Enneigement très maigre sur le massif, très déficitaire à toutes les altitudes. Le manteau reste bien mince en de nombreux endroits laissant fréquemment apparaitre rochers et végétation. Les premières traces de neige apparaissent vers 1500/1700m en versants nord et plutôt 1800/2000m en versants sud. Skiable : la pratique du ski est impossible. Limite d'enneigement : 1600 m au nord, 2000 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -2546,6 +2695,8 @@
     "risque": 2,
     "texte": "retour de chutes de neige en moyenne montagne 10-20cm avec du vent fort. Le risque est en hausse."
    },
+   "stabilite": "Les quelques cm qui vont tomber sont trop faibles pour engendrer des phénomènes avalancheux.\nDéclenchements provoqués : De très rares plaques peuvent être encore présentes dans les zones d’accumulation de neige par le vent, à partir de 2000 m dans les versants froids. Elles sont généralement de petite taille et peu larges.\nDéparts spontanés : Peu probables.\nAutres : Nombreuses surfaces glacées présentes, notamment sur les crêtes et en zones ombragées, même dans les fonds de vallées peu ensoleillés.",
+   "resume": "Départs spontanés : Peu probables\nDéclenchements skieurs : Rares petites plaques à vent, en pentes Nord à Est",
    "source": "https://skitour.fr/neige/bulletin_avalanche_41.pdf"
   },
   {
@@ -2563,9 +2714,21 @@
     "W",
     "NW"
    ],
-   "problemes": [],
-   "qualite": null,
-   "enneigement": "déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Données observées : vers 2500 m, 44 cm de neige totale dans le vallon du Chardonnet, et 35 cm à la Nivôse du Galibier. Limite de l'enneigement skiable : on peut chausser vers 1300/1400 m, mais il faut monter vers 1600/1700 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. État de la neige de surface : un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets. Limite d'enneigement : 1400 m au nord, 2100 m au sud.",
+   "problemes": [
+    {
+     "type": "Plaques à vent",
+     "detail": "Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion.",
+     "orientations": [
+      "N",
+      "NE",
+      "E",
+      "W",
+      "NW"
+     ]
+    }
+   ],
+   "qualite": "un peu de neige reposant sur un fond dur, soit cartonné ou durci par le vent, rarement en vieille poudreuse en combes très abritées du vent ou en forêts, soit croûté en adrets.",
+   "enneigement": "Qualification de l' déficitaire sous 2200/2400 m, un peu plus proche des normales pour une mi-décembre au-dessus, en lien avec le mois de novembre très neigeux à haute altitude. Skiable : on peut chausser vers 1300/1400 m, mais il faut monter vers 1600/1700 m pour pouvoir skier en ubacs, et vers 2100 m en adrets. Observé : vers 2500 m, 44 cm de neige totale dans le vallon du Chardonnet, et 35 cm à la Nivôse du Galibier. Limite d'enneigement : 1400 m au nord, 2100 m au sud.",
    "hs": {
     "nord": {
      "1500": 10,
@@ -2596,6 +2759,8 @@
     "risque": 3,
     "texte": "Risque devenant marqué avec de fortes chutes de neige l'après-midi et fin de journée. 20/30 cm possibles."
    },
+   "stabilite": "Déclenchements provoqués : manteau neigeux généralement stabilisé mais des plaques sont en formation au dessus de 2000/2200 m sous les chutes modérément ventées. Plaques souvent peu épaisses mais facilement déclenchables, principalement dans un large secteur nord, où la neige fraîche ventée se dépose sur de la vieille poudreuse à faible cohésion. Avalanches de petite taille (taille 1), rarement moyenne (taille 2) à haute altitude. Plus bas, risque accidentel faible avec un manteau neigeux peu épais et moins de vent à priori.\n\nDéparts spontanés : une plaque surchargée par le vent de sud peut céder spontanément. Taille 1, rarement 2.",
+   "resume": "Départs spontanés : en neige fraîche ventée pendant les chutes. Taille limitée.\nDéclenchements skieurs : plaques à vent en formation avec les faibles chutes ventées",
    "source": "https://skitour.fr/neige/bulletin_avalanche_13.pdf"
   },
   {
@@ -2616,7 +2781,7 @@
    "problemes": [
     {
      "type": "Plaques à vent",
-     "detail": "- Sur le reste du massif, dans les ubacs dès 2000 m, des plaques faciles à déclencher se forment également, dans les accumulations de neige par le vent, mais elles sont en général de petite taille (taille 1), plus rarement de taille moyenne (taille 2).",
+     "detail": "En bordure des Alpes-Maritimes (secteur Bayasse, Bonette, Lauzanier), dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées.",
      "orientations": [
       "N",
       "NE",
@@ -2627,8 +2792,8 @@
      "alt_min": 2000
     }
    ],
-   "qualite": null,
-   "enneigement": "plutôt déficitaire, en particulier dans les adrets ainsi qu'à basse altitude. Données observées : 55 cm à la Nivôse de Restefond à 2550 m, 25 cm au-dessus de Maljasset vers 2000 m et 20 cm au dessus de Larche à 2270 m. Limites de l'enneigement skiable : les petites chutes de neige attendues dans la nuit de jeudi à vendredi ne vont pas modifier sensiblement les limites d'enneigement skiables, sauf peut être en bordure des Alpes-Maritimes. Vendredi matin, on peut chausser les skis vers 1600/1700 m en ubacs sur chemins forestiers, mais il faut monter au-delà de 2200/2300 m en adrets peu pentus. Les hauteurs de neige actuelles ne permettent pas de skier de façon détendue quant au risque de toucher des cailloux. État de la neige de surface : vendredi matin dès 1400 m, une petite couche de neige fraîche est présente en surface du manteau neigeux ou bien à même le sol sous 1600 m en ubacs, sous 2000/2200 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux fréquemment durci par le vent ou croûté, ou bien en neige ancienne encore assez légère dans les ubacs abrités. Limite d'enneigement : 1600 m au nord, 2100 m au sud.",
+   "qualite": "vendredi matin dès 1400 m, une petite couche de neige fraîche est présente en surface du manteau neigeux ou bien à même le sol sous 1600 m en ubacs, sous 2000/2200 m en adrets. Elle est souvent travaillée par le vent près des crêtes, et repose sur un vieux manteau neigeux fréquemment durci par le vent ou croûté, ou bien en neige ancienne encore assez légère dans les ubacs abrités.",
+   "enneigement": "Qualification de l' plutôt déficitaire, en particulier dans les adrets ainsi qu'à basse altitude. Skiable : les petites chutes de neige attendues dans la nuit de jeudi à vendredi ne vont pas modifier sensiblement les limites d'enneigement skiables, sauf peut être en bordure des Alpes-Maritimes. Vendredi matin, on peut chausser les skis vers 1600/1700 m en ubacs sur chemins forestiers, mais il faut monter au-delà de 2200/2300 m en adrets peu pentus. Les hauteurs de neige actuelles ne permettent pas de skier de façon détendue quant au risque de toucher des cailloux. Observé : 55 cm à la Nivôse de Restefond à 2550 m, 25 cm au-dessus de Maljasset vers 2000 m et 20 cm au dessus de Larche à 2270 m. Limite d'enneigement : 1600 m au nord, 2100 m au sud.",
    "hs": {
     "nord": {
      "1500": 0,
@@ -2659,6 +2824,8 @@
     "risque": 3,
     "texte": "Maintien d'un risque marqué une grande partie de la journée, avec des plaques encore très faciles à déclencher dans les ubacs. \nRisque en hausse à partir de samedi fin d'après-midi et surtout nuit suivante, avec de fortes chutes de neige ventées attendues."
    },
+   "stabilite": "Déclenchements provoqués : - En bordure des Alpes-Maritimes (secteur Bayasse, Bonette, Lauzanier), dans les ubacs dès 2000 m, de nombreuses plaques se forment à partir de la nuit de jeudi à vendredi, suite aux chutes de neige ventées. Ces plaques souvent d'aspect poudreux sont très faciles à déclencher, car la neige fraîche se dépose sur une couche de neige ancienne sans cohésion proche de la surface. Danger présent aussi en forêts peu denses. Avalanches atteignant fréquemment la taille moyenne (taille 2), avec des cassures ponctuellement assez larges dans les grandes pentes d'altitude à la topographie homogène. Déclenchements à distance possibles.\n- Sur le reste du massif, dans les ubacs dès 2000 m, des plaques faciles à déclencher se forment également, dans les accumulations de neige par le vent, mais elles sont en général de petite taille (taille 1), plus rarement de taille moyenne (taille 2). Les chutes de neige sont en effet nettement moins importantes.\n- Dans les adrets ou à basse altitude, quelques plaques se forment aussi de façon plus localisée. Instabilités plus petites et moins faciles à déclencher. La neige fraîche se dépose sur des surfaces plus favorables (vieux manteau croûté), ou bien à même le sol. \n\nDéparts spontanés : dans les ubacs, quelques départs de plaques sous les crêtes, suite au transport de neige par le vent de sud. Avalanches petites sur la plus grande partie du massif (taille 1), parfois moyennes près des Alpes-Maritimes (taille 2).",
+   "resume": "Départs spontanés : en plaques, suite aux chutes de neige ventées.\nDéclenchements skieurs : plaques très faciles à déclencher dans les ubacs, souvent de taille moyenne (taille 2) en bordure des Alpes-Maritimes, mais moins volumineuses (taille 1, voire 2) sur la plus grande partie du massif.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_21.pdf"
   },
   {
@@ -2677,7 +2844,7 @@
    "problemes": [
     {
      "type": "Glissement",
-     "detail": "- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+     "detail": "rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
      "orientations": [
       "N",
       "NE",
@@ -2717,6 +2884,8 @@
     "risque": 2,
     "texte": "Temps maussade avec quelques averses de neige au fil de la journée. Le vent de sud se renforce à nouveau. Le cumul de neige est très faible d'ici samedi soir, le risque reste limité."
    },
+   "stabilite": "A noter : pour la Lauzière, il faut maintenant consulter le bulletin du Beaufortain.\n\nDéclenchements provoqués : quelques plaques nouvellement formées par l'épisode de foehn en cours (vent de secteur sud à sud-est en général sur le massif), notamment dans un large secteur nord où se trouvait encore par endroit de la neige poudreuse. Elles sont assez réactives car récentes voire même encore en cours de formation. Les volumes de neige transportables sont faibles, ce qui limite la taille des avalanches (de petite taille, voire de taille moyenne dans une configuration de terrain très favorable). On pourra trouver ces plaques aussi bien près des crêtes qu'en bas de pente, derrière les ruptures de pentes, partout où le vent dépose la neige.\n==> Secteur Femma/Méan Martin, les 5/7 cm de neige fraîche tombés dans la nuit contribuent à la formation des nouvelles plaques cette fois-ci en toutes orientations.\nObservables : transport de neige en cours, neige soudainement dure dans un secteur plutôt poudreux, neige dense/dure qui surmonte une couche bien plus molle (décelable au bâton).\n\nDéparts spontanés : \n- des petits départs linéaires (ruptures de plaques spontanées) pourront se produire dans les pentes qui chargent sous le foehn. Très localement, au pied des falaises ou dans un couloir qui se charge en continu, une avalanche moyenne (taille 2) est possible.\n- rares avalanches de glissement (plaque de fond) dans les pentes herbeuse sous 2500 m. Taille 1 (petite) à 2 (moyenne), à toutes heures.",
+   "resume": "Départs spontanés : petits départs linéaires sous le foehn / rares avalanches de glissement.\nDéclenchements skieurs : quelques plaques dans la neige ventée, plutôt en versant froid.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_10.pdf"
   },
   {
@@ -2741,7 +2910,7 @@
     }
    ],
    "qualite": "Neige humide souvent croûtée au petit matin. Vers les sommets, alternance de congères et de secteurs dégarnis/glacés. En versant Nord, neige croutée voire très localement vitrifiée. En fin de journée de vendredi, possibles couche de neige fraiche peu épaisse dès 1400m.",
-   "enneigement": "Enneigement faible pour la saison. Hautes crêtes souvent dégarnies et skiabilité limitée en versants Sud. Skiable : Vers 1500/1800m avec de plus en plus de précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
+   "enneigement": "Qualification de l' Enneigement faible pour la saison. Hautes crêtes souvent dégarnies et skiabilité limitée en versants Sud. Skiable : Vers 1500/1800m avec de plus en plus de précautions. Limite d'enneigement : 1500 m au nord, 1700 m au sud.",
    "hs": {
     "nord": {
      "1000": 0,
@@ -2772,6 +2941,8 @@
     "risque": 2,
     "texte": "Nouvelles chutes de neige à venir, risque en augmentation sur le massif."
    },
+   "stabilite": "Départs spontanés : Déclenchements peu probables, ou de rares petites coulées dans la neige qui continue à s'humidifier. Très rare reptation encore possible, en tout versant, en pente raide ( terrain herbeux / dalle rocheuse). \n\nDéclenchements provoqués : Peu probables mais d'éventuelles nouvelles plaques à vent formées en fin de journée de vendredi dans les secteurs d'altitude.\n\nAutres : Neige travaillée par le vent avec beaucoup de surfaces durcies vers les crêtes et regelées ailleurs.",
+   "resume": "Départs spontanés : Rares petites coulées humides.\nDéclenchements skieurs : Rares plaques à vent en secteurs d'altitude.",
    "source": "https://skitour.fr/neige/bulletin_avalanche_14.pdf"
   }
  ],
