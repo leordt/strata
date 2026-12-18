@@ -162,7 +162,7 @@ details.more li{margin:4px 0;font-size:15px}
 <script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/reco.js?v=9"></script>
-<script src="assets/common.js?v=9"></script>
+<script src="assets/common.js?v=11"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -186,7 +186,7 @@ const save=()=>{try{localStorage.setItem("reco",JSON.stringify({home,tmax:$("tma
 ["tmax","lvl","dmax","freq","meteo","envie"].forEach(id=>$(id).addEventListener("change",save));
 const ready=()=>{$("find").disabled=!home};ready();
 
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j}).catch(()=>{});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).then(j=>{D=j}).catch(()=>{});
 
 // Autocomplétion du point de départ (IGN)
 let tm=null;
@@ -335,7 +335,7 @@ function render(iso,good,non,hors,before,after,ugly=[],wx=null){
  $("nonbox").hidden=!non.length;$("nonsum").textContent=`${non.length} itinéraire${non.length>1?"s":""} déconseillé${non.length>1?"s":""} avec ce bulletin`;
  $("nonlist").innerHTML=non.slice(0,40).map(r=>`<li><a href="${esc(r.page)}">${esc(r.name)}</a> · ${esc(r.rating||"?")} · ${esc(fr(r.c.why.slice(0,2).join(" ; ")))}</li>`).join("");
  $("horsnote").textContent=hors.length?`${hors.length} itinéraire${hors.length>1?"s":""} sans bulletin suivi pour ce jour (hors des massifs du bulletin, ou bulletin pas encore paru) ne ${hors.length>1?"sont":"est"} pas classé${hors.length>1?"s":""}.`:"";
- if(!map){map=L.map("map");const Ly=IGNMap.layers(L);Ly.plan.addTo(map);IGNMap.watchTiles(Ly.plan,()=>{})}
+ if(!map){map=L.map("map");const Ly=IGNMap.layers(L);Ly.plan.addTo(map);IGNMap.watchTiles(Ly.plan,()=>{});IGNMap.abroad(map,Ly)}
  if(lyr)map.removeLayer(lyr);lyr=L.layerGroup().addTo(map);
  const z=L.geoJSON(iso.g,{style:{color:"#0c1620",weight:2,fillOpacity:.06,dashArray:iso.approx?"6 6":null}}).addTo(lyr);
  L.circleMarker([home.lat,home.lon],{radius:9,color:"#0c1620",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(lyr).bindTooltip("Départ");

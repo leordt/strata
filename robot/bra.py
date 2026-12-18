@@ -356,6 +356,13 @@ def main(path="data.json"):
         json.dump(D, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     status = {"passage": now.strftime("%Y-%m-%dT%H:%M"), "source": src if parsed else None, "bulletins_lus": len(parsed),
               "mis_a_jour": changed, "dates": sorted({k[1] for k in parsed}), "journal": log[-40:]}
+    # Pays voisins (Suisse, Autriche, Tyrol du Sud…) : fichiers séparés, une panne ici ne bloque pas la France.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import europe
+        status.update(europe.main(os.path.dirname(os.path.abspath(path)) or "."))
+    except Exception as e:
+        status["europe"] = {"erreur": f"{type(e).__name__}: {e}"[:200]}
     json.dump(status, open("robot.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(status, ensure_ascii=False, indent=1))
     return 0

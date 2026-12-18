@@ -47,6 +47,7 @@ header.site.slim h1{font-size:20px}
 #res button:hover,#res button:focus-visible{background:var(--snow)}
 #res .n{grid-row:1/3;font:700 20px/36px "Barlow Condensed",sans-serif;height:36px;text-align:center;border-radius:8px;color:#0c1620}
 #res small{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eu ul{margin:6px 0 8px;padding-left:20px}.eu li{margin:3px 0}.eutxt summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}.eutxt p{white-space:pre-line}
 .pend{pointer-events:auto;margin:0;background:#fff7e6;border:1px solid #f2b44c;color:#3b2a06;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12)}.pend[hidden]{display:none}
 .pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .pill{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer}
@@ -112,7 +113,7 @@ header.site.slim h1{font-size:20px}
 <nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="vendor/leaflet.js"></script>
 <script src="assets/map.js?v=10"></script>
-<script src="assets/common.js?v=9"></script>
+<script src="assets/common.js?v=11"></script>
 <script>
 {
 const {COL,LV,esc,fd,rel,store,norm,latest,forDate,brief}=Common;
@@ -123,23 +124,27 @@ const mobile=()=>matchMedia("(max-width:760px)").matches;
 
 const map=L.map("map",{zoomControl:!mobile(),attributionControl:true,minZoom:5,maxZoom:17}).setView([45.2,4.5],6);
 if(map.zoomControl)map.zoomControl.setPosition("bottomleft");
-fetch("assets/fond.json").then(r=>r.json()).then(g=>L.geoJSON(g,{interactive:false,style:f=>({color:"#8aa0b2",weight:1,fillColor:f.properties.fr?"#f4f7fa":"#e6ecf1",fillOpacity:1})}).addTo(map).bringToBack()).catch(()=>{});
-const Ly=IGNMap.layers(L);let base=IGNMap.setBase(map,Ly,IGNMap.pref());
+// Fond de secours (pays) SOUS les tuiles IGN : visible seulement si la carte ne charge pas.
+map.createPane("fond").style.zIndex=150;
+fetch("assets/fond.json").then(r=>r.json()).then(g=>L.geoJSON(g,{interactive:false,pane:"fond",renderer:L.svg({pane:"fond"}),style:f=>({color:"#8aa0b2",weight:1,fillColor:f.properties.fr?"#f4f7fa":"#e6ecf1",fillOpacity:1})}).addTo(map).bringToBack()).catch(()=>{});
+const Ly=IGNMap.layers(L);let base=IGNMap.setBase(map,Ly,IGNMap.pref());IGNMap.abroad(map,Ly);
 let tilesOk=true;IGNMap.watchTiles(Ly.plan,()=>{tilesOk=false;note()});
 
-function nbM(){return D.massifs.filter(m=>m.centre).length||35}
-function cover(d){return new Set(D.bulletins.filter(b=>b.date===d).map(b=>b.massif)).size}
+function nbM(){return D.massifs.filter(m=>m.centre&&!m.etranger).length||35}
+function cover(d){return new Set(D.bulletins.filter(b=>b.date===d&&!b.etranger).map(b=>b.massif)).size}
 function pend(){const es=[...document.querySelectorAll(".pend")];if(!es.length)return;const n=cover(day),N=nbM(),tom=rel(day).toLowerCase()==="demain";const t=n>=N?"":tom?`<b>Demain : ${n}/${N} massifs parus.</b> Météo-France publie vers 16 h ; la carte se complète vers 16 h 45. Les « ? » sont des bulletins pas encore sortis.`:`<b>${n}/${N} massifs ont un bulletin pour ce jour.</b> Les « ? » n'en ont pas encore.`;es.forEach(e=>{e.hidden=!t;e.innerHTML=t})}
-function dates(){return [...new Set(D.bulletins.map(b=>b.date))].sort().slice(-2)}
+function dates(){return [...new Set(D.bulletins.filter(b=>!b.etranger).map(b=>b.date))].sort().slice(-2)}
 function icon(id){
  const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<6?12:z<7?22:z<9?32:38;
  const cls=["mk",b?"":"none",favs.includes(id)?"fav":"",sel===id?"sel":""].join(" ");
  const nm=z>=8||sel===id?`<span class="nm">${esc(D.massifs.find(m=>m.id===id).nom)}</span>`:"";
  return L.divIcon({className:"",html:`<div class="${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.6)}px;background:${b?COL[b.risque]:"#c9d5de"}${s<16?";border-width:1px;border-radius:50%":""}">${s<16?"":b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
 }
+// Plus on zoome, plus le voile s'efface pour laisser voir le relief ; la couleur du risque reste sur le contour.
 function zstyle(f){
- const id=f.properties.id,b=D&&D.bulletins.find(x=>x.massif===id&&x.date===day),s=sel===id;
- return{color:s?"#0c1620":"#2b3a46",weight:s?3:1.2,opacity:s?1:.75,fillColor:b?COL[b.risque]:"#c9d5de",fillOpacity:(s?.45:.28)*(slopesOn?.45:1)};
+ const id=f.properties.id,b=D&&D.bulletins.find(x=>x.massif===id&&x.date===day),s=sel===id,z=map.getZoom(),c=b?COL[b.risque]:"#c9d5de";
+ const k=z<=7?1:z===8?.6:z===9?.35:z===10?.15:0,near=z>=10;
+ return{color:near?c:(s?"#0c1620":"#2b3a46"),weight:near?(s?4:2.5):(s?3:1.2),opacity:near?.95:(s?1:.75),dashArray:near&&!s?"6 5":null,fillColor:c,fillOpacity:(s?.45:.28)*k*(slopesOn?.45:1)};
 }
 function draw(){Object.entries(markers).forEach(([id,m])=>m.setIcon(icon(id)));if(zones)zones.setStyle(zstyle)}
 function drawZones(g){
@@ -147,7 +152,7 @@ function drawZones(g){
  zones=L.geoJSON(g,{style:zstyle,onEachFeature:(f,l)=>{
   const m=D.massifs.find(x=>x.id===f.properties.id);
   l.on("click",()=>select(f.properties.id,mobile()));
-  if(!mobile()&&m){l.bindTooltip(m.nom,{sticky:true,direction:"top",opacity:.9});l.on("mouseover",()=>l.setStyle({weight:sel===m.id?3:2.2,fillOpacity:sel===m.id?.45:.38}));l.on("mouseout",()=>l.setStyle(zstyle(f)))}
+  if(!mobile()&&m){l.bindTooltip(m.nom,{sticky:true,direction:"top",opacity:.9});l.on("mouseover",()=>{const st=zstyle(f);l.setStyle({weight:st.weight+1.2,fillOpacity:Math.min(.45,st.fillOpacity+.08)})});l.on("mouseout",()=>l.setStyle(zstyle(f)))}
  }}).addTo(map);
 }
 map.on("zoomend",()=>{draw();if(slopesOn&&map.getZoom()<11)note()});
@@ -161,30 +166,54 @@ function regionSummary(r){
 function overview(){
  const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}" data-ev="accueil/tuile" data-evd="${h.split(".")[0]}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
  $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier demain ? Avalanche, météo, neige : tout au même endroit.</p>
-  <p class="small" style="margin:4px 0 10px">Gratuit, sans compte, 35 massifs. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
+  <p class="small" style="margin:4px 0 10px">Gratuit, sans compte. 35 massifs en France${D.europe?", plus la Suisse, l'Autriche, le Tyrol du Sud, le Trentin, la Bavière et la Slovénie":""}. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
   <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}${T("sortie.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.5-4 3-6 5.5-6s5 2 5.5 6M13.5 19c.4-3 2-4.5 3.5-4.5s3.2 1.5 3.6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Sortie en groupe","Plan A, plan B, tout le monde au courant")}</div></div>
   <h2 style="font-size:28px;margin:18px 0 0">Le risque ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
   <p class="pend" hidden style="margin-top:8px"></p>
-  <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte ou cherchez votre station : chaque zone est un massif du bulletin Météo-France.</p>
+  <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte ou cherchez votre station : chaque zone est un massif du bulletin Météo-France${D.europe?" ou une région du service d'avalanche du pays voisin":""}.</p>
   <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
   <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
   <p class="note" id="nt"></p>
+  ${D.europe?`<p class="note">Pays voisins : bulletins officiels (SLF, avalanche.report et services européens), lus le ${esc(fd(D.europe.maj.slice(0,10),{weekday:"long",day:"numeric",month:"long"}))} à ${esc(D.europe.maj.slice(11).replace(":","h"))}.</p>`:""}
   <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a></p>`;pend();
  note();
 }
 function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
 function note(){const n=$("nt");if(!n)return;n.textContent=!tilesOk?"Le fond de carte IGN ne se charge pas ici : seuls les contours sont affichés. Sur le site public, la carte complète s'affiche.":slopesOn&&map.getZoom()<11?"Zoomez pour voir les pentes de plus de 30°.":""}
 
+const LANG={en:"anglais",de:"allemand",it:"italien",sl:"slovène"},LANGDE={en:"de l'anglais",de:"de l'allemand",it:"de l'italien",sl:"du slovène"};
+// Météo prévue pour une région étrangère : Open-Meteo au centre de la région, vers 2000 m, entre 8 h et 14 h.
+const WXL={beau:"☀️ Beau",variable:"🌤️ Variable",nuageux:"🌥️ Nuageux",couvert:"☁️ Couvert",averses:"🌦️ Averses",pluie:"🌧️ Pluie",neige:"🌨️ Neige",vent:"💨 Vent fort"};
+function euWeather(m,date){
+ const el=$("euwx");if(!el||!m.centre)return;
+ const q={latitude:m.centre[0],longitude:m.centre[1],elevation:2000,hourly:"cloud_cover,precipitation,snowfall,wind_gusts_10m,freezing_level_height,snow_depth",timezone:"Europe/Paris",start_date:date,end_date:date};
+ fetch("https://api.open-meteo.com/v1/forecast?"+new URLSearchParams(q)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+  const h=j.hourly,ix=h.time.map((t,i)=>[+t.slice(11,13),i]).filter(([H])=>H>=8&&H<=14).map(x=>x[1]),v=k=>ix.map(i=>h[k][i]).filter(x=>x!=null);
+  const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,sum=a=>a.reduce((s,x)=>s+x,0);
+  const c=avg(v("cloud_cover")),p=sum(v("precipitation")),s=sum(v("snowfall")),g=Math.max(0,...v("wind_gusts_10m")),iso=avg(v("freezing_level_height")),sd=avg(v("snow_depth"));
+  const k=p>=2?(s>=1?"neige":"pluie"):g>=60?"vent":p>=.3?"averses":c==null?null:c<30?"beau":c<60?"variable":c<85?"nuageux":"couvert";
+  const parts=[k?WXL[k]:null,g?"rafales "+Math.round(g)+" km/h":null,iso!=null?"0 °C vers "+Math.round(iso/100)*100+" m":null,s>=1?"neige "+Math.round(s)+" cm":null].filter(Boolean);
+  el.innerHTML=`<b>Météo prévue ${esc(rel(date).toLowerCase())}</b> (8 h–14 h, modèle) : ${esc(parts.join(" · "))}.`+(!m.stations&&sd!=null?`<br><b>Neige au sol vers 2000 m</b> (modèle, ordre de grandeur) : ≈ ${Math.round(sd*100)} cm.`:"")+` <a href="aide.html#methode-meteo">Méthode</a>`;
+ }).catch(()=>{el.textContent="Météo indisponible pour l'instant."});
+}
+function euDetail(b,m){
+ setTimeout(()=>euWeather(m,b.date));
+ const st=m.stations&&m.stations.length?`<p style="margin:8px 0 2px"><b>Neige mesurée</b></p><ul>${m.stations.map(s=>`<li>${esc(s.n)} (${s.alt} m) : <b>${s.hs} cm</b>${s.hn?" · +"+s.hn+" cm en 24 h":""}${s.d?" · "+esc(fd(s.d)):""}</li>`).join("")}</ul><p class="note">Stations automatiques ${esc([...new Set(m.stations.map(s=>s.src))].join(", "))}, terrain plat et abrité.</p>`:"";
+ const P=(b.problemes||[]).map(p=>`<li><b>${esc(p.type)}</b>${p.orientations&&p.orientations.length?" · "+(p.orientations.length===8?"toutes orientations":p.orientations.map(x=>Common.FR[x]).join(", ")):""}${p.alt_min?" · au-dessus de "+p.alt_min+" m":p.alt_max?" · sous "+p.alt_max+" m":p.alt_txt?" · "+esc(p.alt_txt):""}${p.moment?" · "+esc(p.moment):""}</li>`).join("");
+ const txt=b.resume||b.stabilite?`<details class="eutxt"><summary data-ev="carte/texte-etranger">Le texte du bulletin</summary>${b.resume?`<p>${esc(b.resume)}</p>`:""}${b.stabilite?`<p>${esc(b.stabilite)}</p>`:""}</details>`:"";
+ return `<div class="eu">${b.titre?`<p><b>${esc(b.titre)}</b></p>`:""}${P?`<ul>${P}</ul>`:""}${st}<p class="note" id="euwx">Météo prévue : chargement…</p>${txt}${b.traduit&&LANG[b.lang]?`<details class="eutxt"><summary class="note" style="font-weight:400">Traduit automatiquement ${LANGDE[b.lang]} (${esc(b.traduit)}). Voir le texte original</summary>${Object.values(b.orig||{}).map(t=>`<p lang="${esc(b.lang)}">${esc(t)}</p>`).join("")}</details>`:LANG[b.lang]?`<p class="note">Texte publié par le service en ${LANG[b.lang]}.</p>`:""}<p class="note">Bulletin ${esc(b.source_nom||"")}${b.redige?", publié le "+esc(fd(b.redige.slice(0,10)))+" à "+esc(b.redige.slice(11)):""}. </p></div>`;
+}
 function select(id,fly){
  const m=D.massifs.find(x=>x.id===id);if(!m)return;
  sel=id;draw();store.set("last",id);Stats.ev("carte/massif");$("sheet").classList.remove("min");
  if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);
  if(fly&&m.centre){const z=Math.max(map.getZoom(),9),off=mobile()?Math.min($("sheet").offsetHeight||300,innerHeight*.46)/2:0;map.flyTo(map.unproject(map.project(m.centre,z).add([0,off]),z),z,{duration:.6})}
- const b=D.bulletins.find(x=>x.massif===id&&x.date===day)||latest(D,id),isF=favs.includes(id);
+ const b=D.bulletins.find(x=>x.massif===id&&x.date===day)||latest(D,id),isF=favs.includes(id),eu=!!m.etranger;
+ if(!b){$("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:#c9d5de">?</div><div><h2>${esc(m.nom)}</h2><p class="lvl">Pas de bulletin reçu pour cette région</p></div></div><p class="note">${esc(m.zones||"")}. Le service publie parfois moins souvent en début ou fin de saison.</p><p class="note"><button type="button" id="back" class="pill" style="box-shadow:none;border:1px solid var(--line)">Vue d'ensemble</button></p>`;$("sheet").scrollTop=0;return}
  const other=b.date!==day?`<p class="note">Pas encore de bulletin pour ${esc(rel(day).toLowerCase())} : voici celui de ${esc(rel(b.date).toLowerCase())}.</p>`:"";
- $("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:${COL[b.risque]}">${b.risque}</div><div><p class="small" style="margin:0">${esc(rel(b.date,true))}</p><h2>${esc(m.nom)}</h2><p class="lvl">${LV[b.risque]}${b.alt_limite?" au-dessus de "+b.alt_limite+" m, "+LV[b.risque_bas||1].toLowerCase()+" en dessous":""}</p></div></div>
-  <div class="brief" style="border-color:${COL[b.risque]}">${brief(b)}</div>${other}
-  <div class="acts"><a class="primary" href="bulletin.html#${esc(id)}">Bulletin détaillé</a><a href="sorties.html">Trouver une sortie</a><button type="button" id="fav" aria-pressed="${isF}">${STAR}${isF?"Suivi":"Suivre"}</button></div>
+ $("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:${COL[b.risque]}">${b.risque}</div><div><p class="small" style="margin:0">${esc(rel(b.date,true))}</p><h2>${esc(m.nom)}</h2><p class="lvl">${LV[b.risque]}${b.alt_limite?" au-dessus de "+b.alt_limite+" m, "+LV[b.risque_bas||1].toLowerCase()+" en dessous":b.niveaux_txt?" · "+esc(b.niveaux_txt):""}</p></div></div>
+  <div class="brief" style="border-color:${COL[b.risque]}">${brief(b)}</div>${other}${eu?euDetail(b,m):""}
+  <div class="acts">${eu?`<a class="primary" href="${esc(b.source)}" target="_blank" rel="noopener" data-ev="carte/bulletin-etranger" data-evd="${esc(b.service)}">Bulletin officiel</a>`:`<a class="primary" href="bulletin.html#${esc(id)}">Bulletin détaillé</a>`}<a href="sorties.html">Trouver une sortie</a><button type="button" id="fav" aria-pressed="${isF}">${STAR}${isF?"Suivi":"Suivre"}</button></div>
   <p class="note">${esc(m.zones)}</p>
   <p class="note"><button type="button" id="back" class="pill" style="box-shadow:none;border:1px solid var(--line)">Vue d'ensemble</button></p>`;
  $("sheet").classList.remove("min");$("sheet").scrollTop=0;
@@ -199,7 +228,7 @@ $("sheet").addEventListener("click",e=>{
 // Recherche
 const hits=q=>{const n=norm(q);return n?D.massifs.filter(m=>norm(m.nom+" "+m.zones).includes(n)).slice(0,8):[]};
 function showRes(list,msg){
- $("res").innerHTML=(msg?`<li class="small" style="padding:6px 8px">${esc(msg)}</li>`:"")+list.map(m=>{const b=D.bulletins.find(x=>x.massif===m.id&&x.date===day)||latest(D,m.id);return `<li><button type="button" data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${esc(m.zones)}</small></button></li>`}).join("");
+ $("res").innerHTML=(msg?`<li class="small" style="padding:6px 8px">${esc(msg)}</li>`:"")+list.map(m=>{const b=D.bulletins.find(x=>x.massif===m.id&&x.date===day)||latest(D,m.id);return `<li><button type="button" data-id="${m.id}"><span class="n" style="background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}</span><b>${esc(m.nom)}</b><small>${esc(m.zones)}</small></button></li>`}).join("");
  $("res").hidden=!list.length&&!msg;
 }
 $("q").addEventListener("input",e=>{const q=e.target.value.trim();showRes(hits(q),q.length>1&&!hits(q).length?"Aucun massif ne correspond. Essayez une station ou une vallée proche.":"")});
@@ -233,13 +262,13 @@ $("days").addEventListener("click",e=>{
 });
 $("regs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ms=D.massifs.filter(m=>(m.region||"alpes")===b.dataset.r&&m.centre),ids=ms.map(m=>m.id);let bd=null;if(zones)zones.eachLayer(l=>{if(ids.includes(l.feature.properties.id))bd=bd?bd.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(!bd&&ms.length)bd=L.latLngBounds(ms.map(m=>m.centre)).pad(0.3);if(bd)map.flyToBounds(bd.pad(0.05),{duration:.6})});
 
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).then(j=>{
  D=j;const ds=dates();
  const t=new Date(),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)),today=Common.iso(t);
  day=cover(tom)>=.8*nbM()?tom:ds.includes(today)?today:ds[ds.length-1];
  pills();
  (Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(drawZones);
- D.massifs.forEach(m=>{if(!m.centre)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
+ D.massifs.forEach(m=>{if(!m.centre||m.etranger)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
  const h=location.hash.slice(1),last=store.get("last",null),known=id=>D.massifs.some(m=>m.id===id);
  const start=known(h)?h:null;
  if(start)select(start,true);else{overview();

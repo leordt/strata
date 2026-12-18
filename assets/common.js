@@ -31,14 +31,59 @@
     const types = [...new Set(b.problemes.map(p => p.type))].filter(t => t !== "Glissement");
     if (types.length) P.push(`<b>À surveiller :</b> ${esc(types.map(t => t.toLowerCase()).join(", "))}.`);
     const t = b.tendance;
-    if (t && t.risque !== b.risque) P.push(`<b>${esc(rel(t.date))} :</b> risque ${t.risque} (${t.risque > b.risque ? "en hausse" : "en baisse"}).`);
+    if (t && t.risque == null && t.sens) P.push(`<b>Tendance :</b> ${esc(t.sens)}.`);
+    else if (t && t.date && t.risque != null && t.risque !== b.risque) P.push(`<b>${esc(rel(t.date))} :</b> risque ${t.risque} (${t.risque > b.risque ? "en hausse" : "en baisse"}).`);
     return P.map(x => `<p>${x}</p>`).join("");
   }
   // Contours officiels des massifs (Météo-France), chargés une seule fois.
   let massifsP = null;
   function loadMassifs() {
-    if (!massifsP) massifsP = fetch("assets/massifs.json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => (massifsP = null, null));
+    if (!massifsP) massifsP = Promise.all([
+      fetch("assets/massifs.json").then(r => { if (!r.ok) throw 0; return r.json(); }),
+      loadEurope().then(e => e[1]).catch(() => null)
+    ]).then(([g, z]) => z && z.features ? { type: "FeatureCollection", features: g.features.concat(z.features) } : g)
+      .catch(() => (massifsP = null, null));
     return massifsP;
+  }
+  // Pays voisins : bulletins (europe.json) et contours (europe-zones.json) écrits par le robot.
+  let euroP = null;
+  function loadEurope() {
+    if (!euroP) euroP = Promise.all([
+      fetch("europe.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("europe-zones.json").then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    return euroP;
+  }
+  // Ajoute les régions étrangères aux massifs, au même format, pour que carte, Vérifier et Trouver s'en servent.
+  function withEurope(D) {
+    if (!D || D._eu) return Promise.resolve(D);
+    return loadEurope().then(([E, Z]) => {
+      D._eu = true;
+      if (!E || !Z || !Z.features) return D;
+      const G = E.groupe_pays || {}, S = E.services || {};
+      D.regions = Object.assign({}, D.regions || {});
+      const seen = new Set(D.massifs.map(m => m.id));
+      Z.features.forEach(f => {
+        const p = f.properties, sv = S[p.service] || {}, g = G[sv.pays] || "europe";
+        if (seen.has(p.id)) return;
+        seen.add(p.id);
+        D.massifs.push({ id: p.id, nom: p.nom, region: g, centre: p.centre, etranger: true, pays: sv.pays, zones: (sv.pays || "") + " · bulletin " + (sv.nom || p.service), service: p.service, stations: (E.neige || {})[p.id] || null });
+        if (E.groupes && E.groupes[g]) D.regions[g] = E.groupes[g];
+      });
+      Object.entries(E.jours || {}).forEach(([d, j]) => Object.entries(j.r || {}).forEach(([rid, bid]) => {
+        const b = j.b[bid];
+        if (b && seen.has(rid)) D.bulletins.push(Object.assign({}, b, { massif: rid, date: d, etranger: true, orientations: b.orientations || [], problemes: b.problemes || [] }));
+      }));
+      D.europe = { maj: E.maj, services: S };
+      return D;
+    });
+  }
+  // Liste déroulante des massifs : France d'abord, puis les pays voisins.
+  function massifOptions(D) {
+    const R = D.regions || {}, by = {};
+    D.massifs.forEach(m => (by[m.region || "alpes"] = by[m.region || "alpes"] || []).push(m));
+    return Object.keys(by).sort((a, b) => (by[a][0].etranger ? 1 : 0) - (by[b][0].etranger ? 1 : 0))
+      .map(k => `<optgroup label="${esc(R[k] || k)}">${by[k].slice().sort((a, b) => by[k][0].etranger ? a.nom.localeCompare(b.nom) : 0).map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join("")}</optgroup>`).join("");
   }
   function inRing(x, y, r) {
     let ins = false;
@@ -54,5 +99,5 @@
     const f = G.features.find(f => f.geometry.coordinates.some(p => inRing(lon, lat, p[0]) && !p.slice(1).some(h => inRing(lon, lat, h))));
     return f ? f.properties.id : null;
   }
-  root.Common = { COL, LV, FR, esc, pd, fd, iso, rel, store, norm, bulletinsOf, latest, forDate, brief, loadMassifs, massifAt };
+  root.Common = { COL, LV, FR, esc, pd, fd, iso, rel, store, norm, bulletinsOf, latest, forDate, brief, loadMassifs, massifAt, loadEurope, withEurope, massifOptions };
 })(typeof window !== "undefined" ? window : globalThis);

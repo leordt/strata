@@ -203,7 +203,7 @@ nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padd
 <script src="vendor/leaflet.js"></script>
 <script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
-<script src="assets/common.js?v=9"></script>
+<script src="assets/common.js?v=11"></script>
 <script>
 {
 const TC=["#9fb0bd","#ffe23a","#ff9a1f","#ff3b2f"];
@@ -228,9 +228,9 @@ $("c33g").addEventListener("change",e=>{ticks[e.target.id]=e.target.checked;try{
 $("reset").addEventListener("click",()=>{ticks={};try{localStorage.removeItem("c33")}catch(x){}document.querySelectorAll("#c33g input").forEach(i=>i.checked=false)});
 
 // Données des bulletins
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;fillMassifs();}).catch(()=>{$("status").textContent="Bulletins indisponibles : l'analyse se fera sans croisement avec le BERA."}).finally(()=>{const q=new URLSearchParams(location.search).get("lien");if(q){$("url").value=q;loadLink(q)}});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).then(j=>{D=j;fillMassifs();}).catch(()=>{$("status").textContent="Bulletins indisponibles : l'analyse se fera sans croisement avec le BERA."}).finally(()=>{const q=new URLSearchParams(location.search).get("lien");if(q){$("url").value=q;loadLink(q)}});
 function fillMassifs(){
- $("massif").innerHTML=`<option value="">Aucun (pentes seules)</option>`+D.massifs.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join("");
+ $("massif").innerHTML=`<option value="">Aucun (pentes seules)</option>`+Common.massifOptions(D);
  fillDays();
 }
 function fillDays(){
@@ -250,7 +250,7 @@ function bulletin(){const id=$("massif").value,dt=$("jour").value;return D&&id?D
 let MG=null;(Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(g=>{MG=g});
 function detect(c){
  if(!D||!c)return;const inId=(Common.massifAt||(()=>null))(MG,c.lat,c.lon);
- if(inId){const m=D.massifs.find(x=>x.id===inId);$("massif").value=m.id;fillDays();$("status").textContent="Itinéraire dans le massif "+m.nom+" (contours officiels Météo-France).";return}
+ if(inId){const m=D.massifs.find(x=>x.id===inId);$("massif").value=m.id;fillDays();$("status").textContent=m.etranger?"Itinéraire dans la région "+m.nom+" ("+m.zones+").":"Itinéraire dans le massif "+m.nom+" (contours officiels Météo-France).";return}
  let best=null,bd=1e12;D.massifs.forEach(m=>{if(!m.centre)return;const d=Terrain.dist(c,{lat:m.centre[0],lon:m.centre[1]});if(d<bd){bd=d;best=m}});
  if(best&&bd<(MG?15000:40000)){$("massif").value=best.id;fillDays();$("status").textContent="Itinéraire juste en dehors des massifs du bulletin. Massif le plus proche : "+best.nom+". Vérifiez-le."}else{$("massif").value="";fillDays();$("status").textContent="Itinéraire hors des massifs couverts par le bulletin : analyse des pentes seules."}
 }
@@ -296,7 +296,7 @@ $("url").addEventListener("keydown",e=>{if(e.key==="Enter")loadLink($("url").val
 function fiche(){
  const b=bulletin(),box=$("fiche");
  if(!meta||!b||(!meta.orientations?.length&&!meta.zmax)){box.hidden=true;return}
- const L=[],o=(meta.orientations||[]).filter(x=>b.orientations.includes(x));
+ const L=[],o=(meta.orientations||[]).filter(x=>(b.orientations||[]).includes(x));
  if(o.length)L.push("Orientations de l'itinéraire citées par le bulletin : "+o.map(x=>FR[x]).join(", ")+".");
  else if(meta.orientations?.length)L.push("Aucune orientation de l'itinéraire ("+meta.orientations.map(x=>FR[x]||x).join(", ")+") n'est citée parmi les plus exposées.");
  if(b.alt_limite&&meta.zmax)L.push(meta.zmax>=b.alt_limite?"L'itinéraire monte au-dessus de "+b.alt_limite+" m, où le risque est "+b.risque+".":"L'itinéraire reste sous "+b.alt_limite+" m, où le risque est "+(b.risque_bas||b.risque)+".");
@@ -306,7 +306,7 @@ function fiche(){
 
 // Dessin de la trace sur la carte
 $("drawbtn").addEventListener("click",()=>{Stats.ev("verifier/dessin");
- if(!dmap){dmap=L.map("dmap").setView([45.25,6.6],10);const Ly=IGNMap.layers(L);IGNMap.switcher(L,dmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(dmap);
+ if(!dmap){dmap=L.map("dmap").setView([45.25,6.6],10);const Ly=IGNMap.layers(L);IGNMap.switcher(L,dmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(dmap);IGNMap.abroad(dmap,Ly);
   IGNMap.watchTiles(Ly.plan,()=>{$("dcount").textContent="Le fond de carte IGN ne se charge pas ici. Sur le site public, il s'affichera normalement."});
   dline=L.polyline([],{color:"#0c1620",weight:4}).addTo(dmap);
   dmap.on("click",e=>{dpts.push({lat:e.latlng.lat,lon:e.latlng.lng});upd()});}
@@ -410,7 +410,7 @@ function render(b){
 }
 
 function drawMap(){
- if(!rmap){rmap=L.map("rmap");const Ly=IGNMap.layers(L);IGNMap.switcher(L,rmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(rmap);
+ if(!rmap){rmap=L.map("rmap");const Ly=IGNMap.layers(L);IGNMap.switcher(L,rmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(rmap);IGNMap.abroad(rmap,Ly);
   IGNMap.watchTiles(Ly.plan,()=>{$("status").textContent="Le fond de carte IGN ne se charge pas ici ; le calcul reste valable."})}
  if(lyr)rmap.removeLayer(lyr);lyr=L.layerGroup().addTo(rmap);
  let run=[S[0]],t=S[0].a.tier;

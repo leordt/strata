@@ -107,7 +107,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 2
 <nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/reco.js?v=9"></script>
-<script src="assets/common.js?v=9"></script>
+<script src="assets/common.js?v=11"></script>
 <script>
 {
 const {COL,LV,FR,esc,store}=Common;
@@ -124,9 +124,9 @@ const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.for
 const dec=t=>{try{const s=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))}catch(e){return null}};
 const link=()=>location.origin+location.pathname+"#s="+enc(S);
 
-Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null),Common.loadMassifs()]).then(([d,g])=>{D=d;MG=g;fillMassifs();route()});
+Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).catch(()=>null),Common.loadMassifs()]).then(([d,g])=>{D=d;MG=g;fillMassifs();route()});
 
-function fillMassifs(){["a","b"].forEach(k=>{$("m"+k).innerHTML=`<option value="">Massif (détecté avec un lien Camptocamp)</option>`+(D?D.massifs.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join(""):"")})}
+function fillMassifs(){["a","b"].forEach(k=>{$("m"+k).innerHTML=`<option value="">Massif (détecté avec un lien Camptocamp)</option>`+(D?Common.massifOptions(D):"")})}
 function route(){
  const h=location.hash;
  if(h.startsWith("#s=")){S=dec(h.slice(3));if(S){remember();view();return}}
@@ -219,7 +219,7 @@ function view(){
   const c=x.b?Reco.classify(routeObj(p),x.b):null,st=c?c.status:"hors";
   let bl;
   if(c)bl=`<div class="row"><span class="risk" style="background:${COL[c.level]}">${c.level}</span><span class="stat" style="background:${SC[st]}">${ST[st]}</span>${x.kind==="tendance"?`<p class="small" style="margin:4px 0 0">Bulletin du ${esc(fdl(S.d))} pas encore paru : tendance annoncée par le bulletin précédent.</p>`:""}<ul style="margin:6px 0 0;padding-inline-start:20px;font-size:15px">${c.why.map(w=>`<li>${esc(w.replace(/\b(SW|NW|W)\b/g,m=>FR[m]))}</li>`).join("")}</ul></div>`;
-  else if(x.kind==="avant")bl=`<p class="row">Le bulletin du ${esc(fdl(S.d))} paraîtra la veille vers 16h.${x.last?` Aujourd'hui, le massif est en risque <b>${x.last.risque}</b>${x.last.tendance?`, tendance ${x.last.tendance.risque} pour le ${esc(new Date(x.last.tendance.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))}`:""}. La fiche se mettra à jour toute seule.`:""}</p>`;
+  else if(x.kind==="avant")bl=`<p class="row">Le bulletin du ${esc(fdl(S.d))} paraîtra la veille vers 16h.${x.last?` Aujourd'hui, le massif est en risque <b>${x.last.risque}</b>${x.last.tendance&&x.last.tendance.risque!=null?`, tendance ${x.last.tendance.risque} pour le ${esc(new Date(x.last.tendance.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))}`:""}. La fiche se mettra à jour toute seule.`:""}</p>`;
   else bl=`<p class="row small">Pas de bulletin pour ce secteur et ce jour.</p>`;
   const facts=[p.r?"cotation "+p.r:"",p.zmax?"jusqu'à "+p.zmax+" m":"",(p.o||[]).length?p.o.map(o=>FR[o]).join(", "):"",ms?ms.nom:""].filter(Boolean).join(" · ");
   return `<div class="card plan ${st}"><p class="sub" style="margin:0">Plan ${k.toUpperCase()}</p><h3>${p.u?`<a href="${esc(p.u)}">${esc(p.n)}</a>`:esc(p.n)}</h3><p class="sub">${esc(facts)}</p>${bl}<p class="row wxr" id="wx${k}">${p.p&&n>=0&&n<=15?"Météo : chargement…":n>15?"Météo : disponible à 15 jours de la sortie.":""}</p><div class="acts">${p.u?`<a class="btn" href="itineraire.html?lien=${encodeURIComponent(p.u)}">Analyser pente par pente</a>`:""}${p.m?`<a class="btn" href="bulletin.html#${esc(p.m)}">Bulletin du massif</a>`:""}</div></div>`}).join("");
