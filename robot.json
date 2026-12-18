@@ -1,5 +1,5 @@
 {
- "passage": "2026-12-18T19:15",
+ "passage": "2026-12-18T19:18",
  "source": "archive data.gouv.fr + API Météo-France",
  "bulletins_lus": 70,
  "mis_a_jour": 6,
@@ -14,7 +14,7 @@
   "api: 35 bulletins"
  ],
  "europe": {
-  "passage": "2026-12-18T19:16",
+  "passage": "2026-12-18T19:19",
   "lus": {
    "CH": [
     "12-18:slf",
