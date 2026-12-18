@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bulletin par massif</title>
-<meta name="claude:search" content="Suivi quotidien du manteau neigeux et du risque d'avalanche pour des massifs des Alpes du Nord et des Pyrénées françaises, tiré des bulletins BERA de Météo-France et des bulletins voisins d'Italie et du Val d'Aran. On choisit un massif pour voir son risque, une coupe de montagne avec les épaisseurs de neige, la rose des orientations, le vent des sept derniers jours, les couches fragiles suivies et le journal de la saison, pour les 35 massifs suivis par Météo-France : Alpes, Pyrénées et Corse, avec un guide de lecture, un glossaire de nivologie et la liste des sources. Ressemble à un tableau de bord nivologique, façon carnet de bord de ski de randonnée.">
+<title>Bulletin d'avalanche par massif · La Bonne Trace</title>
+<meta name="description" content="Le bulletin d'avalanche Météo-France de votre massif en clair : niveau de risque, pentes exposées, épaisseurs de neige, vent, tendance et historique.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Bulletin d'avalanche expliqué, massif par massif">
+<meta property="og:description" content="Le bulletin d'avalanche Météo-France de votre massif en clair : niveau de risque, pentes exposées, épaisseurs de neige, vent, tendance et historique.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/bulletin.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#0c1620,#eef3f7);--soft:light-dark(#5a6670,#9fb0bd);--line:light-dark(#dfe5ea,#24333f);--snow:light-dark(#f2f6f9,#13212c);--deep:#0c1620;--r1:#9be15d;--r2:#ffe23a;--r3:#ff9a1f;--r4:#ff3b2f;--r5:#8a1010;--acc:#ff9a1f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -61,7 +69,7 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 </style>
 <header class="band" style="padding-bottom:18px">
  <div class="wrap">
-  <div class="top"><h1 style="font-size:20px;letter-spacing:.01em">Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif" aria-current="page">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
+  <div class="top"><h1 style="font-size:20px;letter-spacing:.01em">La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif" aria-current="page">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
   <div class="pick"><button id="pickbtn" class="pickbtn" type="button" aria-haspopup="dialog"><span>Massif</span><b id="pickname">Choisir un massif</b><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="fav" class="favbtn" type="button" aria-pressed="false" title="Ajouter à mes massifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg><span id="favlbl">Suivre</span></button></div>
   <nav id="chips" aria-label="Mes massifs"></nav>
   <p class="small" id="maj" style="color:#9fb0bd;margin:10px 0 0">Chargement des bulletins…</p>
@@ -93,6 +101,7 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 .quote{font:600 22px/1.2 "Barlow Condensed",sans-serif;margin:6px 0 12px}
 .side{background:var(--snow);border-radius:14px;padding:16px}
 #rose{width:min(220px,70%);display:block;margin:0 auto 6px}
+details.txt summary{cursor:pointer;list-style:none}details.txt summary::-webkit-details-marker{display:none}details.txt summary h3{display:inline}details.txt summary::after{content:" ▾";color:var(--soft)}details.txt[open] summary::after{content:" ▴"}details.txt p{margin:8px 0 0}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin-top:10px}
 .kv b{font-weight:600;color:var(--soft)}
 .tend{margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid var(--line)}
@@ -138,6 +147,8 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 
 <style>
 #wind{display:grid;gap:10px}
+#hist{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}#hist div{flex:0 0 auto;width:38px;text-align:center;font-size:12px;color:var(--soft)}#hist b{display:grid;place-items:center;height:34px;border-radius:6px;font:700 20px/1 "Barlow Condensed",sans-serif;color:#0c1620;margin-bottom:3px}#hist .cur b{outline:3px solid var(--ink);outline-offset:1px}
+#maj.old{color:#ffb3a8;font-weight:600}
 .wrow{display:grid;grid-template-columns:5.2em minmax(0,1fr) 8.6em;gap:10px;align-items:center}
 .wbars{display:grid;gap:3px;position:relative}
 .wbar{height:14px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
@@ -152,6 +163,8 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 </style>
 <section class="band" style="background:var(--snow)">
  <div class="wrap">
+  <h2 id="htitle">Risque jour par jour</h2>
+  <div id="hist"></div>
   <h2 id="wtitle">Vent des 7 derniers jours</h2>
   <div class="wlegend" id="wleg"></div>
   <div id="wind"></div>
@@ -177,6 +190,7 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
  <div class="wrap">
   <h2>Couches fragiles suivies</h2>
   <p class="small" style="margin-top:-6px">Profondeur estimée sous la surface, sur une échelle de 0 à 1 m. Le trait vert marque le mètre de recouvrement.</p>
+  <p class="small" id="cnote"></p>
   <div id="couches"></div>
  </div>
 </section>
@@ -193,6 +207,7 @@ dialog#picker::backdrop{background:rgba(12,22,32,.6)}
 <section class="band" style="background:var(--snow)">
  <div class="wrap">
   <h2>Journal de la saison</h2>
+  <p class="small" id="jnote" style="margin-top:-6px"></p>
   <ol id="journal"></ol>
  </div>
 </section>
@@ -237,7 +252,7 @@ footer .warn{font-size:17px;color:#eef3f7;max-width:70ch}
   <p class="warn">Cette page résume les bulletins officiels. Elle ne dit pas si une pente est sûre. Le BERA décrit un massif entier : l'observation sur place et votre jugement décident.</p>
   <p><b>Limites des données</b></p>
   <ul id="limites"></ul>
-  <p><b>Sources</b> : BERA de Météo-France (licence ouverte), relayés par Skitour · bulletins AINEVA Piémont et Val d'Aoste, Lauegi d'Aran via avalanche.report (format EAWS) · actualité météo citée dans le journal.</p>
+  <p><b>Sources</b> : BERA de Météo-France (licence ouverte), lus via l'API officielle de Météo-France · bulletins AINEVA Piémont et Val d'Aoste, Lauegi d'Aran via avalanche.report (format EAWS) · actualité météo citée dans le journal.</p>
  </div>
 </footer>
 
@@ -266,7 +281,9 @@ function rel(s,long){const t=new Date(),a=isoD(t),tm=isoD(new Date(t.getFullYear
  return s===a?"Aujourd'hui":s===tm?"Demain":s===y?"Hier":fd(s,long?{weekday:"long",day:"numeric",month:"long"}:undefined)}
 function header(){
  const m=D.maj.split("T");
- $("maj").textContent="Bulletins mis à jour le "+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h");
+ const age=(Date.now()-new Date(D.maj+":00").getTime())/36e5;
+ $("maj").textContent=(age>30?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(age>30?". Consultez le bulletin officiel sur meteofrance.com.":"");
+ $("maj").classList.toggle("old",age>30);
 }
 function regionSummary(r){
  const ms=D.massifs.filter(m=>(m.region||"alpes")===r);
@@ -290,7 +307,7 @@ function pickList(q){
  const R=D.regions||{alpes:"Alpes du Nord"},nq=norm(q);
  const hit=m=>!nq||norm(m.nom+" "+m.zones).includes(nq);
  const html=Object.entries(R).map(([k,v])=>{const ms=D.massifs.filter(m=>(m.region||"alpes")===k&&hit(m));if(!ms.length)return"";
-  return `<h3>${esc(v)}</h3>${nq?"":`<p class="sum">${esc(regionSummary(k))}</p>`}`+ms.map(m=>{const b=latest(m.id);return `<button type="button" data-id="${m.id}"><span class="n" style="background:${COL[b?.risque]||"var(--line)"}">${b?b.risque:"–"}</span><b>${esc(m.nom)}${favs.includes(m.id)?" ★":""}</b><small>${esc(m.zones)}</small><em>${b&&b.tendance.risque>b.risque?"puis "+b.tendance.risque+" ↑":""}</em></button>`}).join("")}).join("");
+  return `<h3>${esc(v)}</h3>${nq?"":`<p class="sum">${esc(regionSummary(k))}</p>`}`+ms.map(m=>{const b=latest(m.id);return `<button type="button" data-id="${m.id}"><span class="n" style="background:${COL[b?.risque]||"var(--line)"}">${b?b.risque:"–"}</span><b>${esc(m.nom)}${favs.includes(m.id)?" ★":""}</b><small>${esc(m.zones)}</small><em>${b&&b.tendance&&b.tendance.risque>b.risque?"puis "+b.tendance.risque+" ↑":""}</em></button>`}).join("")}).join("");
  $("pklist").innerHTML=html||`<p>Aucun massif ne correspond. Essayez le nom d'une station ou d'une vallée proche, ou « Près de moi ».</p>`;
 }
 function openPicker(first){
@@ -343,7 +360,7 @@ function coupe(b){
  const hs0=b.hs,alts=hs0?[...new Set(Object.values(hs0).filter(v=>v&&typeof v==="object").flatMap(v=>Object.keys(v)).map(Number))].filter(a=>a>=1000&&a<=3300).sort((p,q)=>p-q):[];
  const ly=a=>Math.min(y(a),base-16);
  (alts.length?alts:[1500,2000,2500]).forEach(a=>{s+=`<line x1="0" x2="${W}" y1="${y(a)}" y2="${y(a)}" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 4"/><text x="${W/2}" y="${ly(a)-4}" text-anchor="middle" font-size="12" fill="var(--soft)">${a} m</text>`});
- if(lim)s+=`<line x1="0" x2="${W}" y1="${y(lim)}" y2="${y(lim)}" stroke="var(--ink)" stroke-width="2"/><text x="6" y="${y(lim)-6}" font-size="13" font-weight="600" fill="var(--ink)">${b.risque} au-dessus de ${lim} m · ${b.risque_bas||1} en dessous</text>`;
+ if(lim)s+=`<line x1="0" x2="${W}" y1="${y(lim)}" y2="${y(lim)}" stroke="var(--ink)" stroke-width="2"/>`;
  const hs=b.hs;
  const lab=(x,a,v,anchor)=>`<g><rect x="${anchor==="end"?x-58:x}" y="${ly(a)-11}" width="58" height="22" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><text x="${anchor==="end"?x-29:x+29}" y="${ly(a)+1}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="var(--ink)">${v} cm</text></g>`;
  const xAt=(a,side)=>{const t=Math.max(0,Math.min(1,(a-1000)/2000));return side==="n"?Math.round(6+t*116):Math.round(W-6-t*116)};
@@ -354,7 +371,7 @@ function coupe(b){
  s+=`<text x="8" y="${H-4}" font-size="13" font-weight="600" fill="var(--ink)">${hs&&!hs.nord?"Tous versants":"Versant nord"}</text>`;
  if(!hs||hs.nord)s+=`<text x="${W-8}" y="${H-4}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">Versant sud</text>`;
  $("coupe").innerHTML=s;
- $("hsnote").textContent=!hs?"Épaisseurs de neige non relevées dans ce bulletin.":hs.approx?"Épaisseurs hors-piste lues sur le graphique du bulletin, valeurs approchées.":"Épaisseurs de neige hors-piste données par Météo-France"+(hs.date?" (relevé du "+fd(hs.date,{day:"numeric",month:"long"})+")":"")+".";
+ $("hsnote").textContent=(lim?"Trait noir : limite à "+lim+" m (risque "+b.risque+" au-dessus, "+(b.risque_bas||1)+" en dessous). ":"")+(!hs?"Épaisseurs de neige non relevées dans ce bulletin.":hs.approx?"Épaisseurs hors-piste lues sur le graphique du bulletin, valeurs approchées.":"Épaisseurs de neige hors-piste données par Météo-France"+(hs.date?" (relevé du "+fd(hs.date,{day:"numeric",month:"long"})+")":"")+".");
 }
 
 function massif(id,date){
@@ -371,35 +388,49 @@ function massif(id,date){
  $("mtitre").textContent=b.titre?"« "+b.titre+" »":(b.problemes[0]?.type||"");
  $("days").innerHTML=list.slice(-3).map(x=>`<button data-d="${x.date}" aria-pressed="${x.date===b.date}">${esc(rel(x.date))}</button>`).join("");$("days").hidden=list.length<2;
  coupe(b);rose(b.orientations,COL[b.risque]);
- const kv=[["Rédigé",b.redige.replace(/^(\d{4}-\d\d-\d\d)/,m=>fd(m))],["Vent prévu",`${b.vent_prevu.niveaux[0]} : ${b.vent_prevu.bas}<br>${b.vent_prevu.niveaux[1]} : ${b.vent_prevu.haut}${b.vent_prevu.direction?"<br>Secteur "+esc(b.vent_prevu.direction):""}`],["Iso 0 °C",esc(b.iso0)]];
+ const vp=b.vent_prevu,kv=[["Rédigé",String(b.redige||"").replace(/^(\d{4}-\d\d-\d\d)/,m=>fd(m))]];
+ if(vp)kv.push(["Vent prévu",`${esc(vp.niveaux[0])} : ${esc(vp.bas)}<br>${esc(vp.niveaux[1])} : ${esc(vp.haut)}${vp.direction?"<br>Secteur "+esc(FR[vp.direction]||vp.direction):""}`]);
+ if(b.iso0)kv.push(["Iso 0 °C",esc(b.iso0)]);
  if(b.neige_prevue)kv.push(["Neige prévue",esc(b.neige_prevue)]);
- kv.push(["Enneigement",esc(b.enneigement)]);
+ const longEn=b.enneigement&&b.enneigement.length>140;
+ if(b.enneigement&&!longEn)kv.push(["Enneigement",esc(b.enneigement)]);
  $("mkv").innerHTML=kv.map(([k,v])=>`<b>${k}</b><span>${k==="Rédigé"?esc(v):v}</span>`).join("");
- const t=b.tendance;
- $("mtend").style.borderColor=COL[t.risque];
- $("mtend").innerHTML=`<b>Tendance ${esc(fd(t.date,{weekday:"long",day:"numeric"}))} : ${t.risque}${t.risque>b.risque?" ↑":""}</b><br><span style="font-size:15px">${esc(t.texte)}</span>`;
- $("probs").innerHTML=b.problemes.map(p=>`<div class="prob"><h3>${esc(p.type)}${GL[p.type]?` <a class="gl" href="aide.html#${GL[p.type]}" aria-label="Définition">?</a>`:""}</h3><p>${esc(p.detail)}</p>${p.orientations?`<p class="small">Orientations : ${p.orientations.map(o=>FR[o]).join(", ")}${p.alt_min?" · au-dessus de "+p.alt_min+" m":""}${p.alt_max?" · sous "+p.alt_max+" m":""}</p>`:(p.alt_max?`<p class="small">Sous ${p.alt_max} m</p>`:p.alt_min?`<p class="small">Au-dessus de ${p.alt_min} m</p>`:"")}</div>`).join("")+`<div class="prob"><h3>Qualité de la neige</h3><p>${esc(b.qualite)}</p><p class="small"><a href="${esc(b.source)}">Bulletin complet</a></p></div>`;
+ const t=b.tendance;$("mtend").hidden=!t;
+ if(t){$("mtend").style.borderColor=COL[t.risque];
+ $("mtend").innerHTML=`<b>Tendance ${esc(fd(t.date,{weekday:"long",day:"numeric"}))} : ${t.risque}${t.risque>b.risque?" ↑":""}</b><br><span style="font-size:15px">${esc(t.texte)}</span>`}
+ $("probs").innerHTML=(longEn?`<div class="prob"><h3>Enneigement</h3><p>${esc(b.enneigement)}</p></div>`:"")+(b.problemes||[]).map(p=>`<div class="prob"><h3>${esc(p.type)}${GL[p.type]?` <a class="gl" href="aide.html#${GL[p.type]}" aria-label="Définition">?</a>`:""}</h3><p>${esc(p.detail)}</p>${p.orientations?`<p class="small">Orientations : ${p.orientations.map(o=>FR[o]).join(", ")}${p.alt_min?" · au-dessus de "+p.alt_min+" m":""}${p.alt_max?" · sous "+p.alt_max+" m":""}</p>`:(p.alt_max?`<p class="small">Sous ${p.alt_max} m</p>`:p.alt_min?`<p class="small">Au-dessus de ${p.alt_min} m</p>`:"")}</div>`).join("")+(b.qualite?`<div class="prob"><h3>Qualité de la neige</h3><p>${esc(b.qualite)}</p></div>`:"")
+  +(b.stabilite?`<details class="prob txt"><summary><h3>Le texte du bulletin</h3></summary>${b.resume?`<p class="small">${esc(b.resume).replace(/\n/g,"<br>")}</p>`:""}${b.stabilite.split(/\n\n+/).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")}</details>`:"")
+  +`<p class="small" style="margin:8px 0 0"><a href="${esc(b.source)}">Bulletin officiel complet (PDF)</a></p>`;
  const sig=D.italie.filter(s=>s.massif===cur.id&&s.date===b.date);
  const LBL={"divergence":"Divergence avec le bulletin voisin","retour-est":"Chutes plus fortes côté frontière","concordant":"Bulletin voisin concordant"};
- $("italie").innerHTML=sig.length?sig.map(s=>`<div class="sig ${esc(s.signal)}"><strong>${LBL[s.signal]||"Bulletin voisin"} · ${esc(s.region)} (niveau ${esc(s.niveau_it)})</strong><p>${esc(s.texte)}</p></div>`).join(""):(cur.frontalier?`<p class="small">Pas de signal particulier de l'autre côté de la frontière (${esc(cur.it)}).</p>`:"");
+ $("italie").innerHTML=sig.length?sig.map(s=>`<div class="sig ${esc(s.signal)}"><strong>${LBL[s.signal]||"Bulletin voisin"} · ${esc(s.region)} (niveau ${esc(s.niveau_it)})</strong><p>${esc(s.texte)}</p></div>`).join(""):(cur.frontalier&&D.italie.some(s=>s.date===b.date)?`<p class="small">Pas de signal particulier de l'autre côté de la frontière (${esc(cur.it)}).</p>`:"");
  wind();couches();
  if(location.hash.slice(1)!==cur.id)history.replaceState(null,"","#"+cur.id);
 }
 
 function wind(){
- const w=D.vent[cur.id];const th=D.seuil_vent,max=100;
+ hist();
+ const w=(D.vent||{})[cur.id];const th=D.seuil_vent,max=100;
+ if(!w||!w.jours||!w.jours.length){$("wtitle").textContent="Vent des derniers jours · "+cur.nom;$("wleg").innerHTML="";$("wind").innerHTML=`<p class="small">Pas de données de vent pour ce massif.</p>`}else{
  $("wtitle").textContent="Vent des 7 derniers jours · "+cur.nom;
  $("wleg").innerHTML=`<span>Barre du haut : ${w.niveaux[0]}</span><span>Barre du bas : ${w.niveaux[1]}</span><span>Trait : seuil de ${th} km/h</span>`;
  $("wind").innerHTML=w.jours.slice(-7).reverse().map(([d,lo,hi,dir])=>{
   const bar=v=>v==null?`<div class="wbar"><em style="color:var(--soft)">non lu</em></div>`:`<div class="wbar"><span class="${v>th?"f":""}" style="width:${Math.min(v,max)}%"></span><em>${v}</em></div>`;
   const tag=lo>th?`<span class="tag">Vent fort${dir?" de "+FR[dir]:""}</span>`:hi>th?`<span class="tag o">Fort en altitude</span>`:"";
-  return `<div class="wrow"><span class="small">${fd(d)}</span><div class="wbars">${bar(lo)}${bar(hi)}<i class="thr" style="left:${th}%"></i></div>${tag||"<span></span>"}</div>`}).join("");
- const n=D.neige7j[cur.id];
- $("snow7").innerHTML=`<b>Neige fraîche sur 7 jours : ${n.cumul==null?"non chiffrée":"≈ "+n.cumul+" cm à 1800 m"}</b> · ${esc(n.note)}`;
+  return `<div class="wrow"><span class="small">${fd(d)}</span><div class="wbars">${bar(lo)}${bar(hi)}<i class="thr" style="left:${th}%"></i></div>${tag||"<span></span>"}</div>`}).join("")}
+ const n=(D.neige7j||{})[cur.id];
+ $("snow7").innerHTML=n?`<b>Neige fraîche sur 7 jours : ${n.cumul==null?"non chiffrée":"≈ "+n.cumul+" cm"}</b> · ${esc(n.note)}`:"";
 }
 
+function hist(){
+ const l=bulletinsOf(cur.id).slice(-21);
+ $("htitle").textContent="Risque jour par jour · "+cur.nom;
+ $("hist").innerHTML=l.length>1?l.map(b=>`<div class="${b.date===curDate?"cur":""}"><b style="background:${COL[b.risque]}">${b.risque}</b>${new Date(b.date+"T12:00").getDate()}/${new Date(b.date+"T12:00").getMonth()+1}</div>`).join(""):`<p class="small">L'historique se remplira jour après jour.</p>`;
+}
+function lastNote(dates,what){const d=dates.filter(Boolean).sort().pop();return d?what+", dernière mise à jour le "+fd(d,{day:"numeric",month:"long"})+".":""}
 function couches(){
  const list=D.couches.filter(c=>(c.region||"alpes")===reg).sort((a,b)=>(b.massifs.includes(cur.id))-(a.massifs.includes(cur.id)));
+ $("cnote").textContent=lastNote(list.flatMap(c=>c.suivi.map(x=>x.date)),"Analyse rédigée à partir des bulletins");
  $("couches").innerHTML=list.map(c=>{
   const on=c.massifs.includes(cur.id);
   const rows=c.suivi.map(s=>`<div class="drow"><span>${fd(s.date,{day:"numeric",month:"short"})}</span><div class="dtrack" title="${esc(s.profondeur)}"><span style="left:${s.cm[0]}%;width:${Math.max(s.cm[1]-s.cm[0],1)}%"></span><i></i></div></div><p class="small" style="margin:0 0 6px">${esc(s.profondeur)} · ${esc(s.note)}</p>`).join("");
@@ -407,6 +438,7 @@ function couches(){
 }
 
 function journal(){
+ $("jnote").textContent=lastNote(D.journal.filter(e=>(e.region||"alpes")===reg&&!e.prevu).map(e=>e.fin),"Journal rédigé");
  $("journal").innerHTML=D.journal.filter(e=>(e.region||"alpes")===reg).sort((a,b)=>a.debut<b.debut?1:-1).map(e=>`<li class="${esc(e.type)} ${e.prevu?"prevu":""}"><span class="small">${e.debut===e.fin?fd(e.debut,{day:"numeric",month:"long"}):fd(e.debut,{day:"numeric",month:"short"})+" → "+fd(e.fin,{day:"numeric",month:"short"})}${e.prevu?" · prévu":""}</span><b>${esc(e.titre)}</b><p>${esc(e.texte)} <a class="small" href="${esc(e.source)}">source</a></p></li>`).join("");
 }
 
@@ -417,7 +449,7 @@ function bilan(){
 }
 function all(){
  const R=D.regions||{alpes:"Alpes du Nord"};
- $("all").innerHTML=Object.entries(R).map(([k,v])=>`<h3 class="rg">${esc(v)}</h3><p class="rgs">${esc(regionSummary(k))}</p>`+D.massifs.filter(m=>(m.region||"alpes")===k).map(m=>{const b=latest(m.id);if(!b)return"";return `<button data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${fd(b.date)} · tendance ${b.tendance.risque}${b.tendance.risque>b.risque?" ↑":""}</small></button>`}).join("")).join("");
+ $("all").innerHTML=Object.entries(R).map(([k,v])=>`<h3 class="rg">${esc(v)}</h3><p class="rgs">${esc(regionSummary(k))}</p>`+D.massifs.filter(m=>(m.region||"alpes")===k).map(m=>{const b=latest(m.id);if(!b)return"";return `<button data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${fd(b.date)}${b.tendance?` · tendance ${b.tendance.risque}${b.tendance.risque>b.risque?" ↑":""}`:""}</small></button>`}).join("")).join("");
  $("limites").innerHTML=D.limites.map(l=>`<li>${esc(l)}</li>`).join("");
 }
 

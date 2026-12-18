@@ -1,4 +1,6 @@
-# Suivi manteau neigeux
+# La Bonne Trace
+
+https://labonnetrace.fr
 
 Site gratuit d'aide à la lecture du risque avalanche pour les massifs français : carte des risques, bulletin expliqué massif par massif, vérification d'un itinéraire pente par pente et idées de sorties selon le temps de route.
 

@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aide et glossaire</title>
-<meta name="claude:search" content="Page d'aide d'un site de suivi du risque d'avalanche : à quoi sert chaque page, comment lire l'échelle de risque, la rosace des orientations, le vent et les couches fragiles, un glossaire de nivologie et la liste des sources de données.">
+<title>Aide, glossaire et sources · La Bonne Trace</title>
+<meta name="description" content="Comprendre le bulletin d'avalanche : échelle de risque, rose des pentes, plaques à vent, couches fragiles. Glossaire, sources et mentions légales.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Aide, glossaire et sources">
+<meta property="og:description" content="Comprendre le bulletin d'avalanche : échelle de risque, rose des pentes, plaques à vent, couches fragiles. Glossaire, sources et mentions légales.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/aide.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
@@ -23,7 +32,7 @@
 <body>
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire" aria-current="page">Aide</a></nav></div>
+  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire" aria-current="page">Aide</a></nav></div>
   <p class="lead">Comment se servir du site, et ce que veulent dire les mots</p>
   <div class="toc"><a href="#demarrer">Par où commencer</a><a href="#lire">Lire le bulletin</a><a href="#glossaire">Glossaire</a><a href="#ressources">Sources</a></div>
  </div>
@@ -155,6 +164,8 @@
    <a class="r" href="https://portail-api.meteofrance.fr/"><b>BERA Météo-France<em class="st">utilisé</em></b><span>Bulletins quotidiens des 35 massifs des Alpes, des Pyrénées et de Corse, lus automatiquement plusieurs fois par jour via l'API officielle de Météo-France (données XML) : risque, orientations, épaisseurs de neige nord et sud, vent, isotherme. Les types de problèmes d'avalanche sont repérés dans le texte du bulletin.</span></a>
    <a class="r" href="https://www.data.gouv.fr/datasets/archive-des-bulletins-avalanches"><b>Contours des massifs<em class="st">utilisé</em></b><span>Limites officielles des massifs du BERA publiées par Météo-France sur data.gouv.fr (Licence Ouverte 2.0). Ce sont les zones colorées de la carte.</span></a>
    <a class="r" href="https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"><b>Bulletins voisins (EAWS)<em class="st">utilisé</em></b><span>AINEVA Piémont (IT-21), Val d'Aoste (IT-23) et Centre de Lauegi d'Aran (ES-CT-L), publiés par avalanche.report au format européen.</span></a>
+   <a class="r" href="https://geoservices.ign.fr/"><b>IGN Géoplateforme<em class="st">utilisé</em></b><span>Fonds de carte (plan, photos aériennes), carte des pentes, altitudes du relief (RGE ALTI) pour calculer pente et orientation, recherche d'adresse et temps de route.</span></a>
+   <a class="r" href="https://www.camptocamp.org/"><b>Camptocamp<em class="st">utilisé</em></b><span>Itinéraires de ski de randonnée et sorties récentes pour « Vérifier » et « Trouver » (licence CC-BY-SA). Chaque suggestion renvoie à sa fiche.</span></a>
    <a class="r" href="https://www.skipass.com/news/meteo-jeudi-17-decembre-neige-montagne.html"><b>Actualité météo montagne<em class="st">utilisé</em></b><span>Skipass, ICI Pays de Savoie, MeteoNews : récit de la saison avant les BERA disponibles (voir le journal).</span></a>
   </div>
   <h3>Prévues ou consultées pour le bilan du samedi</h3>
@@ -168,6 +179,21 @@
    <a class="r" href="https://www.data.gouv.fr/reuses/analyse-des-bulletins-de-risques-avalanches-depuis-2016"><b>BERA depuis 2016<em class="st p">à venir</em></b><span>Historique pour comparer la saison à une saison normale.</span></a>
    <a class="r" href="https://anena.org/"><b>ANENA<em class="st p">pour apprendre</em></b><span>Association nationale pour l'étude de la neige et des avalanches : formations, ressources sur la nivologie.</span></a>
   </div>
+ </div>
+</section>
+
+<section class="band" id="mentions">
+ <div class="wrap" style="max-width:76ch">
+  <h2>Mentions légales et confidentialité</h2>
+  <h3>Éditeur et hébergement</h3>
+  <p>Site personnel, gratuit et non commercial, édité à titre non professionnel. Pour toute question ou signalement, utilisez la page du projet : <a href="https://github.com/leordt/strata/issues">github.com/leordt/strata</a>.</p>
+  <p>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <h3>Responsabilité</h3>
+  <p>Les informations sont reprises des bulletins officiels de Météo-France et de sources ouvertes, sans garantie d'exactitude ni de mise à jour. Elles ne remplacent ni le bulletin officiel, ni une formation, ni l'observation sur le terrain. Chaque pratiquant reste seul juge de ses choix en montagne.</p>
+  <h3>Vos données</h3>
+  <p>Pas de compte, pas de cookie, pas de mesure d'audience. Les massifs suivis et vos critères de recherche restent dans votre navigateur. Votre position, si vous l'autorisez, n'est enregistrée nulle part : elle est envoyée à l'IGN uniquement pour calculer la zone accessible en voiture. Un lien ou une trace que vous analysez reste sur votre appareil ; seules les altitudes des points sont demandées à l'IGN.</p>
+  <h3>Licences</h3>
+  <p>Bulletins et contours des massifs : Météo-France, Licence Ouverte. Cartes et relief : IGN. Itinéraires : Camptocamp, CC-BY-SA. Carte interactive : Leaflet (BSD-2). Contours des pays : Natural Earth (domaine public). Polices Barlow : SIL Open Font License.</p>
  </div>
 </section>
 

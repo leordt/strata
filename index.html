@@ -3,11 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi manteau neigeux</title>
-<meta name="claude:search" content="Carte d'accueil d'un site de suivi du risque d'avalanche en France : chaque massif porte une pastille colorée avec son niveau de risque du jour ou du lendemain. On cherche sa station ou on se localise, on touche un massif pour lire un résumé en clair et ouvrir le bulletin détaillé. Couche des pentes de plus de 30° en option.">
+<title>La Bonne Trace · risque d'avalanche et idées de sorties</title>
+<meta name="description" content="Carte du risque d'avalanche pour les 35 massifs des Alpes, des Pyrénées et de Corse, d'après le bulletin Météo-France, expliqué simplement.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="La Bonne Trace · la bonne sortie, au bon moment">
+<meta property="og:description" content="Carte du risque d'avalanche pour les 35 massifs des Alpes, des Pyrénées et de Corse, d'après le bulletin Météo-France, expliqué simplement.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
@@ -67,7 +77,7 @@ header.site.slim h1{font-size:20px}
 </head>
 <body>
 <header class="site slim">
- <div class="wrap"><div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque" aria-current="page">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div></div>
+ <div class="wrap"><div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque" aria-current="page">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div></div>
 </header>
 <main id="app">
  <div id="map" role="region" aria-label="Carte des massifs et du risque d'avalanche"></div>
@@ -102,10 +112,10 @@ let tilesOk=true;IGNMap.watchTiles(Ly.plan,()=>{tilesOk=false;note()});
 
 function dates(){return [...new Set(D.bulletins.map(b=>b.date))].sort().slice(-2)}
 function icon(id){
- const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<7?26:z<9?32:38;
+ const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<6?12:z<7?22:z<9?32:38;
  const cls=["mk",b?"":"none",favs.includes(id)?"fav":"",sel===id?"sel":""].join(" ");
  const nm=z>=8||sel===id?`<span class="nm">${esc(D.massifs.find(m=>m.id===id).nom)}</span>`:"";
- return L.divIcon({className:"",html:`<div class="${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.6)}px;background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
+ return L.divIcon({className:"",html:`<div class="${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.6)}px;background:${b?COL[b.risque]:"#c9d5de"}${s<16?";border-width:1px;border-radius:50%":""}">${s<16?"":b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
 }
 function zstyle(f){
  const id=f.properties.id,b=D&&D.bulletins.find(x=>x.massif===id&&x.date===day),s=sel===id;
@@ -134,11 +144,12 @@ function overview(){
   <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte, ou cherchez votre station. Les zones sont les massifs officiels du bulletin Météo-France.</p>
   <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
   <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
+  <p style="margin:12px 0 0"><a class="pill" href="sorties.html" style="display:inline-block;text-decoration:none;background:var(--ink);color:var(--bg);box-shadow:none">Trouver une sortie près de chez moi</a></p>
   <p class="note" id="nt"></p>
   <p class="note">${esc(majTxt())} · <a href="aide.html">Comment lire ?</a></p>`;
  note();
 }
-function majTxt(){const m=D.maj.split("T");return "Bulletins mis à jour le "+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")}
+function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
 function note(){const n=$("nt");if(!n)return;n.textContent=!tilesOk?"Le fond de carte IGN ne se charge pas ici : seuls les contours sont affichés. Sur le site public, la carte complète s'affiche.":slopesOn&&map.getZoom()<11?"Zoomez pour voir les pentes de plus de 30°.":""}
 
 function select(id,fly){
@@ -209,7 +220,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  const start=known(h)?h:null;
  if(start)select(start,true);else{overview();
   const focus=known(last)?last:favs.find(known);
-  if(focus){const m=D.massifs.find(x=>x.id===focus);map.setView(m.centre,7)}else map.fitBounds(L.latLngBounds(D.massifs.filter(m=>m.centre).map(m=>m.centre)).pad(0.1))}
+  if(focus){const m=D.massifs.find(x=>x.id===focus);map.setView(m.centre,7)}else{const ms=D.massifs.filter(m=>m.centre&&(!mobile()||/^alpes/.test(m.region||"alpes")));map.fitBounds(L.latLngBounds(ms.map(m=>m.centre)).pad(0.1))}}
  if(mobile())$("sheet").classList.toggle("min",!start);
 }).catch(()=>{$("sh").innerHTML='<p>Impossible de charger les bulletins pour le moment.</p>'});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==sel&&D.massifs.some(m=>m.id===h))select(h,true)});

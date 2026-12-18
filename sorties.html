@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idées de sorties</title>
-<meta name="claude:search" content="Moteur d'idées de sorties de ski de randonnée : on indique son point de départ, le temps de route maximum, son niveau et le dénivelé souhaité, et la page propose des itinéraires Camptocamp classés selon leur compatibilité avec le bulletin d'avalanche du lendemain. Carte avec la zone accessible en voiture et cartes de suggestions.">
+<title>Idées de sorties · La Bonne Trace</title>
 <meta name="description" content="Des idées de sorties de ski de randonnée à moins d'une heure de chez vous, classées selon le bulletin d'avalanche.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Idées de sorties de ski de randonnée">
+<meta property="og:description" content="Des idées de sorties de ski de randonnée à moins d'une heure de chez vous, classées selon le bulletin d'avalanche.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/sorties.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
@@ -19,7 +27,7 @@
 
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie" aria-current="page">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
+  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie" aria-current="page">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
   <p class="lead">Trouvez une sortie près de chez vous</p>
   <p>Indiquez d'où vous partez et votre niveau : le site propose des sorties proches, classées selon le bulletin.</p>
  </div>
@@ -125,7 +133,7 @@ details.more li{margin:4px 0;font-size:15px}
    </div>
    <div>
     <h3>Limites</h3>
-    <p>Le classement repose sur ce que déclarent les fiches Camptocamp, rédigées par des bénévoles, et sur un bulletin qui décrit tout un massif. Seuls six massifs sont suivis pour l'instant. Une fiche « compatible » peut traverser une pente raide non signalée : analysez sa trace.</p>
+    <p>Le classement repose sur ce que déclarent les fiches Camptocamp, rédigées par des bénévoles, et sur un bulletin qui décrit tout un massif. Une fiche « compatible » peut traverser une pente raide non signalée : analysez sa trace.</p>
    </div>
   </div>
  </div>
@@ -259,7 +267,7 @@ function render(iso,good,non,hors,before,after){
  $("list").innerHTML=good.map(card).join("")||`<p>Essayez un temps de route plus long, un autre jour, ou restez sur des pentes de moins de 30° bien connues.</p>`;
  $("nonbox").hidden=!non.length;$("nonsum").textContent=`${non.length} itinéraire${non.length>1?"s":""} déconseillé${non.length>1?"s":""} avec ce bulletin`;
  $("nonlist").innerHTML=non.slice(0,40).map(r=>`<li><a href="${esc(r.page)}">${esc(r.name)}</a> · ${esc(r.rating||"?")} · ${esc(fr(r.c.why.slice(0,2).join(" ; ")))}</li>`).join("");
- $("horsnote").textContent=hors.length?`${hors.length} itinéraire${hors.length>1?"s":""} sans bulletin suivi pour ce jour (hors des six massifs, ou bulletin pas encore paru) ne ${hors.length>1?"sont":"est"} pas classé${hors.length>1?"s":""}.`:"";
+ $("horsnote").textContent=hors.length?`${hors.length} itinéraire${hors.length>1?"s":""} sans bulletin suivi pour ce jour (hors des massifs du bulletin, ou bulletin pas encore paru) ne ${hors.length>1?"sont":"est"} pas classé${hors.length>1?"s":""}.`:"";
  if(!map){map=L.map("map");const Ly=IGNMap.layers(L);Ly.plan.addTo(map);IGNMap.watchTiles(Ly.plan,()=>{})}
  if(lyr)map.removeLayer(lyr);lyr=L.layerGroup().addTo(map);
  const z=L.geoJSON(iso.g,{style:{color:"#0c1620",weight:2,fillOpacity:.06,dashArray:iso.approx?"6 6":null}}).addTo(lyr);

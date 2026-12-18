@@ -1,7 +1,7 @@
 {
- "name": "Suivi manteau neigeux",
- "short_name": "Neige",
- "description": "Risque d'avalanche, pentes et analyse d'itinéraire pour la Savoie et l'Oisans.",
+ "name": "La Bonne Trace",
+ "short_name": "Bonne Trace",
+ "description": "Risque d'avalanche expliqué massif par massif, vérification d'itinéraire et idées de sorties, pour les Alpes, les Pyrénées et la Corse.",
  "lang": "fr",
  "start_url": "./index.html",
  "scope": "./",

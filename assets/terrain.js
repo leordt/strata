@@ -258,7 +258,7 @@
     const t = pts.map(p => `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${p.z != null ? `<ele>${Math.round(p.z)}</ele>` : ""}</trkpt>`).join("\n      ");
     const w = (wpts || []).map(p => `<wpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${p.z != null ? `<ele>${Math.round(p.z)}</ele>` : ""}<name>${xml(p.name)}</name>${p.desc ? `<desc>${xml(p.desc)}</desc>` : ""}<sym>Danger Area</sym></wpt>`).join("\n  ");
     return `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Suivi manteau neigeux" xmlns="http://www.topografix.com/GPX/1/1">
+<gpx version="1.1" creator="La Bonne Trace (labonnetrace.fr)" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>${xml(name)}</name><desc>Trace vérifiée avec le bulletin d'avalanche. Repères indicatifs, ne remplacent pas l'observation sur place.</desc></metadata>
   ${w}
   <trk><name>${xml(name)}</name>

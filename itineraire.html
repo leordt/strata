@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analyse d'itinéraire</title>
-<meta name="claude:search" content="Outil d'analyse d'itinéraire pour le ski de randonnée : on colle un lien Camptocamp, charge une trace GPX, KML ou GeoJSON ou la dessine sur la carte, l'outil calcule pente, orientation et terrain au-dessus tous les 30 m et les croise avec le bulletin d'avalanche. Résultat en carte, profil coloré et liste de tronçons, plus une check-list 3×3 à cocher.">
+<title>Vérifier un itinéraire · La Bonne Trace</title>
 <meta name="description" content="Collez un lien Camptocamp, chargez une trace GPX, KML ou GeoJSON, ou dessinez-la : pente, orientation et terrain au-dessus sont calculés tronçon par tronçon avec le relief de l'IGN, puis croisés avec le bulletin d'avalanche du massif.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Vérifier un itinéraire de ski de randonnée">
+<meta property="og:description" content="Collez un lien Camptocamp, chargez une trace GPX, KML ou GeoJSON, ou dessinez-la : pente, orientation et terrain au-dessus sont calculés tronçon par tronçon avec le relief de l'IGN, puis croisés avec le bulletin d'avalanche du massif.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/itineraire.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="assets/site.css?v=6">
 <style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
@@ -19,7 +27,7 @@
 
 <header class="site band">
  <div class="wrap">
-  <div class="top"><h1>Suivi manteau neigeux</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire" aria-current="page">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
+  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire" aria-current="page">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="aide.html" title="Comprendre et glossaire">Aide</a></nav></div>
   <p class="lead">Vérifiez un itinéraire avant de partir</p>
   <p>Le site repère les passages raides de votre trace et les croise avec le bulletin du massif.</p>
  </div>

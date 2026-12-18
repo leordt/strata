@@ -23,7 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 
 ARCHIVE = "https://files.data.gouv.fr/meteofrance/data/BULLETIN/BRA"
 API = "https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif={id}&format=xml"
-UA = {"User-Agent": "suivi-neige-robot/1.0 (site public d'aide a la lecture du BERA)"}
+UA = {"User-Agent": "labonnetrace-robot/1.0 (+https://labonnetrace.fr)"}
 DIRS = {"N": "N", "NE": "NE", "E": "E", "SE": "SE", "S": "S", "SO": "SW", "SW": "SW", "O": "W", "W": "W", "NO": "NW", "NW": "NW"}
 ORDRE = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
@@ -40,6 +40,14 @@ def is_xml(b):
 
 def txt(el):
     return re.sub(r"[ \t]+", " ", (el.text or "")).strip() if el is not None else ""
+
+
+def brut(el):
+    """Texte avec ses paragraphes, pour l'afficher tel quel."""
+    if el is None or not (el.text or "").strip():
+        return None
+    t = re.sub(r"[ \t]+", " ", el.text).strip()
+    return re.sub(r"\n\s*\n+", "\n\n", t)
 
 
 def num(v):
@@ -92,9 +100,15 @@ def parse(raw):
 
     # Qualité et enneigement : le texte est découpé en rubriques « Enneigement : », « Limites skiables : », « État de la neige : ».
     q = txt(root.find("QUALITE/TEXTE"))
-    rub = {}
-    for m in re.finditer(r"(Enneigement|Limites? skiables?|[ÉE]tat de la neige|Qualit[ée] de la neige)\s*:\s*(.+?)(?=(?:\n|\s)(?:Enneigement|Limites? skiables?|[ÉE]tat de la neige|Qualit[ée] de la neige)\s*:|$)", q, re.S | re.I):
-        rub[m.group(1).lower()[:4]] = re.sub(r"\s+", " ", m.group(2)).strip()
+    # Les intitulés varient : « Qualité de la neige ce vendredi : », « État de la neige de surface : »…
+    LAB = r"(Enneigement|Limites?[^:\n]{0,40}skiables?|[ÉE]tat de la neige[^:\n]{0,30}|Qualit[ée] de la neige[^:\n]{0,30}|Donn[ée]es observ[ée]es)\s*:"
+    rub, parts = {}, re.split(LAB, q, flags=re.I)
+    if parts and parts[0].strip():
+        rub["enne"] = re.sub(r"\s+", " ", parts[0]).strip()
+    for lab, val in zip(parts[1::2], parts[2::2]):
+        k = "enne" if lab.lower().startswith("enn") else "limi" if lab.lower().startswith("lim") else "obs" if lab.lower().startswith("don") else "qual"
+        v = re.sub(r"\s+", " ", val).strip()
+        rub[k] = (rub[k] + " " + v).strip() if k in rub else v
     en = root.find("ENNEIGEMENT")
     hs, lim_txt = None, ""
     if en is not None:
@@ -106,8 +120,8 @@ def parse(raw):
             hs = {"nord": {a: v[0] for a, v in nv.items() if v[0] is not None},
                   "sud": {a: v[1] for a, v in nv.items() if v[1] is not None},
                   "approx": False, "date": day(en.attrib.get("DATE"))}
-    enneigement = " ".join(x for x in [rub.get("enne", ""), ("Skiable : " + rub["limi"]) if rub.get("limi") else "", lim_txt] if x) or None
-    qualite = rub.get("état") or rub.get("etat") or rub.get("qual") or (q if q and not rub else None)
+    enneigement = " ".join(x for x in [rub.get("enne", ""), ("Skiable : " + rub["limi"]) if rub.get("limi") else "", ("Observé : " + rub["obs"]) if rub.get("obs") else "", lim_txt] if x) or None
+    qualite = rub.get("qual") or None
 
     valid = day(A.get("DATEVALIDITE") or txt(root.find("DateValidite")))
     redige = A.get("DATEBULLETIN", "")
@@ -148,6 +162,8 @@ def parse(raw):
             "problemes": problemes(corps, sat, orient, alt_limite if risque_bas and risque_bas < rmax else None),
             "qualite": qualite, "enneigement": enneigement, "hs": hs,
             "vent_prevu": vent_prevu, "iso0": iso0, "neige_prevue": neige_prevue, "tendance": j2,
+            "stabilite": brut(stab.find("TEXTESANSTITRE") if stab is not None and stab.find("TEXTESANSTITRE") is not None else (stab.find("TEXTE") if stab is not None else None)),
+            "resume": brut(root.find("CARTOUCHERISQUE/RESUME")),
         },
         "bsh": bsh(root),
     }
@@ -156,9 +172,9 @@ def parse(raw):
 # Types de problèmes, repérés phrase par phrase dans le texte de stabilité du bulletin.
 # Les codes SAT du XML ne sont pas documentés par Météo-France : on ne s'en sert pas.
 TYPES = [
-    ("Plaques à vent", r"plaques? (à|a) vent|neige souffl[ée]e|plaques? friables?|transport[ée]*s? par le vent|accumulations?[^.]{0,25}vent|plaques?[^.]{0,30}(form[ée]e?s?|r[ée]centes?)[^.]{0,30}vent"),
-    ("Neige fraîche", r"(coul[ée]es?|avalanches?|plaques?|d[ée]parts?|purges?)[^.]{0,50}neige (fra[iî]che|r[ée]cente)|neige (fra[iî]che|r[ée]cente)[^.]{0,40}(instable|peu li[ée]e|mal li[ée]e|sans coh[ée]sion)"),
-    ("Couche fragile persistante", r"couches? fragiles? persistantes?|grains? anguleux|gobelets|givre de surface|plaques? persistantes?|plaques? persist|structures? de plaques? persist"),
+    ("Plaques à vent", r"plaques? (à|a) vent|neige (souffl[ée]e|vent[ée]e)|plaques? friables?|transport[ée]*s? par le vent|accumulations?|congères?|plaques?[^.]{0,40}(sous le )?vent"),
+    ("Neige fraîche", r"(coul[ée]es?|avalanches?|plaques?|d[ée]parts?|purges?)[^.]{0,50}neige (fra[iî]che|r[ée]cente|nouvelle)|neige (fra[iî]che|r[ée]cente)[^.]{0,40}(instable|peu li[ée]e|mal li[ée]e|sans coh[ée]sion)"),
+    ("Couche fragile persistante", r"couches? (fragiles?|faibles?)|persistant|grains? anguleux|faces planes|gobelets|givre de surface|sous-couches?[^.]{0,30}(fragile|sans coh|faible)|vieille neige[^.]{0,30}(sans coh|faible|fragile)"),
     ("Neige humide", r"neige (humide|mouill[ée]e)|(coul[ée]es?|avalanches?|d[ée]parts?)[^.]{0,60}humid"),
     ("Glissement", r"glissement|plaques? de fond|avalanches? de fond|partent du sol"),
 ]
@@ -172,7 +188,7 @@ def problemes(corps, sat, orient, alt_min):
     phrases = []
     for b in blocs:
         b = re.sub(r"^\s*(D[ée]clenchements provoqu[ée]s|D[ée]parts spontan[ée]s|Autres)\s*:\s*", "", b.strip(), flags=re.I)
-        phrases += [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", b) if len(x.strip()) > 3]
+        phrases += [re.sub(r"^[*•\-–]\s*", "", x.strip()) for x in re.split(r"(?<=[.!?])\s+|\n+", b) if len(x.strip()) > 3]
     out = []
     for i, ph in enumerate(phrases):
         for nom, rx in TYPES:
@@ -185,6 +201,11 @@ def problemes(corps, sat, orient, alt_min):
             if alt_min and nom not in ("Neige humide", "Glissement"):
                 item["alt_min"] = alt_min
             out.append(item)
+    # Rien de reconnu alors que le bulletin parle de plaques ou d'instabilités : on le signale sans deviner le type.
+    if not out:
+        ph = next((x for x in phrases if re.search(r"plaques?|instab|d[ée]clench", x, re.I)), None)
+        if ph:
+            out.append({"type": "Plaques", "detail": ph if len(ph) <= 300 else ph[:297].rsplit(" ", 1)[0] + "…", "orientations": orient or None, **({"alt_min": alt_min} if alt_min else {})})
     return out
 
 
