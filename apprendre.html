@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre · La Bonne Trace</title>
+<meta name="description" content="Des modules courts et gratuits pour comprendre les avalanches, lire le bulletin et le terrain, et préparer sa sortie de ski de randonnée, avec un quiz facultatif.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Apprendre la neige et le terrain">
+<meta property="og:description" content="Des modules courts et gratuits pour comprendre les avalanches, lire le bulletin et le terrain, et préparer sa sortie.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/apprendre.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0c1620">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<style>nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+.tabbar{display:none}
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:#c9d5de}.prog i{flex:0 1 260px;height:10px;border-radius:99px;background:#24333f;overflow:hidden}.prog i span{display:block;height:100%;background:var(--r3)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.mods a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--bg);height:100%}
+.mods .n{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 "Barlow Condensed",sans-serif;background:var(--snow);border:2px solid var(--line)}
+.mods .ok .n{background:var(--r1);border-color:var(--r1);color:#0c1620}
+.mods b{font:600 23px/1.1 "Barlow Condensed",sans-serif}.mods small{color:var(--soft);font-size:14px}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.soon div{padding:12px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--soft)}.soon b{color:var(--ink);display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cards a{display:block;padding:14px 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none}.cards b{display:block;font:600 21px/1.1 "Barlow Condensed",sans-serif;margin-bottom:2px}.cards span{font-size:15px;color:var(--soft)}
+article.mod{max-width:760px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:#c9d5de}
+.ess{border-inline-start:6px solid var(--r3);background:var(--snow);border-radius:12px;padding:12px 16px;margin:0 0 8px}.ess ul{margin:6px 0 0;padding-inline-start:20px}.ess li{margin:4px 0}
+.mod h3{font-size:26px;margin:26px 0 6px}.mod h4{font-size:21px;margin:0 0 4px;font-family:"Barlow Condensed",sans-serif}
+.mod svg{width:100%;max-width:520px;height:auto;display:block;margin:10px 0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:-4px 0 6px}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--line)}
+.pb{border-inline-start:6px solid;border-radius:10px;background:var(--snow);padding:10px 14px;margin:10px 0}.pb dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:4px 0 0;font-size:15px}.pb dt{font-weight:600;color:var(--soft)}.pb dd{margin:0}
+.lv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:8px 0}.lv>b{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font:700 26px/1 "Barlow Condensed",sans-serif;color:#0c1620}.lv p{margin:2px 0 0;font-size:15px}
+.grid33{display:grid;gap:4px;font-size:14px;overflow-x:auto}.grid33>div{display:grid;grid-template-columns:7.5em repeat(3,minmax(9em,1fr));gap:4px}.grid33 span{background:var(--snow);border-radius:6px;padding:8px}.grid33 [role=columnheader]{font-weight:700;background:transparent}.grid33 [role=rowheader]{font-weight:700;background:var(--line)}
+.jour{border:2px solid var(--ink);border-radius:14px;padding:14px 16px}.jour blockquote{margin:8px 0;padding:6px 12px;border-inline-start:4px solid var(--line);font-size:15px;color:var(--soft)}
+.jour select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:4px 8px}
+.exo{background:var(--snow);border-radius:10px;padding:10px 12px;margin-top:10px}.exo-f{display:flex;flex-wrap:wrap;gap:8px}.exo select{min-height:44px}
+.chk{list-style:none;padding:0}.chk li{margin:6px 0}.chk label{display:flex;gap:10px;align-items:flex-start;min-height:32px}.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.memo{background:var(--deep);color:#eef3f7;border-radius:14px;padding:14px 18px}.memo h3{margin-top:0;color:#eef3f7}.memo ul{margin:6px 0 0;padding-inline-start:20px}
+.quiz{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.quiz summary{cursor:pointer;font:600 22px/1.2 "Barlow Condensed",sans-serif;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}.quiz summary::-webkit-details-marker{display:none}.quiz summary::after{content:"▾";color:var(--soft)}.quiz[open] summary::after{content:"▴"}
+.q{border:0;padding:0;margin:18px 0 0}.q legend{font-weight:600;font-size:17px;margin-bottom:8px}.q button{display:block;width:100%;text-align:start;min-height:44px;margin:6px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.q button.good{background:color-mix(in srgb,var(--r1) 35%,var(--bg));border-color:var(--r1)}.q button.bad{background:color-mix(in srgb,var(--r4) 22%,var(--bg));border-color:var(--r4)}.q button:disabled{cursor:default;color:var(--ink)}
+.q .why{font-size:15px;margin:6px 0 0;padding:8px 12px;border-radius:8px;background:var(--snow)}
+.score{font-weight:600;font-size:18px;margin-top:16px}
+.navm{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="site band">
+ <div class="wrap">
+  <div class="top"><h1>La Bonne Trace</h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide" aria-current="page">Apprendre</a></nav></div>
+  <div id="hhub">
+   <p class="lead">Apprendre la neige et le terrain</p>
+   <p>Des modules courts pour comprendre les avalanches et mieux choisir sa sortie, illustrés avec le bulletin du jour. Chaque module se termine par un quiz facultatif.</p>
+   <div class="prog" id="prog"></div>
+  </div>
+  <div id="hmod" hidden>
+   <a class="back" href="#">← Tous les modules</a>
+   <p class="lead" id="mtitle"></p>
+   <p id="mmeta"></p>
+  </div>
+ </div>
+</header>
+
+<main id="hub">
+ <section class="band">
+  <div class="wrap">
+   <h2>Les modules</h2>
+   <ol class="mods" id="mods"></ol>
+   <h3 style="font-size:24px;margin:26px 0 10px">Bientôt</h3>
+   <div class="soon" id="soon"></div>
+  </div>
+ </section>
+ <section class="band" style="background:var(--snow)">
+  <div class="wrap">
+   <h2>Se former sur le terrain</h2>
+   <p style="max-width:70ch">La théorie ne remplace pas une formation pratique : utiliser un DVA, sonder, pelleter, évaluer une pente se pratiquent avec un formateur. Ces modules préparent à un stage, ils ne le remplacent pas.</p>
+   <div class="cards">
+    <a href="https://anena.org/"><b>ANENA</b><span>Association nationale pour l'étude de la neige et des avalanches : stages et ressources.</span></a>
+    <a href="https://www.ffcam.fr/"><b>Club alpin (FFCAM)</b><span>Formations encadrées par des bénévoles dans les sections locales.</span></a>
+    <a href="https://meteofrance.fr/sites/default/files/files/editorial/guide-avalanche-2025-meteo-france.pdf"><b>Guide avalanche de Météo-France</b><span>La référence officielle pour comprendre le bulletin (PDF).</span></a>
+    <a href="aide.html"><b>Aide et glossaire</b><span>Le vocabulaire du bulletin, les sources du site et les mentions légales.</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<main id="mod" hidden>
+ <section class="band"><article class="mod" id="art"></article></section>
+</main>
+
+<footer class="site band">
+ <div class="wrap">
+  <p class="warn">Ces modules aident à comprendre. Ils ne disent jamais qu'une pente est sûre : l'observation sur place, une formation pratique et votre jugement décident.</p>
+ </div>
+</footer>
+<nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
+<script src="assets/formation.js?v=1"></script>
+<script>
+{
+const {MODULES,BIENTOT,bulletinOf}=Formation;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let P=st.get("formation",{}),D=null,mid=null;
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;if(!$("mod").hidden)jour()}).catch(()=>{});
+
+function hub(){
+ const done=MODULES.filter(m=>P[m.id]&&P[m.id].lu).length;
+ $("prog").innerHTML=`<i><span style="width:${Math.round(done/MODULES.length*100)}%"></span></i><span>${done} module${done>1?"s":""} sur ${MODULES.length} terminé${done>1?"s":""}</span>`;
+ $("mods").innerHTML=MODULES.map((m,i)=>{const p=P[m.id]||{};return `<li class="${p.lu?"ok":""}"><a href="#${m.id}"><span class="n">${p.lu?"✓":i+1}</span><b>${esc(m.titre)}</b><small>${m.duree} min${p.quiz?" · quiz "+p.quiz[0]+"/"+p.quiz[1]:""}</small><small>${esc(m.essentiel[0])}</small></a></li>`}).join("");
+ $("soon").innerHTML=BIENTOT.map(b=>`<div><b>${esc(b.titre)}</b>${esc(b.p)}</div>`).join("");
+}
+
+function pickMassif(){
+ if(!D)return null;
+ const fav=st.get("favs",[]),last=st.get("last",null),ok=id=>id&&D.massifs.some(m=>m.id===id)&&bulletinOf(D,id);
+ const id=[st.get("formation-massif",null),last,...fav].find(ok)||D.massifs.find(m=>bulletinOf(D,m.id))?.id;
+ return id?D.massifs.find(m=>m.id===id):null;
+}
+function jour(){
+ const m=MODULES.find(x=>x.id===mid),box=$("jour");if(!m||!box)return;
+ const ms=pickMassif();
+ if(!ms){box.innerHTML=`<p class="small">Le bulletin du jour n'a pas pu être chargé.</p>`;return}
+ const b=bulletinOf(D,ms.id);
+ box.innerHTML=`<p class="small" style="margin:0 0 8px">Massif : <select id="jm" aria-label="Choisir le massif">${D.massifs.filter(x=>bulletinOf(D,x.id)).map(x=>`<option value="${x.id}"${x.id===ms.id?" selected":""}>${esc(x.nom)}</option>`).join("")}</select> · bulletin du ${new Date(b.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</p>`+m.jour(D,b,ms);
+ $("jm").onchange=e=>{st.set("formation-massif",e.target.value);jour()};
+ if(m.exo&&$("exo-go"))$("exo-go").onclick=()=>{$("exo-r").textContent=m.exo(b)};
+ box.querySelectorAll(".chk input").forEach(c=>{const k="chk-"+ms.id+"-"+b.date;const s=st.get(k,{});c.checked=!!s[c.dataset.k];c.onchange=()=>{const v=st.get(k,{});v[c.dataset.k]=c.checked;st.set(k,v)}});
+}
+
+function show(id){
+ const i=MODULES.findIndex(m=>m.id===id);
+ if(i<0){mid=null;$("hub").hidden=false;$("mod").hidden=true;$("hhub").hidden=false;$("hmod").hidden=true;hub();document.title="Apprendre · La Bonne Trace";return}
+ mid=id;const m=MODULES[i],p=P[m.id]||{};
+ $("hub").hidden=true;$("mod").hidden=false;$("hhub").hidden=true;$("hmod").hidden=false;
+ $("mtitle").textContent=(i+1)+". "+m.titre;$("mmeta").textContent=m.duree+" min de lecture · quiz facultatif"+(p.lu?" · terminé ✓":"");
+ document.title=m.titre+" · Apprendre · La Bonne Trace";
+ const prev=MODULES[i-1],next=MODULES[i+1];
+ $("art").innerHTML=`<div class="ess"><b>L'essentiel</b><ul>${m.essentiel.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <h3>Comprendre</h3>${m.theorie.map(t=>`<h4 style="margin-top:18px">${esc(t.h)}</h4>${t.p?`<p>${t.p}</p>`:""}${t.svg||""}${t.legende?`<div class="leg">${t.legende.map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</div>`:""}${t.html||""}`).join("")}
+ <h3>Sur le terrain</h3><ul>${m.terrain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <h3>Avec le bulletin du jour</h3><div class="jour" id="jour"><p class="small">Chargement du bulletin…</p></div>
+ <h3>Fiche mémo</h3><div class="memo"><ul>${m.memo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <details class="quiz" id="quiz"${p.quiz?"":""}><summary>Quiz facultatif · ${m.quiz.length} questions${p.quiz?" · dernier score "+p.quiz[0]+"/"+p.quiz[1]:""}</summary><p class="small">Pour vérifier ce que vous avez retenu. Rien n'est noté ni envoyé : votre score reste sur cet appareil.</p><div id="qz"></div></details>
+ <div class="navm">${prev?`<a class="btn" href="#${prev.id}" style="text-decoration:none;display:inline-flex;align-items:center">← ${esc(prev.titre)}</a>`:"<span></span>"}<button type="button" class="btn primary" id="fin">${next?"Terminé, module suivant →":"Terminé, retour aux modules"}</button></div>`;
+ quiz(m);jour();
+ $("fin").onclick=()=>{P[m.id]={...(P[m.id]||{}),lu:true};st.set("formation",P);location.hash=next?next.id:"";};
+ scrollTo(0,0);
+}
+
+const mix=a=>{for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+function quiz(m){
+ let n=0,good=0;
+ $("qz").innerHTML=m.quiz.map((q,k)=>`<fieldset class="q" data-k="${k}"><legend>${k+1}. ${esc(q.q)}</legend>${mix(q.c.map((c,j)=>[c,j])).map(([c,j])=>`<button type="button" data-j="${j}">${esc(c)}</button>`).join("")}<p class="why" hidden></p></fieldset>`).join("")+`<p class="score" id="sc" aria-live="polite"></p>`;
+ $("qz").querySelectorAll(".q").forEach(f=>f.addEventListener("click",e=>{
+  const bt=e.target.closest("button");if(!bt||bt.disabled)return;
+  const q=m.quiz[+f.dataset.k],j=+bt.dataset.j;
+  f.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.j===q.ok)x.classList.add("good")});
+  if(j!==q.ok)bt.classList.add("bad");else good++;
+  const w=f.querySelector(".why");w.hidden=false;w.textContent=(j===q.ok?"Bonne réponse. ":"Pas tout à fait. ")+q.why;
+  if(++n===m.quiz.length){$("sc").innerHTML=`Score : ${good} / ${m.quiz.length}. ${good===m.quiz.length?"Bravo !":"Relisez les passages concernés si besoin."} <button type="button" class="btn" id="again">Recommencer</button>`;
+   P[m.id]={...(P[m.id]||{}),quiz:[good,m.quiz.length]};st.set("formation",P);$("again").onclick=()=>quiz(m)}
+ }));
+}
+
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
