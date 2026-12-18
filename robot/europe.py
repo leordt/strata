@@ -9,7 +9,7 @@ Sources : SLF (Suisse), avalanche.report (Tyrol, Haut-Adige, Trentin, Carinthie�
 et le serveur commun des services européens (static.avalanche.report) pour les autres.
 Contours et noms : EAWS regions (CC0).
 """
-import hashlib, json, math, os, re, sys, urllib.request
+import hashlib, json, math, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "labonnetrace-robot/1.0 (+https://labonnetrace.fr)"}
@@ -286,7 +286,22 @@ def deepl(texts, key, log):
 
 def traduire(jours, E, now, log):
     """Traduit en français les bulletins publiés dans une autre langue. Cache par texte, budget mensuel."""
-    cache = E.get("trad") or {}
+    # Cache : les traductions déjà faites, retrouvées dans les bulletins des passages précédents.
+    cache = {}
+    for d in (E.get("jours_avant") or {}).values():
+        for b in d.get("b", {}).values():
+            o = b.get("orig") or {}
+            for f, t in o.items():
+                if f.startswith("p"):
+                    i = int(f[1:])
+                    pbs = b.get("problemes") or []
+                    if i < len(pbs) and pbs[i].get("detail"):
+                        cache[h16(t)] = pbs[i]["detail"]
+                elif f == "tendance":
+                    if b.get("tendance"):
+                        cache[h16(t)] = b["tendance"]["texte"]
+                elif b.get(f):
+                    cache[h16(t)] = b[f]
     compte = E.get("deepl") or {}
     mois = now.strftime("%Y-%m")
     if compte.get("mois") != mois:
@@ -329,7 +344,10 @@ def traduire(jours, E, now, log):
             continue
         setters.setdefault(k, []).append(f)
         if k not in [h16(x) for x in todo]:
-            if compte["car"] + sum(len(x) for x in todo) + len(t) > BUDGET:
+            # Textes courts : jusqu'au budget du mois. Textes longs : au prorata des jours écoulés,
+            # pour ne pas épuiser le budget avant la fin du mois.
+            lim = BUDGET if prio == 0 else BUDGET * min(1, now.day / 30)
+            if compte["car"] + sum(len(x) for x in todo) + len(t) > lim:
                 continue
             todo.append(t)
     if todo and key:
@@ -359,7 +377,6 @@ def traduire(jours, E, now, log):
             b["traduit"] = "DeepL"
             for v in list(o.values()):
                 used.add(h16(v))
-    E["trad"] = {k: v for k, v in cache.items() if k in used}
     E["deepl"] = compte
 
 
@@ -450,7 +467,8 @@ def sources(p, date):
     """Adresses à essayer, de la plus riche (texte en français) à la plus sûre."""
     out = []
     if p == "CH":
-        out.append(("slf", "https://aws.slf.ch/api/bulletin/caaml/fr/json"))
+        # Bulletin en français valable le jour voulu (activeAt = midi ce jour-là).
+        out.append(("slf", "https://aws.slf.ch/api/bulletin/caaml/fr/json?activeAt=" + urllib.parse.quote(f"{date}T12:00:00+01:00")))
     if p in ("AT-07", "IT-32-BZ", "IT-32-TN", "AT-02", "AT-08"):
         for lang in ("fr", "en"):
             out.append(("albina", f"https://avalanche.report/bulletins/{date}/{date}_{p}_{lang}_CAAMLv6.json"))
@@ -481,14 +499,13 @@ def main(root="."):
     except Exception:
         E = {}
     jours = E.get("jours", {})
+    E["jours_avant"] = json.loads(json.dumps(jours))  # copie : sert de cache de traduction
     dates = [(today + timedelta(days=d)).isoformat() for d in (0, 1)]
     lus, noms = {}, {}
     for p in SERVICES:
         got = 0
         for d in dates:
             for kind, url in sources(p, d):
-                if kind == "slf" and d != dates[0]:
-                    continue  # le SLF ne sert que le bulletin en cours (déjà lu)
                 j = get_json(url, log, quiet=(kind != "eaws"))
                 bl = (j or {}).get("bulletins") if isinstance(j, dict) else None
                 if not bl:
@@ -501,9 +518,10 @@ def main(root="."):
                     c = convert(b, p)
                     if not c:
                         continue
-                    jd = d if kind != "slf" else jour(b, d)
+                    jd = d
                     day = jours.setdefault(jd, {"b": {}, "r": {}})
-                    bid = b.get("bulletinID") or f"{p}-{jd}-{n}"
+                    # Identifiant = contenu : deux régions au bulletin identique partagent une seule copie.
+                    bid = h16(json.dumps(c, sort_keys=True, ensure_ascii=False))
                     day["b"][bid] = c
                     for x in b.get("regions") or []:
                         if x.get("name") and x.get("regionID"):
@@ -548,7 +566,7 @@ def main(root="."):
     except Exception as e:
         log.append(f"stations : {type(e).__name__} {str(e)[:80]}")
     E = {"maj": now.strftime("%Y-%m-%dT%H:%M"), "groupes": GROUPE_NOM, "groupe_pays": GROUPE, "neige": neige,
-         "trad": E.get("trad", {}), "deepl": E.get("deepl", {}),
+         "deepl": E.get("deepl", {}),
          "services": {k: {"pays": v[0], "nom": v[1], "url": v[2]} for k, v in SERVICES.items()},
          "jours": jours}
     json.dump(E, open(epath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
