@@ -1,8 +1,8 @@
 {
- "passage": "2026-12-18T17:25",
+ "passage": "2026-12-18T18:29",
  "source": "archive data.gouv.fr + API Météo-France",
- "bulletins_lus": 69,
- "mis_a_jour": 23,
+ "bulletins_lus": 70,
+ "mis_a_jour": 2,
  "dates": [
   "2026-12-18",
   "2026-12-19"
@@ -11,7 +11,68 @@
   "archive 2026-12-17: 35 fichiers",
   "archive 2026-12-18: 0 fichiers",
   "  réponse : <html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>No Files Available for Listing</title> </head> <body><h1>No Files Available for Listing</h1></body> </html> ",
-  "api 72: URLError",
-  "api: 34 bulletins"
- ]
+  "api: 35 bulletins"
+ ],
+ "europe": {
+  "passage": "2026-12-18T18:29",
+  "lus": {
+   "CH": [
+    "12-18:slf",
+    "12-19:eaws"
+   ],
+   "AT-07": [
+    "12-18:albina",
+    "12-19:albina"
+   ],
+   "IT-32-BZ": [
+    "12-18:albina",
+    "12-19:albina"
+   ],
+   "IT-32-TN": [
+    "12-18:albina",
+    "12-19:albina"
+   ],
+   "AT-02": [
+    "12-18:albina",
+    "12-19:albina"
+   ],
+   "AT-08": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "AT-05": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "AT-06": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "AT-04": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "AT-03": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "DE-BY": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ],
+   "SI": [
+    "12-18:eaws",
+    "12-19:eaws"
+   ]
+  },
+  "regions": 549,
+  "contours": 369,
+  "neige": 123,
+  "journal": [
+   "contours : CH:149 AT-07:40 IT-32-BZ:29 IT-32-TN:21 AT-02:28 AT-08:9 AT-05:21 AT-06:28 AT-04:9 AT-03:9 DE-BY:10 SI:16",
+   "traduction : 152 textes, 47341 caractères ce mois",
+   "stations SLF : 268",
+   "stations avalanche.report : 146"
+  ]
+ }
 }
