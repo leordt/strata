@@ -23,6 +23,7 @@
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
+<script src="assets/stats.js?v=9"></script>
 </head>
 <body>
 
@@ -49,6 +50,7 @@ nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padd
 #drop input{position:absolute;width:1px;height:1px;opacity:0}
 .or{font-size:14px;color:var(--soft);text-align:center;margin:-4px 0}
 #drawwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.basebtn{font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid rgba(0,0,0,.25);background:#fff;color:#0c1620;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 #dmap{height:min(60vh,520px);min-height:340px;background:var(--snow)}
 .dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px}
 #srcinfo{border-radius:14px;background:var(--snow);padding:14px 16px}
@@ -199,7 +201,7 @@ nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padd
 </footer>
 
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js?v=9"></script>
+<script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/common.js?v=9"></script>
 <script>
@@ -263,7 +265,7 @@ function readFile(f){f.text().then(x=>{try{const t=Terrain.parseAny(x);meta=null
 
 // Chargement par lien
 async function loadLink(raw){
- const src=Terrain.linkSource(raw);$("status").className="small";
+ const src=Terrain.linkSource(raw);Stats.ev("verifier/lien",src.kind);$("status").className="small";
  if(src.kind==="invalid")return err("Ce n'est pas un lien valide.");
  if(src.kind==="other"){$("srcinfo").hidden=false;$("srcinfo").innerHTML=`<h3>Trace non lisible automatiquement</h3><p>La trace de ${esc(src.host)} ne peut pas être lue automatiquement ici. Sur la page de l'itinéraire, cherchez un bouton « Exporter », « Télécharger » ou « GPX », puis déposez le fichier ci-dessus. Sinon, dessinez la trace sur la carte en suivant celle du site.</p><p><a href="${esc(src.url)}">Ouvrir la page de l'itinéraire</a></p>`;return}
  $("status").textContent="Lecture de l'itinéraire…";
@@ -280,6 +282,7 @@ function showSrc(name){
  const m=meta||{};$("srcinfo").hidden=false;
  const bits=[];if(m.orientations&&m.orientations.length)bits.push("orientations "+m.orientations.map(o=>FR[o]||o).join(", "));if(m.zmin||m.zmax)bits.push((m.zmin||"?")+" à "+(m.zmax||"?")+" m");if(m.rating)bits.push("cotation "+m.rating);
  $("srcinfo").innerHTML=`<h3>${esc(name)}</h3><p>${esc(bits.join(" · "))}</p><p class="small">Source : <a href="${esc(m.page)}">${esc(m.source)}</a>${m.source==="Camptocamp"?" · contenu sous licence "+esc(m.licence)+" · <a href=\""+esc(m.page)+"\">sorties récentes et conditions sur la fiche</a>":""}</p><p><button class="btn" id="share" type="button">Copier le lien de cette vérification</button></p>`;
+ if(m.source==="Camptocamp"&&m.page)$("srcinfo").insertAdjacentHTML("beforeend",`<p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="sortie.html?lien=${encodeURIComponent(m.page)}">Préparer en groupe</a></p>`);
 }
 $("setup").addEventListener("click",e=>{if(e.target.id!=="share")return;navigator.clipboard.writeText(location.href).then(()=>{e.target.textContent="Lien copié"},()=>{e.target.textContent=location.href})});
 $("load").addEventListener("click",()=>loadLink($("url").value));
@@ -302,8 +305,8 @@ function fiche(){
 }
 
 // Dessin de la trace sur la carte
-$("drawbtn").addEventListener("click",()=>{
- if(!dmap){dmap=L.map("dmap").setView([45.25,6.6],10);const Ly=IGNMap.layers(L);Ly.plan.addTo(dmap);Ly.pentes.addTo(dmap);
+$("drawbtn").addEventListener("click",()=>{Stats.ev("verifier/dessin");
+ if(!dmap){dmap=L.map("dmap").setView([45.25,6.6],10);const Ly=IGNMap.layers(L);IGNMap.switcher(L,dmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(dmap);
   IGNMap.watchTiles(Ly.plan,()=>{$("dcount").textContent="Le fond de carte IGN ne se charge pas ici. Sur le site public, il s'affichera normalement."});
   dline=L.polyline([],{color:"#0c1620",weight:4}).addTo(dmap);
   dmap.on("click",e=>{dpts.push({lat:e.latlng.lat,lon:e.latlng.lng});upd()});}
@@ -313,17 +316,17 @@ function upd(){dline.setLatLngs(dpts.map(p=>[p.lat,p.lon]));$("dcount").textCont
 $("dundo").addEventListener("click",()=>{dpts.pop();upd()});
 $("dclear").addEventListener("click",()=>{dpts=[];upd()});
 $("dok").addEventListener("click",()=>{if(dpts.length<2)return err("Posez au moins deux points.");meta=null;$("srcinfo").hidden=true;setTrack({name:"Trace dessinée",points:dpts.slice()},"Trace dessinée");fiche();$("go").scrollIntoView({behavior:"smooth",block:"center"})});
-$("file").addEventListener("change",e=>{if(e.target.files[0])readFile(e.target.files[0])});
+$("file").addEventListener("change",e=>{if(e.target.files[0]){Stats.ev("verifier/fichier");readFile(e.target.files[0])}});
 const drop=$("drop");
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
 drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
-$("demo").addEventListener("click",()=>{meta=null;$("srcinfo").hidden=true;
+$("demo").addEventListener("click",()=>{Stats.ev("verifier/exemple");meta=null;$("srcinfo").hidden=true;
  // Tracé simplifié pour la démonstration (col du Lautaret vers le col du Galibier), pas un itinéraire conseillé.
  setTrack({name:"Exemple",points:[{lat:45.0353,lon:6.4044},{lat:45.0420,lon:6.4110},{lat:45.0500,lon:6.4090},{lat:45.0560,lon:6.4030},{lat:45.0620,lon:6.4060},{lat:45.0642,lon:6.4078}]},"Trace d'exemple (tracé simplifié)");
 });
 
-$("go").addEventListener("click",run);$("rerun").addEventListener("click",run);
+$("go").addEventListener("click",()=>{Stats.ev("verifier/analyse");run()});$("rerun").addEventListener("click",run);
 async function run(){
  if(!track)return;if(editing)toggleEdit();
  $("go").disabled=true;$("progress").hidden=false;$("status").className="small";$("status").textContent="Lecture du relief IGN…";
@@ -370,7 +373,7 @@ $("undo").addEventListener("click",()=>{if(!undoStack.length)return;track.points
 
 // Export
 function fname(){return((track.name||"trace").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 _-]+/g," ").trim().replace(/\s+/g,"-").slice(0,60)||"trace")+".gpx"}
-$("gpx").addEventListener("click",()=>{
+$("gpx").addEventListener("click",()=>{Stats.ev("verifier/export-gpx");
  const b=bulletin(),pts=(!stale&&S)?S.map(s=>({lat:s.lat,lon:s.lon,z:s.z})):track.points;
  const w=(!stale?SEGS:[]).map(g=>{const s0=S[g.i0];const n=notes[noteKey(g)];
   return{lat:s0.lat,lon:s0.lon,z:s0.z,name:`Km ${km(g.d0)} · ${Math.round(g.slope)}° ${[...g.dirs].map(d=>FR[d]).join("/")}`,desc:[TN[g.tier],...g.reasons,n?"Note : "+n:""].filter(Boolean).join(". ")}});
@@ -379,7 +382,7 @@ $("gpx").addEventListener("click",()=>{
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  if(window.self!==window.top){$("dlnote").hidden=false;$("dlnote").textContent="Si rien ne se télécharge, c'est que cet aperçu bloque les téléchargements : sur le site public, le fichier GPX sera enregistré."}
 });
-$("copy").addEventListener("click",e=>{
+$("copy").addEventListener("click",e=>{Stats.ev("verifier/copier");
  const b=bulletin(),L1=[(track.name||"Trace")+" · "+$("sumsub").textContent];
  if(b)L1.push("Bulletin "+fd(b.date)+" : risque "+b.risque+(b.alt_limite?" au-dessus de "+b.alt_limite+" m":"")+", orientations "+b.orientations.map(o=>FR[o]).join(", "));
  if(stale)L1.push("(analyse à recalculer : trace modifiée)");
@@ -407,7 +410,7 @@ function render(b){
 }
 
 function drawMap(){
- if(!rmap){rmap=L.map("rmap");const Ly=IGNMap.layers(L);Ly.plan.addTo(rmap);Ly.pentes.addTo(rmap);
+ if(!rmap){rmap=L.map("rmap");const Ly=IGNMap.layers(L);IGNMap.switcher(L,rmap,Ly,k=>Stats.ev("verifier/fond",k));Ly.pentes.addTo(rmap);
   IGNMap.watchTiles(Ly.plan,()=>{$("status").textContent="Le fond de carte IGN ne se charge pas ici ; le calcul reste valable."})}
  if(lyr)rmap.removeLayer(lyr);lyr=L.layerGroup().addTo(rmap);
  let run=[S[0]],t=S[0].a.tier;

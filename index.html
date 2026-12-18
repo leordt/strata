@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="assets/site.css?v=9">
+<script src="assets/stats.js?v=9"></script>
 <style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
@@ -46,6 +47,7 @@ header.site.slim h1{font-size:20px}
 #res button:hover,#res button:focus-visible{background:var(--snow)}
 #res .n{grid-row:1/3;font:700 20px/36px "Barlow Condensed",sans-serif;height:36px;text-align:center;border-radius:8px;color:#0c1620}
 #res small{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pend{pointer-events:auto;margin:0;background:#fff7e6;border:1px solid #f2b44c;color:#3b2a06;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12)}.pend[hidden]{display:none}
 .pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .pill{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -84,6 +86,7 @@ header.site.slim h1{font-size:20px}
 .tile{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg);min-height:44px}
 .tile svg{width:22px;height:22px;color:var(--acc);margin-top:2px}.tile b{display:block;font-size:15px;line-height:1.2}.tile small{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
 .tile:hover,.tile:focus-visible{border-color:var(--acc)}
+.tiles .tile:nth-child(5){grid-column:1/-1}
 @media(max-width:360px){.tiles{grid-template-columns:1fr}}
 </style>
 </head>
@@ -99,6 +102,7 @@ header.site.slim h1{font-size:20px}
   <ul id="res" hidden></ul>
   <div class="pills" id="days" role="group" aria-label="Jour"></div>
   <div class="pills" id="regs" role="group" aria-label="Aller à une région"></div>
+  <p class="pend" id="pend" hidden></p>
  </div>
  <section id="sheet" aria-live="polite">
   <button class="grab" id="grab" type="button" aria-label="Agrandir ou réduire le panneau"><i></i></button>
@@ -107,7 +111,7 @@ header.site.slim h1{font-size:20px}
 </main>
 <nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js?v=9"></script>
+<script src="assets/map.js?v=10"></script>
 <script src="assets/common.js?v=9"></script>
 <script>
 {
@@ -120,9 +124,12 @@ const mobile=()=>matchMedia("(max-width:760px)").matches;
 const map=L.map("map",{zoomControl:!mobile(),attributionControl:true,minZoom:5,maxZoom:17}).setView([45.2,4.5],6);
 if(map.zoomControl)map.zoomControl.setPosition("bottomleft");
 fetch("assets/fond.json").then(r=>r.json()).then(g=>L.geoJSON(g,{interactive:false,style:f=>({color:"#8aa0b2",weight:1,fillColor:f.properties.fr?"#f4f7fa":"#e6ecf1",fillOpacity:1})}).addTo(map).bringToBack()).catch(()=>{});
-const Ly=IGNMap.layers(L);Ly.plan.addTo(map);
+const Ly=IGNMap.layers(L);let base=IGNMap.setBase(map,Ly,IGNMap.pref());
 let tilesOk=true;IGNMap.watchTiles(Ly.plan,()=>{tilesOk=false;note()});
 
+function nbM(){return D.massifs.filter(m=>m.centre).length||35}
+function cover(d){return new Set(D.bulletins.filter(b=>b.date===d).map(b=>b.massif)).size}
+function pend(){const es=[...document.querySelectorAll(".pend")];if(!es.length)return;const n=cover(day),N=nbM(),tom=rel(day).toLowerCase()==="demain";const t=n>=N?"":tom?`<b>Demain : ${n}/${N} massifs parus.</b> Météo-France publie vers 16 h ; la carte se complète vers 16 h 45. Les « ? » sont des bulletins pas encore sortis.`:`<b>${n}/${N} massifs ont un bulletin pour ce jour.</b> Les « ? » n'en ont pas encore.`;es.forEach(e=>{e.hidden=!t;e.innerHTML=t})}
 function dates(){return [...new Set(D.bulletins.map(b=>b.date))].sort().slice(-2)}
 function icon(id){
  const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<6?12:z<7?22:z<9?32:38;
@@ -152,16 +159,17 @@ function regionSummary(r){
  return (lv.length===1?"Risque "+lv[0]+" partout":"Risque "+lv[0]+" à "+lv[lv.length-1]+" · "+lv[lv.length-1]+" sur "+(hi.length>3?hi.slice(0,3).join(", ")+"…":hi.join(", ")))+".";
 }
 function overview(){
- const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
+ const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}" data-ev="accueil/tuile" data-evd="${h.split(".")[0]}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
  $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier demain ? Avalanche, météo, neige : tout au même endroit.</p>
   <p class="small" style="margin:4px 0 10px">Gratuit, sans compte, 35 massifs. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
-  <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}</div></div>
+  <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}${T("sortie.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.5-4 3-6 5.5-6s5 2 5.5 6M13.5 19c.4-3 2-4.5 3.5-4.5s3.2 1.5 3.6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Sortie en groupe","Plan A, plan B, tout le monde au courant")}</div></div>
   <h2 style="font-size:28px;margin:18px 0 0">Le risque ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
+  <p class="pend" hidden style="margin-top:8px"></p>
   <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte ou cherchez votre station : chaque zone est un massif du bulletin Météo-France.</p>
   <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
   <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
   <p class="note" id="nt"></p>
-  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a></p>`;
+  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a></p>`;pend();
  note();
 }
 function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
@@ -169,7 +177,7 @@ function note(){const n=$("nt");if(!n)return;n.textContent=!tilesOk?"Le fond de 
 
 function select(id,fly){
  const m=D.massifs.find(x=>x.id===id);if(!m)return;
- sel=id;draw();store.set("last",id);$("sheet").classList.remove("min");
+ sel=id;draw();store.set("last",id);Stats.ev("carte/massif");$("sheet").classList.remove("min");
  if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);
  if(fly&&m.centre){const z=Math.max(map.getZoom(),9),off=mobile()?Math.min($("sheet").offsetHeight||300,innerHeight*.46)/2:0;map.flyTo(map.unproject(map.project(m.centre,z).add([0,off]),z),z,{duration:.6})}
  const b=D.bulletins.find(x=>x.massif===id&&x.date===day)||latest(D,id),isF=favs.includes(id);
@@ -199,7 +207,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("res").query
 $("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("res").hidden=true;$("q").value="";$("q").blur();select(b.dataset.id,true)});
 document.addEventListener("click",e=>{if(!e.target.closest(".search,#res"))$("res").hidden=true});
 let me=null;
-$("geo").addEventListener("click",()=>{
+$("geo").addEventListener("click",()=>{Stats.ev("carte/localisation");
  if(!navigator.geolocation){showRes([],"Localisation indisponible sur cet appareil.");return}
  showRes([],"Localisation…");
  navigator.geolocation.getCurrentPosition(p=>{const h=[p.coords.latitude,p.coords.longitude];
@@ -213,21 +221,22 @@ $("geo").addEventListener("click",()=>{
 // Jours, régions, pentes
 function pills(){
  const ds=dates();
- $("days").innerHTML=ds.map(d=>`<button type="button" class="pill day" data-d="${d}" aria-pressed="${d===day}">${esc(rel(d))}</button>`).join("")+`<button type="button" class="pill" id="slp" aria-pressed="${slopesOn}">Pentes &gt; 30°</button>`;
+ setTimeout(pend);$("days").innerHTML=ds.map(d=>`<button type="button" class="pill day" data-d="${d}" aria-pressed="${d===day}">${esc(rel(d))}</button>`).join("")+`<button type="button" class="pill" id="slp" aria-pressed="${slopesOn}">Pentes &gt; 30°</button><button type="button" class="pill" id="sat" aria-pressed="${base==="ortho"}">Satellite</button>`;
  const R=D.regions||{};
  $("regs").innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" class="pill" data-r="${esc(k)}">${esc(v)}</button>`).join("");
 }
 $("days").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.id==="slp"){slopesOn=!slopesOn;if(zones)zones.setStyle(zstyle);slopesOn?Ly.pentes.addTo(map):map.removeLayer(Ly.pentes);if(slopesOn&&map.getZoom()<11&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,12)}pills();note();return}
- day=b.dataset.d;pills();draw();sel?select(sel,false):overview();
+ if(b.id==="sat"){base=IGNMap.setBase(map,Ly,base==="ortho"?"plan":"ortho");Stats.ev("carte/fond",base);if(base==="ortho"&&map.getZoom()<9&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,11)}pills();return}
+ if(b.id==="slp"){slopesOn=!slopesOn;Stats.ev("carte/pentes");if(zones)zones.setStyle(zstyle);slopesOn?Ly.pentes.addTo(map):map.removeLayer(Ly.pentes);if(slopesOn&&map.getZoom()<11&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,12)}pills();note();return}
+ day=b.dataset.d;Stats.ev("carte/jour");pills();draw();sel?select(sel,false):overview();
 });
 $("regs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ms=D.massifs.filter(m=>(m.region||"alpes")===b.dataset.r&&m.centre),ids=ms.map(m=>m.id);let bd=null;if(zones)zones.eachLayer(l=>{if(ids.includes(l.feature.properties.id))bd=bd?bd.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(!bd&&ms.length)bd=L.latLngBounds(ms.map(m=>m.centre)).pad(0.3);if(bd)map.flyToBounds(bd.pad(0.05),{duration:.6})});
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  D=j;const ds=dates();
  const t=new Date(),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)),today=Common.iso(t);
- day=ds.includes(tom)?tom:ds.includes(today)?today:ds[ds.length-1];
+ day=cover(tom)>=.8*nbM()?tom:ds.includes(today)?today:ds[ds.length-1];
  pills();
  (Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(drawZones);
  D.massifs.forEach(m=>{if(!m.centre)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
@@ -239,7 +248,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
  const first=!store.get("vu",false);store.set("vu",true);
  if(mobile())$("sheet").classList.toggle("min",!start&&!first);if(first&&!start)$("sheet").classList.add("first");
 }).catch(()=>{$("sh").innerHTML='<p>Impossible de charger les bulletins pour le moment.</p>'});
-$("about").addEventListener("click",()=>{if(sel){sel=null;draw();history.replaceState(null,"",location.pathname)}if(D)overview();$("sheet").classList.remove("min");$("sheet").scrollTop=0});
+$("about").addEventListener("click",()=>{Stats.ev("carte/a-propos");if(sel){sel=null;draw();history.replaceState(null,"",location.pathname)}if(D)overview();$("sheet").classList.remove("min");$("sheet").scrollTop=0});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==sel&&D.massifs.some(m=>m.id===h))select(h,true)});
 }
 </script>

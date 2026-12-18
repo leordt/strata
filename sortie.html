@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortie en groupe · La Bonne Trace</title>
+<meta name="description" content="Préparez une sortie de ski de randonnée en groupe : plan A et plan B, bulletin et météo à jour, niveau du groupe, matériel, heure de demi-tour, à partager dans WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Bonne Trace">
+<meta property="og:title" content="Sortie en groupe · La Bonne Trace">
+<meta property="og:description" content="Plan A, plan B, bulletin et météo à jour, niveau du groupe : la fiche de sortie à partager.">
+<meta property="og:image" content="https://labonnetrace.fr/icons/partage.png">
+<meta property="og:url" content="https://labonnetrace.fr/sortie.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0c1620">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
+nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
+.tabbar{display:none}
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+.wrapn{max-width:820px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);margin:0 0 12px}
+.card h3{font-size:24px;margin:0 0 4px}.card .sub{color:var(--soft);font-size:14px;margin:0 0 8px}
+.plan{border-top:6px solid var(--line)}.plan.ok{border-top-color:var(--r1)}.plan.prudence{border-top-color:var(--r3)}.plan.non{border-top-color:var(--r4)}.plan.hors{border-top-color:#c9d5de}
+.stat{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;color:#0c1620;margin-bottom:6px}
+.risk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;font:700 22px/1 "Barlow Condensed",sans-serif;color:#0c1620;vertical-align:middle;margin-inline-end:8px}
+.row{margin:8px 0 0}.row b{font-weight:600}
+.alert{border-radius:12px;padding:12px 14px;margin:0 0 12px;background:color-mix(in srgb,var(--r3) 20%,var(--bg));border:2px solid var(--r3);font-weight:600}
+.alert.up{background:color-mix(in srgb,var(--r4) 16%,var(--bg));border-color:var(--r4)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.acts .btn{display:inline-flex;align-items:center;text-decoration:none}
+table.grp{width:100%;border-collapse:collapse;font-size:15px}table.grp td,table.grp th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}table.grp th{font-size:13px;color:var(--soft);font-weight:600}
+.warn2{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.chk{list-style:none;padding:0;margin:6px 0}.chk li{margin:6px 0}.chk label{display:flex;gap:10px;align-items:flex-start}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+form .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+fieldset.pl{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}fieldset.pl legend{font:600 20px/1 "Barlow Condensed",sans-serif;padding:0 6px}
+.or{display:flex;flex-wrap:wrap;gap:6px 12px}.or label{display:inline-flex;gap:4px;align-items:center;min-height:32px}
+.mine{list-style:none;padding:0;margin:0}.mine li{margin:6px 0}
+.wxr{font-size:15px}.wxr .conf{font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin-inline-start:6px}.wxr .conf.inc{border-color:var(--r3)}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;margin:8px 0}.sig i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}.sig i.p3{background:var(--r4);color:#fff}.sig i.p2{background:var(--r3);color:#0c1620}.sig i.p1{background:var(--line);color:var(--ink)}.sig small{grid-column:2;color:var(--soft);font-size:13px}
+.verdict{font-weight:700;margin:6px 0 2px}.verdict.v3{color:light-dark(#b3261e,#ff8a80)}.verdict.v2{color:light-dark(#9a5b00,#ffb04d)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}.days div{flex:0 0 auto;min-width:74px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;text-align:center}.days div.j{border:2px solid var(--ink)}.days b{display:block;font-size:13px}.days .c{font-size:11px;color:var(--soft)}
+dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(12,22,32,.5)}dialog form{padding:18px}
+</style>
+<script src="assets/stats.js?v=9"></script>
+</head>
+<body>
+<header class="site band">
+ <div class="wrap">
+  <div class="top"><h1 style="margin:0"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="34" height="34"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a></h1><nav class="site" aria-label="Pages"><a href="index.html" title="Carte des massifs et du risque">Carte</a><a href="bulletin.html" title="Bulletin détaillé d'un massif">Bulletin</a><a href="itineraire.html" title="Vérifier un itinéraire">Vérifier</a><a href="sorties.html" title="Trouver une sortie">Trouver</a><a href="apprendre.html" title="Formation, glossaire et aide">Apprendre</a></nav></div>
+  <p class="lead" id="lead">Sortie en groupe</p>
+  <p id="sublead">Préparez la sortie ensemble : plan A, plan B, bulletin et météo à jour, niveau du groupe. Une fiche, un lien à partager dans WhatsApp.</p>
+ </div>
+</header>
+
+<main class="band"><div class="wrapn">
+ <section id="vform">
+  <div id="mine"></div>
+  <form id="f" autocomplete="off">
+   <div class="grid2">
+    <div class="field"><label for="ft">Nom de la sortie</label><input id="ft" placeholder="Sortie du samedi"></div>
+    <div class="field"><label for="fd">Date</label><input id="fd" type="date" required></div>
+    <div class="field"><label for="fh">Rendez-vous (heure)</label><input id="fh" type="time" value="07:00"></div>
+    <div class="field"><label for="frv">Rendez-vous (lieu)</label><input id="frv" placeholder="Parking du village, covoiturage…"></div>
+    <div class="field"><label for="forg">Organisateur</label><input id="forg" placeholder="Votre prénom"></div>
+    <div class="field"><label for="fdt">Heure de demi-tour</label><input id="fdt" type="time" value="12:30"></div>
+   </div>
+   <fieldset class="pl"><legend>Plan A</legend><div id="pf_a"></div></fieldset>
+   <fieldset class="pl"><legend>Plan B (moins engagé)</legend><div id="pf_b"></div></fieldset>
+   <div class="field"><label for="fn">Points de décision, consignes</label><textarea id="fn" rows="3" style="font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)" placeholder="Ex. : on décide au col à 10h30 ; un par un dans la combe finale."></textarea></div>
+   <fieldset class="pl"><legend>Le groupe</legend><p class="small" style="margin:0 0 6px">Ajoutez les participants au fil de leurs réponses dans WhatsApp. Le niveau du groupe se cale sur le moins à l'aise.</p><div id="fg"></div><button type="button" class="btn" id="fgadd">+ Ajouter un participant</button></fieldset>
+   <div class="acts"><button type="submit" class="btn primary" id="fsave">Créer la fiche</button><button type="button" class="btn" id="fcancel" hidden>Annuler</button></div>
+   <p class="small" id="fst" aria-live="polite"></p>
+  </form>
+ </section>
+
+ <section id="vview" hidden>
+  <div id="alerts"></div>
+  <div class="card" id="anti" hidden><h3>D'ici la sortie</h3><p class="sub" id="antisub"></p><div id="antibody"><p class="small">Analyse des prévisions…</p></div></div>
+  <div class="acts"><button type="button" class="btn primary" id="share">Partager dans le groupe</button><button type="button" class="btn" id="reply">Répondre</button><button type="button" class="btn" id="edit">Modifier</button><button type="button" class="btn" id="ics" title="Ajoute la sortie à votre agenda, avec un rappel à J-3 et la veille à 18h">📅 Ajouter à mon agenda</button></div>
+  <div id="plans"></div>
+  <div class="card"><h3>Le groupe</h3><div id="grp"></div></div>
+  <div class="card"><h3>Décisions</h3><div id="dec"></div></div>
+  <div class="card"><h3>Briefing du matin</h3><p class="sub">À cocher sur place, avant de partir.</p><ul class="chk" id="brief"></ul></div>
+  <p class="small">Les conditions de cette fiche se mettent à jour à chaque ouverture. Elles résument le bulletin et la météo : elles ne disent jamais qu'une pente est sûre. <a href="aide.html#methode-meteo">Méthode météo</a>.</p>
+ </section>
+</div></main>
+
+<dialog id="dlg"><form method="dialog" id="rf">
+ <h3 style="font-size:26px;margin:0 0 10px">Répondre au groupe</h3>
+ <div class="grid2">
+  <div class="field"><label for="rn">Prénom</label><input id="rn" required></div>
+  <div class="field"><label for="rp">Je viens ?</label><select id="rp"><option>Je viens</option><option>Peut-être</option><option>Je ne viens pas</option></select></div>
+  <div class="field"><label for="rl">Mon niveau (cotation max)</label><select id="rl"><option value="1">1 · moins de 30°</option><option value="2" selected>2 · jusqu'à 35°</option><option value="3">3 · jusqu'à 40°</option><option value="4">4 · jusqu'à 45°</option><option value="5">5 · au-delà</option></select></div>
+ </div>
+ <div class="or" style="margin:10px 0"><label><input type="checkbox" id="rdva" checked> DVA</label><label><input type="checkbox" id="rpel" checked> Pelle</label><label><input type="checkbox" id="rson" checked> Sonde</label></div>
+ <div class="field"><label for="rplan">Ma préférence</label><select id="rplan"><option>Plan A</option><option>Plan B</option><option>Indifférent</option></select></div>
+ <p class="small">Le site prépare votre message ; vous l'envoyez vous-même dans le groupe. Rien n'est enregistré chez nous.</p>
+ <div class="acts"><button class="btn primary" value="ok">Préparer le message</button><button class="btn" value="no" formnovalidate>Annuler</button></div>
+</form></dialog>
+
+<footer class="site band"><div class="wrap"><p class="warn">Une fiche de sortie aide à se préparer ensemble. Sur place, chacun peut dire « je ne le sens pas » : un seul doute suffit pour passer au plan B.</p></div></footer>
+<nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
+<script src="assets/terrain.js?v=9"></script>
+<script src="assets/reco.js?v=9"></script>
+<script src="assets/common.js?v=9"></script>
+<script>
+{
+const {COL,LV,FR,esc,store}=Common;
+const $=id=>document.getElementById(id);
+const ORS=["N","NE","E","SE","S","SW","W","NW"];
+let D=null,MG=null,S=null,editing=false;
+["a","b"].forEach(k=>$("pf_"+k).innerHTML=planFields(k));
+const isoD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>isoD(new Date()),addDays=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return isoD(d)};
+const daysTo=s=>Math.round((new Date(s+"T12:00")-new Date(today()+"T12:00"))/864e5);
+const fdl=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+// La fiche tient tout entière dans l'adresse : rien n'est stocké sur un serveur.
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const dec=t=>{try{const s=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))}catch(e){return null}};
+const link=()=>location.origin+location.pathname+"#s="+enc(S);
+
+Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null),Common.loadMassifs()]).then(([d,g])=>{D=d;MG=g;fillMassifs();route()});
+
+function fillMassifs(){["a","b"].forEach(k=>{$("m"+k).innerHTML=`<option value="">Massif (détecté avec un lien Camptocamp)</option>`+(D?D.massifs.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join(""):"")})}
+function route(){
+ const h=location.hash;
+ if(h.startsWith("#s=")){S=dec(h.slice(3));if(S){remember();view();return}}
+ S=null;form();
+}
+addEventListener("hashchange",route);
+
+// --- Mes sorties (sur cet appareil)
+function remember(){const l=store.get("sorties",[]).filter(x=>x.t!==S.t||x.d!==S.d);l.unshift({t:S.t||"Sortie",d:S.d,h:location.hash});store.set("sorties",l.slice(0,12))}
+function mine(){const l=store.get("sorties",[]).filter(x=>x.d>=addDays(today(),-7));$("mine").innerHTML=l.length?`<div class="card"><h3>Mes sorties</h3><ul class="mine">${l.map(x=>`<li><a href="sortie.html${esc(x.h)}">${esc(x.t)}</a> · ${esc(fdl(x.d))}</li>`).join("")}</ul></div>`:""}
+
+// --- Formulaire
+function planFields(k){return `<div class="field"><label for="u${k}">Lien Camptocamp</label><input id="u${k}" inputmode="url" placeholder="https://www.camptocamp.org/routes/…"></div>
+<p class="small" style="margin:6px 0">Ou sans lien :</p><div class="grid2"><div class="field"><label for="n${k}">Nom</label><input id="n${k}" placeholder="Sommet, voie"></div><div class="field"><label for="m${k}">Massif</label><select id="m${k}"></select></div><div class="field"><label for="z${k}">Altitude max (m)</label><input id="z${k}" type="number" min="500" max="4800" step="50"></div><div class="field"><label for="r${k}">Cotation ski</label><select id="r${k}"><option value="">?</option>${["1.1","1.2","1.3","2.1","2.2","2.3","3.1","3.2","3.3","4.1","4.2","4.3","5.1"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+<div class="or" style="margin-top:8px" id="o${k}">${ORS.map(o=>`<label><input type="checkbox" value="${o}"> ${FR[o]}</label>`).join("")}</div>`}
+let G=[];
+function grpRows(){$("fg").innerHTML=G.map((p,i)=>`<div class="grid2" style="margin-bottom:8px;align-items:end" data-i="${i}"><div class="field"><label>Prénom</label><input data-f="n" value="${esc(p.n)}"></div><div class="field"><label>Niveau</label><select data-f="l">${[1,2,3,4,5].map(n=>`<option${n==p.l?" selected":""}>${n}</option>`).join("")}</select></div><div class="or"><label><input type="checkbox" data-f="dva"${p.dva?" checked":""}> DVA</label><label><input type="checkbox" data-f="pel"${p.pel?" checked":""}> Pelle</label><label><input type="checkbox" data-f="son"${p.son?" checked":""}> Sonde</label><button type="button" class="btn" data-del="${i}" aria-label="Retirer">✕</button></div></div>`).join("")}
+$("fgadd").onclick=()=>{G.push({n:"",l:2,dva:true,pel:true,son:true});grpRows()};
+$("fg").addEventListener("input",e=>{const row=e.target.closest("[data-i]");if(!row)return;const p=G[+row.dataset.i],f=e.target.dataset.f;p[f]=e.target.type==="checkbox"?e.target.checked:f==="l"?+e.target.value:e.target.value});
+$("fg").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){G.splice(+d.dataset.del,1);grpRows()}});
+function form(){
+ editing=!!S;$("vform").hidden=false;$("vview").hidden=true;mine();
+ $("lead").textContent=editing?"Modifier la sortie":"Sortie en groupe";
+ const q=new URLSearchParams(location.search),s=S||{};
+ $("ft").value=s.t||"";$("fd").value=s.d||addDays(today(),1);$("fh").value=s.h||"07:00";$("frv").value=s.rv||"";$("forg").value=s.org||store.get("prenom","");$("fdt").value=s.dt||"12:30";$("fn").value=s.no||"";
+ ["a","b"].forEach(k=>{const p=s[k]||{};$("u"+k).value=p.u||(k==="a"&&q.get("lien")||"");$("n"+k).value=p.u?"":p.n||"";$("m"+k).value=p.u?"":p.m||"";$("z"+k).value=p.u?"":p.zmax||"";$("r"+k).value=p.u?"":p.r||"";$("o"+k).querySelectorAll("input").forEach(c=>c.checked=!p.u&&(p.o||[]).includes(c.value))});
+ G=(s.g||[]).map(x=>({...x}));grpRows();
+ $("fsave").textContent=editing?"Enregistrer":"Créer la fiche";$("fcancel").hidden=!editing;$("fst").textContent="";
+}
+$("fcancel").onclick=()=>view();
+async function readPlan(k){
+ const u=$("u"+k).value.trim();
+ if(u){const id=(u.match(/camptocamp\.org\/routes\/(\d+)/)||[])[1];if(!id)throw new Error("Le lien du plan "+k.toUpperCase()+" n'est pas une fiche Camptocamp.");
+  const doc=await (await fetch("https://api.camptocamp.org/routes/"+id)).json(),r=Reco.route(doc);
+  const m=r.pt&&MG?Common.massifAt(MG,r.pt.lat,r.pt.lon):null;
+  return{n:r.name,u:r.page,m,zmin:r.zmin,zmax:r.zmax,o:r.orientations,r:r.rating,e:r.expo,p:r.pt?[+r.pt.lat.toFixed(4),+r.pt.lon.toFixed(4)]:null};}
+ const n=$("n"+k).value.trim();if(!n)return null;
+ const m=$("m"+k).value||null,ms=m&&D?D.massifs.find(x=>x.id===m):null;
+ return{n,u:null,m,zmax:+$("z"+k).value||null,o:[...$("o"+k).querySelectorAll("input:checked")].map(c=>c.value),r:$("r"+k).value||null,p:ms&&ms.centre?ms.centre:null};
+}
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();$("fsave").disabled=true;$("fst").textContent="Lecture des fiches…";
+ try{
+  const a=await readPlan("a"),b=await readPlan("b");if(!a)throw new Error("Indiquez au moins le plan A.");
+  store.set("prenom",$("forg").value.trim());
+  S={v:1,t:$("ft").value.trim()||"Sortie du "+fdl($("fd").value),d:$("fd").value,h:$("fh").value,rv:$("frv").value.trim(),org:$("forg").value.trim(),dt:$("fdt").value,no:$("fn").value.trim(),a,b,g:G.filter(p=>p.n.trim()),cr:(S&&S.cr)||today()};
+  Stats.ev(editing?"sortie/modifiee":"sortie/creee");S.snap=snap();location.hash="s="+enc(S);
+ }catch(err){$("fst").textContent=err.message||"Impossible de lire la fiche Camptocamp pour le moment.";}
+ finally{$("fsave").disabled=false}
+});
+
+// --- Conditions
+function bulletinFor(p,date){
+ if(!D||!p||!p.m)return{b:null,kind:"none"};
+ const l=D.bulletins.filter(x=>x.massif===p.m).sort((x,y)=>x.date<y.date?1:-1);
+ const b=l.find(x=>x.date===date);if(b)return{b,kind:"jour"};
+ if(l[0]&&l[0].tendance&&l[0].tendance.date===date)return{b:{...l[0],risque:l[0].tendance.risque},kind:"tendance",last:l[0]};
+ return{b:null,kind:date>((l[0]||{}).date||"")?"avant":"none",last:l[0]};
+}
+function routeObj(p){return{name:p.n,orientations:p.o||[],zmax:p.zmax,zmin:p.zmin,rating:p.r,expo:p.e}}
+function snap(){const o={};["a","b"].forEach(k=>{const p=S[k];if(!p)return;const x=bulletinFor(p,S.d);if(x.b){const c=Reco.classify(routeObj(p),x.b);o[k]={lv:c.level,st:c.status,k:x.kind}}});return o}
+const ST={ok:"Compatible avec le bulletin",prudence:"Possible avec prudence",non:"Déconseillé avec ce bulletin",hors:"Pas de bulletin"},SC={ok:"#9be15d",prudence:"#ff9a1f",non:"#ff3b2f",hors:"#c9d5de"};
+
+// Météo : AROME (Météo-France) comparé à ICON et ECMWF via Open-Meteo, entre 8h et 14h. Voir aide.html#methode-meteo.
+const MODELS=["meteofrance_seamless","icon_seamless","ecmwf_ifs025"],HV="cloud_cover,cloud_cover_mid,cloud_cover_high,precipitation,snowfall,wind_gusts_10m,freezing_level_height";
+function pickModel(h,m){if(!h)return null;if(!m)return h;const o={time:h.time};let n=0;HV.split(",").forEach(k=>{const v=h[k+"_"+m];if(v){o[k]=v;n++}});return n?o:null}
+async function meteo(pts,day){
+ const q=(models)=>{const p={latitude:pts.map(x=>x.p[0]).join(","),longitude:pts.map(x=>x.p[1]).join(","),elevation:pts.map(x=>x.zmax?Math.round(((x.zmin||x.zmax)+x.zmax)/2):"nan").join(","),hourly:HV,timezone:"Europe/Paris",start_date:day,end_date:day};if(models)p.models=models.join(",");return "https://api.open-meteo.com/v1/forecast?"+new URLSearchParams(p)};
+ for(const models of [MODELS,["meteofrance_seamless"],null]){
+  try{const r=await fetch(q(models));if(!r.ok)continue;let j=await r.json();if(!Array.isArray(j))j=[j];
+   return j.map(x=>{const sums=(models||[null]).map(m=>Reco.meteoResume(pickModel(x.hourly,m),day)).filter(Boolean);if(!sums.length)return null;const sc=sums.map(s=>s.score),sp=Math.max(...sc)-Math.min(...sc);return{...sums[0],conf:sums.length<2?null:sp<=1?"Prévision fiable":sp<=2?"Assez fiable":"Incertaine"}})}catch(e){}
+ }
+ return null;
+}
+
+function view(){
+ if(!S)return form();
+ $("vform").hidden=true;$("vview").hidden=false;Stats.ev("sortie/ouverte");
+ $("lead").textContent=S.t;
+ $("sublead").textContent=fdl(S.d)+(S.h?" · rendez-vous "+S.h.replace(":","h"):"")+(S.rv?" · "+S.rv:"")+(S.org?" · organisé par "+S.org:"");
+ document.title=S.t+" · La Bonne Trace";
+ const n=daysTo(S.d);
+ const al=[];
+ if(n<0)al.push(["","Cette sortie est passée."]);
+ const now=snap();
+ ["a","b"].forEach(k=>{const o=S.snap&&S.snap[k],c=now[k];if(o&&c&&(o.lv!==c.lv||o.st!==c.st))al.push([c.lv>o.lv?"up":"",`Plan ${k.toUpperCase()} : le risque est passé de ${o.lv} à ${c.lv} depuis la création de la fiche (${ST[c.st].toLowerCase()}).`])});
+ $("alerts").innerHTML=al.map(([c,t])=>`<div class="alert ${c}">${esc(t)}</div>`).join("");
+ $("plans").innerHTML=["a","b"].filter(k=>S[k]).map(k=>{
+  const p=S[k],x=bulletinFor(p,S.d),ms=D&&p.m?D.massifs.find(m=>m.id===p.m):null;
+  const c=x.b?Reco.classify(routeObj(p),x.b):null,st=c?c.status:"hors";
+  let bl;
+  if(c)bl=`<div class="row"><span class="risk" style="background:${COL[c.level]}">${c.level}</span><span class="stat" style="background:${SC[st]}">${ST[st]}</span>${x.kind==="tendance"?`<p class="small" style="margin:4px 0 0">Bulletin du ${esc(fdl(S.d))} pas encore paru : tendance annoncée par le bulletin précédent.</p>`:""}<ul style="margin:6px 0 0;padding-inline-start:20px;font-size:15px">${c.why.map(w=>`<li>${esc(w.replace(/\b(SW|NW|W)\b/g,m=>FR[m]))}</li>`).join("")}</ul></div>`;
+  else if(x.kind==="avant")bl=`<p class="row">Le bulletin du ${esc(fdl(S.d))} paraîtra la veille vers 16h.${x.last?` Aujourd'hui, le massif est en risque <b>${x.last.risque}</b>${x.last.tendance?`, tendance ${x.last.tendance.risque} pour le ${esc(new Date(x.last.tendance.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))}`:""}. La fiche se mettra à jour toute seule.`:""}</p>`;
+  else bl=`<p class="row small">Pas de bulletin pour ce secteur et ce jour.</p>`;
+  const facts=[p.r?"cotation "+p.r:"",p.zmax?"jusqu'à "+p.zmax+" m":"",(p.o||[]).length?p.o.map(o=>FR[o]).join(", "):"",ms?ms.nom:""].filter(Boolean).join(" · ");
+  return `<div class="card plan ${st}"><p class="sub" style="margin:0">Plan ${k.toUpperCase()}</p><h3>${p.u?`<a href="${esc(p.u)}">${esc(p.n)}</a>`:esc(p.n)}</h3><p class="sub">${esc(facts)}</p>${bl}<p class="row wxr" id="wx${k}">${p.p&&n>=0&&n<=15?"Météo : chargement…":n>15?"Météo : disponible à 15 jours de la sortie.":""}</p><div class="acts">${p.u?`<a class="btn" href="itineraire.html?lien=${encodeURIComponent(p.u)}">Analyser pente par pente</a>`:""}${p.m?`<a class="btn" href="bulletin.html#${esc(p.m)}">Bulletin du massif</a>`:""}</div></div>`}).join("");
+ const pts=["a","b"].filter(k=>S[k]&&S[k].p).map(k=>({k,...S[k]}));
+ if(pts.length&&n>=0&&n<=15)meteo(pts,S.d).then(res=>pts.forEach((p,i)=>{const w=res&&res[i],el=$("wx"+p.k);if(!el)return;el.innerHTML=w?`<b>${esc(w.label)}</b> de 8h à 14h${w.g!=null?" · rafales "+w.g+" km/h":""}${w.iso?" · iso 0 : "+w.iso+" m":""}${w.conf?`<span class="conf ${w.conf==="Incertaine"?"inc":""}">${w.conf}</span>`:""}${n>=3?`<br><span class="small">À ${n} jours, la prévision reste indicative : elle s'affinera chaque jour.</span>`:""}`:"Météo indisponible pour le moment."}));
+ anticipate(n);
+ // Groupe
+ const g=S.g||[],min=g.length?Math.min(...g.map(p=>+p.l||2)):null;
+ const ri=p=>p&&p.r?Reco.ratingInt(p.r):null;
+ const w=[];["a","b"].forEach(k=>{const r=ri(S[k]);if(min!=null&&r!=null&&r>min)w.push(`Plan ${k.toUpperCase()} (cotation ${S[k].r}) au-dessus du niveau du groupe (${min}).`)});
+ g.filter(p=>!(p.dva&&p.pel&&p.son)).forEach(p=>w.push(`${p.n} : matériel incomplet (${["DVA","pelle","sonde"].filter((x,i)=>![p.dva,p.pel,p.son][i]).join(", ")}).`));
+ $("grp").innerHTML=g.length?`<table class="grp"><tr><th>Prénom</th><th>Niveau</th><th>Matériel</th></tr>${g.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.l}</td><td>${p.dva&&p.pel&&p.son?"DVA · pelle · sonde ✓":`<span class="warn2">incomplet</span>`}</td></tr>`).join("")}</table><p class="row"><b>Niveau du groupe : ${min}</b> (le moins à l'aise donne le niveau)</p>${w.map(x=>`<p class="row warn2">⚠ ${esc(x)}</p>`).join("")}`:`<p class="small">Personne n'est encore inscrit. Les participants répondent dans WhatsApp avec le bouton « Répondre » ; l'organisateur les ajoute avec « Modifier ».</p>`;
+ $("dec").innerHTML=`<p class="row"><b>Heure de demi-tour :</b> ${esc((S.dt||"—").replace(":","h"))}</p>${S.b?`<p class="row"><b>Plan B :</b> ${esc(S.b.n)}, si un seul membre du groupe a un doute.</p>`:""}${S.no?`<p class="row">${esc(S.no)}</p>`:""}`;
+ const bk="brief-"+(S.t+S.d).replace(/\W/g,"").slice(0,40),bs=store.get(bk,{});
+ $("brief").innerHTML=["Bulletin du jour relu (paru la veille vers 16h, parfois corrigé le matin)","Météo du jour vérifiée","Test des DVA de tout le groupe","Plan B et heure de demi-tour rappelés à tous","Chacun sait qu'il peut dire « je ne le sens pas »"].map((t,i)=>`<li><label><input type="checkbox" data-k="${i}"${bs[i]?" checked":""}> ${esc(t)}</label></li>`).join("");
+ $("brief").onchange=e=>{const v=store.get(bk,{});v[e.target.dataset.k]=e.target.checked;store.set(bk,v)};
+}
+
+// --- Anticipation (de J-15 à J) : prévisions d'ensemble ECMWF (51 scénarios) via Open-Meteo.
+// On compte la part des scénarios qui donnent un signal rédhibitoire. Seuils et méthode : aide.html#methode-meteo.
+const EV="snowfall,precipitation,freezing_level_height,wind_gusts_10m";
+async function ensemble(pts,start,end){
+ const q={latitude:pts.map(x=>x.p[0]).join(","),longitude:pts.map(x=>x.p[1]).join(","),elevation:pts.map(x=>x.zmax?Math.round(((x.zmin||x.zmax)+x.zmax)/2):"nan").join(","),hourly:EV,models:"ecmwf_ifs025",timezone:"Europe/Paris",start_date:start,end_date:end};
+ const r=await fetch("https://ensemble-api.open-meteo.com/v1/ensemble?"+new URLSearchParams(q));if(!r.ok)throw r.status;let j=await r.json();return Array.isArray(j)?j:[j];
+}
+function members(h,v){return Object.keys(h).filter(k=>k===v||new RegExp("^"+v+"_member\\d+$").test(k)).map(k=>h[k])}
+const pct=(a,f)=>a.length?Math.round(a.filter(f).length/a.length*100):null;
+const med=a=>{const b=[...a].filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:null};
+function analyse(h,p,day){
+ const T=h.time,idx=(from,to)=>T.map((t,i)=>[t,i]).filter(([t])=>t>=from&&t<to).map(x=>x[1]);
+ const D0=day+"T08:00",W3=addDays(day,-3)+"T08:00",W2=addDays(day,-2)+"T08:00",J=idx(day+"T08:00",day+"T15:00"),A3=idx(W3,D0),A2=idx(W2,D0);
+ const sn=members(h,"snowfall"),pr=members(h,"precipitation"),fz=members(h,"freezing_level_height"),gu=members(h,"wind_gusts_10m");
+ const n=Math.min(sn.length||99,pr.length||99,fz.length||99,gu.length||99);if(!n||n===99)return null;
+ const zmid=p.zmax?Math.round(((p.zmin||p.zmax-800)+p.zmax)/2):1800,ztop=p.zmax||2400;
+ const M=[];for(let m=0;m<n;m++){
+  const s3=A3.reduce((a,i)=>a+(sn[m]?sn[m][i]||0:0),0);
+  const wsn=A3.filter(i=>(sn[m][i]||0)>=0.2).reduce((a,i)=>Math.max(a,gu[m][i]||0),0);
+  const rain=A2.filter(i=>(fz[m][i]||0)>zmid).reduce((a,i)=>a+(pr[m][i]||0),0);
+  const iso=J.reduce((a,i)=>Math.max(a,fz[m][i]||0),0),gj=J.reduce((a,i)=>Math.max(a,gu[m][i]||0),0);
+  M.push({s3,wsn,rain,iso,gj});}
+ const sig=[];
+ const add=(id,t,P,detail,nogo)=>{if(P!=null&&P>=10)sig.push({id,t,P,detail,nogo})};
+ add("neige","Fortes chutes de neige",pct(M,x=>x.s3>=30),`≈ ${Math.round(med(M.map(x=>x.s3)))} cm attendus en 3 jours avant la sortie (scénario médian)`,true);
+ add("vent","Neige et vent fort ensemble",pct(M,x=>x.s3>=15&&x.wsn>=50),"Des plaques à vent se forment pendant les chutes",true);
+ add("pluie","Pluie sur la neige",pct(M,x=>x.rain>=3),`Pluie au-dessus de ${zmid} m dans les 2 jours avant la sortie`,true);
+ add("redoux","Redoux le jour J",pct(M,x=>x.iso>=ztop+300),`Isotherme 0 °C au-dessus de ${ztop+300} m en journée dans ces scénarios : neige humide, coulées possibles`,false);
+ add("tempete","Vent tempétueux le jour J",pct(M,x=>x.gj>=70),`Rafales médianes ${Math.round(med(M.map(x=>x.gj)))} km/h entre 8h et 15h`,false);
+ // Résumé jour par jour jusqu'à la sortie (médiane et dispersion des scénarios).
+ const days=[];for(let d=today();d<=day;d=addDays(d,1)){const I=idx(d+"T00:00",addDays(d,1)+"T00:00");if(!I.length)continue;
+  const sd=Array.from({length:n},(_,m)=>I.reduce((a,i)=>a+(sn[m][i]||0),0)),gd=Array.from({length:n},(_,m)=>I.reduce((a,i)=>Math.max(a,gu[m][i]||0),0)),fd2=Array.from({length:n},(_,m)=>I.reduce((a,i)=>Math.max(a,fz[m][i]||0),0));
+  const q=(a,f)=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(f*(b.length-1))]},spread=q(sd,.9)-q(sd,.1);
+  days.push({d,sn:Math.round(med(sd)),sn90:Math.round(q(sd,.9)),g:Math.round(med(gd)),iso:Math.round(med(fd2)/100)*100,conf:spread<=5?"fiable":spread<=15?"assez fiable":"incertain"})}
+ return{sig,days,n};
+}
+function verdict(sig,bul,planB){
+ const no=sig.filter(x=>x.nogo&&x.P>=50),maybe=sig.filter(x=>x.P>=30);
+ if(bul&&bul.lv>=4)return["v3","Risque "+bul.lv+" annoncé : sortie fortement compromise. Le bulletin passe avant tout."];
+ if(no.length)return["v3",planB?"Probablement compromis aussi : pensez à reporter, ou à un terrain peu raide.":"Probablement compromis : préparez sérieusement le plan B."];
+ if(maybe.length)return["v2","À surveiller : la situation peut basculer d'ici la sortie."];
+ return["v1","Rien d'alarmant à ce jour dans les prévisions."];
+}
+async function anticipate(n){
+ const box=$("anti");if(n<0||n>14){box.hidden=true;return}
+ box.hidden=false;$("antisub").textContent=n===0?"Le jour J : ce que disent les scénarios pour aujourd'hui.":`J-${n} : ce que disent les 51 scénarios du modèle européen ECMWF. La fiche se met à jour à chaque ouverture.`;
+ const pts=["a","b"].filter(k=>S[k]&&S[k].p).map(k=>({k,...S[k]}));if(!pts.length){$("antibody").innerHTML=`<p class="small">Indiquez un massif ou un lien Camptocamp pour analyser les prévisions.</p>`;return}
+ let res=null;try{res=await ensemble(pts,today(),S.d)}catch(e){}
+ if(!res){$("antibody").innerHTML=`<p class="small">Prévisions d'ensemble indisponibles pour le moment.</p>`;return}
+ const lvl=x=>x.P>=60?["p3","Probable"]:x.P>=30?["p2","Possible"]:["p1","Peu probable"];
+ $("antibody").innerHTML=pts.map((p,i)=>{const r=res[i]&&res[i].hourly?analyse(res[i].hourly,p,S.d):null;if(!r)return`<p class="small">Plan ${p.k.toUpperCase()} : prévisions incomplètes.</p>`;
+  const x=bulletinFor(p,S.d),bul=x.b?{lv:x.b.risque}:x.last&&x.last.tendance&&x.last.tendance.date===S.d?{lv:x.last.tendance.risque}:null;
+  const [vc,vt]=verdict(r.sig,bul,p.k==="b");
+  return `<div style="margin-top:10px"><p class="sub" style="margin:0">Plan ${p.k.toUpperCase()} · ${esc(p.n)}</p><p class="verdict ${vc}">${esc(vt)}</p>${r.sig.sort((a,b)=>b.P-a.P).map(sg=>{const [c,l]=lvl(sg);return `<div class="sig"><i class="${c}">${l} · ${sg.P} %</i><span><b>${esc(sg.t)}</b>${sg.nogo?" · signal rédhibitoire":""}</span><small>${esc(sg.detail)}</small></div>`}).join("")||`<p class="small">Aucun signal rédhibitoire dans plus de 10 % des scénarios.</p>`}
+  ${i===0?`<div class="days">${r.days.map(d=>`<div class="${d.d===S.d?"j":""}"><b>${d.d===today()?"Auj.":new Date(d.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})}</b>❄️ ${d.sn} cm${d.sn90>d.sn+4?` <span class="c">(jusqu'à ${d.sn90})</span>`:""}<br>💨 ${d.g} km/h<br>0 °C ${d.iso} m<br><span class="c">${d.conf}</span></div>`).join("")}</div><p class="small" style="margin:0">Neige : scénario médian, et 1 scénario sur 10 au-dessus de « jusqu'à ». Fiabilité selon l'écart entre scénarios.</p>`:""}</div>`}).join("");
+}
+function ics(){
+ const d=S.d.replace(/-/g,""),hm=(S.h||"07:00").replace(":",""),start=d+"T"+hm+"00",end=d+"T"+String(Math.min(23,+hm.slice(0,2)+8)).padStart(2,"0")+hm.slice(2)+"00";
+ const hrs=(new Date(S.d+"T"+(S.h||"07:00"))-new Date(addDays(S.d,-1)+"T18:00"))/36e5;
+ const esc2=t=>String(t).replace(/[,;\\]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+ const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//La Bonne Trace//Sortie//FR","BEGIN:VEVENT","UID:"+enc({t:S.t,d:S.d}).slice(0,40)+"@labonnetrace.fr","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+esc2("⛰️ "+S.t),"LOCATION:"+esc2(S.rv||""),"DESCRIPTION:"+esc2("Fiche à jour (bulletin, météo, groupe) : "+link()),"URL:"+link(),
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2("J-3 : regardez la fiche "+S.t),"TRIGGER:-P3D","END:VALARM",
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2("Le bulletin de demain est paru : décision pour "+S.t),"TRIGGER:-PT"+Math.round(hrs)+"H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download=(S.t||"sortie").replace(/[^\p{L}\p{N} _-]/gu,"").trim()+".ics";document.body.appendChild(a);a.click();a.remove();
+}
+// --- Partage et réponses (via WhatsApp ou le partage du téléphone)
+function sendText(t){
+ if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
+ open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+}
+$("share").onclick=()=>{Stats.ev("sortie/partage");const a=S.a;sendText(`⛰️ ${S.t} · ${fdl(S.d)}${S.h?" · RDV "+S.h.replace(":","h"):""}${S.rv?" · "+S.rv:""}\nPlan A : ${a.n}${S.b?"\nPlan B : "+S.b.n:""}\nBulletin, météo et groupe à jour ici 👉 ${link()}`)};
+$("edit").onclick=()=>form();
+$("ics").onclick=()=>{Stats.ev("sortie/agenda");ics()};
+$("reply").onclick=()=>{$("rn").value=store.get("prenom","");try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}};
+$("dlg").addEventListener("close",()=>{if($("dlg").returnValue!=="ok"||!$("rn").value.trim())return;Stats.ev("sortie/reponse");store.set("prenom",$("rn").value.trim());
+ const mat=["DVA","pelle","sonde"].filter((x,i)=>[$("rdva"),$("rpel"),$("rson")][i].checked);
+ sendText(`${$("rp").value} : ${$("rn").value.trim()} · niveau ${$("rl").value} · ${mat.length===3?"DVA, pelle, sonde ✓":"matériel : "+(mat.join(", ")||"aucun")} · ${$("rplan").value}\n(${S.t} 👉 ${link()})`)});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

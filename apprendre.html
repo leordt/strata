@@ -52,6 +52,7 @@ article.mod{max-width:760px;margin:0 auto}
 .score{font-weight:600;font-size:18px;margin-top:16px}
 .navm{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
 </style>
+<script src="assets/stats.js?v=9"></script>
 </head>
 <body>
 <header class="site band">
@@ -141,7 +142,7 @@ function jour(){
 function show(id){
  const i=MODULES.findIndex(m=>m.id===id);
  if(i<0){mid=null;$("hub").hidden=false;$("mod").hidden=true;$("hhub").hidden=false;$("hmod").hidden=true;hub();document.title="Apprendre · La Bonne Trace";return}
- mid=id;const m=MODULES[i],p=P[m.id]||{};
+ mid=id;const m=MODULES[i],p=P[m.id]||{};Stats.ev("apprendre/module",m.id);
  $("hub").hidden=true;$("mod").hidden=false;$("hhub").hidden=true;$("hmod").hidden=false;
  $("mtitle").textContent=(i+1)+". "+m.titre;$("mmeta").textContent=m.duree+" min de lecture · quiz facultatif"+(p.lu?" · terminé ✓":"");
  document.title=m.titre+" · Apprendre · La Bonne Trace";
@@ -154,7 +155,7 @@ function show(id){
  <details class="quiz" id="quiz"${p.quiz?"":""}><summary>Quiz facultatif · ${m.quiz.length} questions${p.quiz?" · dernier score "+p.quiz[0]+"/"+p.quiz[1]:""}</summary><p class="small">Pour vérifier ce que vous avez retenu. Rien n'est noté ni envoyé : votre score reste sur cet appareil.</p><div id="qz"></div></details>
  <div class="navm">${prev?`<a class="btn" href="#${prev.id}" style="text-decoration:none;display:inline-flex;align-items:center">← ${esc(prev.titre)}</a>`:"<span></span>"}<button type="button" class="btn primary" id="fin">${next?"Terminé, module suivant →":"Terminé, retour aux modules"}</button></div>`;
  quiz(m);jour();
- $("fin").onclick=()=>{P[m.id]={...(P[m.id]||{}),lu:true};st.set("formation",P);location.hash=next?next.id:"";};
+ $("fin").onclick=()=>{Stats.ev("apprendre/termine",m.id);P[m.id]={...(P[m.id]||{}),lu:true};st.set("formation",P);location.hash=next?next.id:"";};
  scrollTo(0,0);
 }
 
@@ -169,7 +170,7 @@ function quiz(m){
   if(j!==q.ok)bt.classList.add("bad");else good++;
   const w=f.querySelector(".why");w.hidden=false;w.textContent=(j===q.ok?"Bonne réponse. ":"Pas tout à fait. ")+q.why;
   if(++n===m.quiz.length){$("sc").innerHTML=`Score : ${good} / ${m.quiz.length}. ${good===m.quiz.length?"Bravo !":"Relisez les passages concernés si besoin."} <button type="button" class="btn" id="again">Recommencer</button>`;
-   P[m.id]={...(P[m.id]||{}),quiz:[good,m.quiz.length]};st.set("formation",P);$("again").onclick=()=>quiz(m)}
+   Stats.ev("apprendre/quiz",m.id);P[m.id]={...(P[m.id]||{}),quiz:[good,m.quiz.length]};st.set("formation",P);$("again").onclick=()=>quiz(m)}
  }));
 }
 

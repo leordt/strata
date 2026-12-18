@@ -35,6 +35,7 @@ button{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="assets/stats.js?v=9"></script>
 </head>
 <body>
 
@@ -376,7 +377,7 @@ function coupe(b){
 }
 
 function massif(id,date){
- cur=D.massifs.find(m=>m.id===id)||D.massifs[0];
+ cur=D.massifs.find(m=>m.id===id)||D.massifs[0];Stats.ev("bulletin/massif");
  const list=bulletinsOf(cur.id);
  const b=list.find(x=>x.date===date)||list[list.length-1];
  curDate=b.date;
@@ -404,7 +405,7 @@ function massif(id,date){
  if(t){$("mtend").style.borderColor=COL[t.risque];
  $("mtend").innerHTML=`<b>Tendance ${esc(fd(t.date,{weekday:"long",day:"numeric"}))} : ${t.risque}${t.risque>b.risque?" ↑":""}</b><br><span style="font-size:15px">${esc(t.texte)}</span>`}
  $("probs").innerHTML=(longEn?`<div class="prob"><h3>Enneigement</h3><p>${esc(b.enneigement)}</p></div>`:"")+(b.problemes||[]).map(p=>`<div class="prob"><h3>${esc(p.type)}${GL[p.type]?` <a class="gl" href="aide.html#${GL[p.type]}" aria-label="Définition">?</a>`:""}</h3><p>${esc(p.detail)}</p>${p.orientations?`<p class="small">Orientations : ${p.orientations.map(o=>FR[o]).join(", ")}${p.alt_min?" · au-dessus de "+p.alt_min+" m":""}${p.alt_max?" · sous "+p.alt_max+" m":""}</p>`:(p.alt_max?`<p class="small">Sous ${p.alt_max} m</p>`:p.alt_min?`<p class="small">Au-dessus de ${p.alt_min} m</p>`:"")}</div>`).join("")+(b.qualite?`<div class="prob"><h3>Qualité de la neige</h3><p>${esc(b.qualite)}</p></div>`:"")
-  +(b.stabilite?`<details class="prob txt"><summary><h3>Le texte du bulletin</h3></summary>${b.resume?`<p class="small">${esc(b.resume).replace(/\n/g,"<br>")}</p>`:""}${b.stabilite.split(/\n\n+/).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")}</details>`:"")
+  +(b.stabilite?`<details class="prob txt"><summary data-ev="bulletin/texte-complet"><h3>Le texte du bulletin</h3></summary>${b.resume?`<p class="small">${esc(b.resume).replace(/\n/g,"<br>")}</p>`:""}${b.stabilite.split(/\n\n+/).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")}</details>`:"")
   +`<p class="small" style="margin:8px 0 0"><a href="${esc(b.source)}">Bulletin officiel complet (PDF)</a></p>`;
  const sig=D.italie.filter(s=>s.massif===cur.id&&s.date===b.date);
  const LBL={"divergence":"Divergence avec le bulletin voisin","retour-est":"Chutes plus fortes côté frontière","concordant":"Bulletin voisin concordant"};

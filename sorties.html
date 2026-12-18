@@ -23,6 +23,7 @@
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
 @media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
+<script src="assets/stats.js?v=9"></script>
 </head>
 <body>
 
@@ -158,7 +159,7 @@ details.more li{margin:4px 0;font-size:15px}
 </footer>
 
 <script src="vendor/leaflet.js"></script>
-<script src="assets/map.js?v=9"></script>
+<script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/reco.js?v=9"></script>
 <script src="assets/common.js?v=9"></script>
@@ -233,7 +234,7 @@ async function driveMin(to){
 }
 
 $("find").addEventListener("click",async()=>{
- if(!home)return;save();$("find").disabled=true;$("status").className="small";
+ if(!home)return;save();$("find").disabled=true;Stats.ev("trouver/recherche");["meteo","envie","freq"].forEach(k=>{const v=$(k).value;if(v!=="indif")Stats.ev("trouver/filtre-"+k,v)});$("status").className="small";
  try{
   const min=+$("tmax").value,lvl=+$("lvl").value,dmax=+$("dmax").value;
   $("status").textContent="Calcul de la zone accessible en "+$("tmax").selectedOptions[0].text+"…";
@@ -313,10 +314,10 @@ async function meteo(list,day){
 function wxLine(w){if(!w)return"";const d=[w.g!=null?"rafales "+w.g+" km/h":"",w.pr>0?w.pr+" mm":"",w.iso?"iso 0 : "+w.iso+" m":""].filter(Boolean);
  const b=w.bera&&(w.bera.lib||w.bera.mer)?`<span class="wxb">Bulletin : ${esc([w.bera.lib?w.bera.lib+" à midi":"",w.bera.mer?"mer de nuages vers "+w.bera.mer+" m":"",w.bera.pn>0?"pluie-neige "+w.bera.pn+" m":""].filter(Boolean).join(" · "))}</span>`:"";
  return `<p class="wx ${w.bad?"bad":""}"><b>${esc(w.label)}</b> <span>8h-14h${d.length?" · "+d.join(" · "):""}</span>${w.conf?` <em class="conf ${w.conf==="Incertaine"?"inc":""}">${w.conf}</em>`:""}${b}</p>`}
-function snowLine(p){if(!p)return"";const c=p.score==null?"":p.score>=1.5?"good":p.score<-0.5?"bad":"";return `<details class="snow ${c}"><summary><b>❄️ ${esc(p.label)}</b></summary>${p.why.length?`<ul>${p.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p class='small'>Aucune sortie récente ni indice dans le bulletin.</p>"}<p class="small">Estimation à partir des sorties publiées, du bulletin et de la météo : à confirmer sur place.</p></details>`}
+function snowLine(p){if(!p)return"";const c=p.score==null?"":p.score>=1.5?"good":p.score<-0.5?"bad":"";return `<details class="snow ${c}"><summary data-ev="trouver/neige-detail"><b>❄️ ${esc(p.label)}</b></summary>${p.why.length?`<ul>${p.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p class='small'>Aucune sortie récente ni indice dans le bulletin.</p>"}<p class="small">Estimation à partir des sorties publiées, du bulletin et de la météo : à confirmer sur place.</p></details>`}
 function card(r){
  const f=[r.dplus?r.dplus+" m D+":"D+ non renseigné",r.rating?"cotation "+r.rating:"",r.zmax?"jusqu'à "+r.zmax+" m":"",r.orientations.length?r.orientations.map(o=>FR[o]).join(", "):"",r.m?r.m.nom:""].filter(Boolean);
- return `<article class="card ${r.c.status}" id="r${r.id}"><span class="badge ${r.c.status}">${LBL[r.c.status]}</span><h3>${esc(r.name)}</h3><p class="small" style="margin:0">${esc(r.range)} · <span class="drive">≈ ${Math.round(r.km)} km à vol d'oiseau</span></p><div class="facts">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${wxLine(r.w)}${snowLine(r.p)}<p class="small" style="margin:0">${esc(freqLine(r.freq))}${r.freq&&r.freq.last?` · <a href="https://www.camptocamp.org/outings/${esc(r.freq.last.id)}">lire</a>`:""}</p><ul>${r.c.why.map(w=>`<li>${esc(fr(w))}</li>`).join("")}${r.note==="tendance"?"<li>Bulletin de demain pas encore paru : tendance prise en compte</li>":""}</ul><div class="acts"><a class="btn primary" href="itineraire.html?lien=${encodeURIComponent(r.page)}">${r.hasTrace?"Analyser la trace":"Vérifier la fiche"}</a><a class="btn" href="${esc(r.page)}">Fiche Camptocamp</a></div></article>`;
+ return `<article class="card ${r.c.status}" id="r${r.id}"><span class="badge ${r.c.status}">${LBL[r.c.status]}</span><h3>${esc(r.name)}</h3><p class="small" style="margin:0">${esc(r.range)} · <span class="drive">≈ ${Math.round(r.km)} km à vol d'oiseau</span></p><div class="facts">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${wxLine(r.w)}${snowLine(r.p)}<p class="small" style="margin:0">${esc(freqLine(r.freq))}${r.freq&&r.freq.last?` · <a href="https://www.camptocamp.org/outings/${esc(r.freq.last.id)}">lire</a>`:""}</p><ul>${r.c.why.map(w=>`<li>${esc(fr(w))}</li>`).join("")}${r.note==="tendance"?"<li>Bulletin de demain pas encore paru : tendance prise en compte</li>":""}</ul><div class="acts"><a class="btn primary" data-ev="trouver/analyser" href="itineraire.html?lien=${encodeURIComponent(r.page)}">${r.hasTrace?"Analyser la trace":"Vérifier la fiche"}</a><a class="btn" data-ev="trouver/fiche-c2c" href="${esc(r.page)}">Fiche Camptocamp</a><a class="btn" data-ev="trouver/groupe" href="sortie.html?lien=${encodeURIComponent(r.page)}">Préparer en groupe</a></div></article>`;
 }
 function updCard(r,min){
  const el=document.querySelector(`#r${r.id} .drive`);if(!el)return;
