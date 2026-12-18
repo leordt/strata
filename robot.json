@@ -1,8 +1,8 @@
 {
- "passage": "2026-12-18T18:29",
+ "passage": "2026-12-18T18:47",
  "source": "archive data.gouv.fr + API Météo-France",
  "bulletins_lus": 70,
- "mis_a_jour": 2,
+ "mis_a_jour": 5,
  "dates": [
   "2026-12-18",
   "2026-12-19"
@@ -14,7 +14,7 @@
   "api: 35 bulletins"
  ],
  "europe": {
-  "passage": "2026-12-18T18:29",
+  "passage": "2026-12-18T18:48",
   "lus": {
    "CH": [
     "12-18:slf",
@@ -69,8 +69,6 @@
   "contours": 369,
   "neige": 123,
   "journal": [
-   "contours : CH:149 AT-07:40 IT-32-BZ:29 IT-32-TN:21 AT-02:28 AT-08:9 AT-05:21 AT-06:28 AT-04:9 AT-03:9 DE-BY:10 SI:16",
-   "traduction : 152 textes, 47341 caractères ce mois",
    "stations SLF : 268",
    "stations avalanche.report : 146"
   ]
