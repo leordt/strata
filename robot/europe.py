@@ -16,10 +16,17 @@ UA = {"User-Agent": "labonnetrace-robot/1.0 (+https://labonnetrace.fr)"}
 
 # Services lus : code EAWS -> (pays, nom du service, page officielle)
 SERVICES = {
+    # Alpes
     "CH": ("Suisse", "SLF", "https://www.slf.ch"),
     "AT-07": ("Autriche", "Tyrol (LWD Tirol)", "https://avalanche.report"),
     "IT-32-BZ": ("Italie", "Haut-Adige (Lawinenwarndienst Südtirol)", "https://avalanche.report"),
     "IT-32-TN": ("Italie", "Trentin (Meteotrentino)", "https://avalanche.report"),
+    "IT-23": ("Italie", "Val d'Aoste (Regione Valle d'Aosta)", "https://bollettini.aineva.it"),
+    "IT-21": ("Italie", "Piémont (ARPA Piemonte)", "https://bollettini.aineva.it"),
+    "IT-25": ("Italie", "Lombardie (ARPA Lombardia)", "https://bollettini.aineva.it"),
+    "IT-34": ("Italie", "Vénétie (ARPAV)", "https://bollettini.aineva.it"),
+    "IT-36": ("Italie", "Frioul-Vénétie julienne (FVG)", "https://bollettini.aineva.it"),
+    "IT-57": ("Italie", "Marches, Apennins (Meteomont)", "https://bollettini.aineva.it"),
     "AT-02": ("Autriche", "Carinthie (LWD Kärnten)", "https://lawinenwarndienst.ktn.gv.at"),
     "AT-08": ("Autriche", "Vorarlberg (LWD Vorarlberg)", "https://warndienste.cnv.at/dibos/lawine/"),
     "AT-05": ("Autriche", "Salzbourg (LWD Salzburg)", "https://lawine.salzburg.at"),
@@ -28,9 +35,36 @@ SERVICES = {
     "AT-03": ("Autriche", "Basse-Autriche (LWD Niederösterreich)", "https://www.lawinenwarndienst-niederoesterreich.at"),
     "DE-BY": ("Allemagne", "Bavière (Lawinenwarndienst Bayern)", "https://www.lawinenwarndienst-bayern.de"),
     "SI": ("Slovénie", "ARSO", "https://meteo.arso.gov.si/met/sl/avalanche/"),
+    # Pyrénées sud
+    "ES-CT": ("Espagne", "Catalogne (ICGC)", "https://www.icgc.cat/fr/Ciutada/Explora-Catalunya/Allaus"),
+    "ES-CT-L": ("Espagne", "Val d'Aran (Lauegi)", "https://lauegi.report"),
+    "ES": ("Espagne", "AEMET (Navarre, Aragon…)", "https://www.aemet.es/fr/eltiempo/prediccion/montana/boletin_peligro_aludes"),
+    "ES-AR": ("Espagne", "Aragon (Gobierno de Aragón)", "https://www.aemet.es/fr/eltiempo/prediccion/montana/boletin_peligro_aludes"),
+    "AD": ("Andorre", "Andorre (SMA)", "https://www.meteo.ad/estatneu"),
+    # Nord et Est de l'Europe
+    "NO": ("Norvège", "Varsom (NVE)", "https://www.varsom.no/en/"),
+    "SE": ("Suède", "Lavinprognoser (Naturvårdsverket)", "https://www.lavinprognoser.se/en"),
+    "FI": ("Finlande", "Ilmatieteen laitos (FMI)", "https://en.ilmatieteenlaitos.fi/avalanche-forecasts"),
+    "IS": ("Islande", "Veðurstofa Íslands", "https://en.vedur.is/avalanches/forecast/"),
+    "GB": ("Royaume-Uni", "Écosse (SAIS)", "https://www.sais.gov.uk"),
+    "PL-12": ("Pologne", "Tatras (TOPR)", "https://lawiny.topr.pl"),
+    "PL": ("Pologne", "Sudètes, Beskides (GOPR)", "https://www.gopr.pl"),
+    "SK": ("Slovaquie", "SLP (HZS)", "https://www.laviny.sk"),
+    "CZ": ("Tchéquie", "Horská služba", "https://www.horskasluzba.cz/cz/laviny"),
+    "UA": ("Ukraine", "Carpates (UHMC)", "https://meteo.gov.ua"),
 }
-GROUPE = {"Suisse": "suisse", "Autriche": "autriche", "Italie": "italie", "Allemagne": "baviere", "Slovénie": "slovenie"}
-GROUPE_NOM = {"suisse": "Suisse", "autriche": "Autriche", "italie": "Tyrol du Sud et Trentin", "baviere": "Bavière", "slovenie": "Slovénie"}
+GROUPE = {"Suisse": "suisse", "Autriche": "autriche", "Italie": "italie", "Allemagne": "baviere", "Slovénie": "slovenie",
+          "Espagne": "espagne", "Andorre": "espagne", "Norvège": "norvege", "Suède": "suede", "Finlande": "finlande",
+          "Islande": "islande", "Royaume-Uni": "ecosse", "Pologne": "pologne", "Slovaquie": "slovaquie", "Tchéquie": "tchequie",
+          "Ukraine": "ukraine"}
+GROUPE_NOM = {"suisse": "Suisse", "autriche": "Autriche", "italie": "Italie", "baviere": "Bavière", "slovenie": "Slovénie",
+              "espagne": "Espagne et Andorre", "norvege": "Norvège", "suede": "Suède", "finlande": "Finlande", "islande": "Islande",
+              "ecosse": "Écosse", "pologne": "Pologne", "slovaquie": "Slovaquie", "tchequie": "Tchéquie", "ukraine": "Ukraine"}
+# Massifs proches (Alpes, Pyrénées) : traduits en entier. Les autres : titres et problèmes seulement.
+PROCHES = {"CH", "AT-07", "IT-32-BZ", "IT-32-TN", "IT-23", "IT-21", "IT-25", "IT-34", "IT-36", "AT-02", "AT-08", "AT-05",
+           "AT-06", "AT-04", "AT-03", "DE-BY", "SI", "ES-CT", "ES-CT-L", "ES", "ES-AR", "AD"}
+# Grands pays nordiques : contours plus simplifiés (côtes très découpées).
+TOL = {"NO": 0.01, "SE": 0.01, "FI": 0.01, "IS": 0.01, "GB": 0.006}
 
 NIVEAU = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
 PROBLEME = {"new_snow": "Neige fraîche", "wind_slab": "Plaques à vent", "persistent_weak_layers": "Couche fragile persistante",
@@ -165,7 +199,7 @@ def zones(log, today):
             for poly in polys:
                 if not poly:
                     continue
-                ext = ring(poly[0], 0.0025)
+                ext = ring(poly[0], TOL.get(p, 0.0025))
                 if ext:
                     out.append([ext])
             if not out:
@@ -314,6 +348,8 @@ def traduire(jours, E, now, log):
             if (b.get("lang") or LANGUE) == LANGUE:
                 continue
             orig = b.setdefault("orig", {})
+            near = b.get("service") in PROCHES
+            pc = 0 if near else 1
             def put(field, idx=None, b=b, orig=orig):
                 def f(fr):
                     if idx is None:
@@ -326,15 +362,16 @@ def traduire(jours, E, now, log):
                 return f
             for f in COURTS:
                 if b.get(f) and f not in orig:
-                    items.append((0, b[f], put(f)))
+                    items.append((pc, b[f], put(f)))
             for i, pb in enumerate(b.get("problemes") or []):
                 if pb.get("detail") and "p%d" % i not in orig:
-                    items.append((0, pb["detail"], put("detail", i)))
+                    items.append((pc, pb["detail"], put("detail", i)))
             if b.get("tendance") and b["tendance"].get("texte") and "tendance" not in orig:
-                items.append((0, b["tendance"]["texte"], put("tendance")))
-            for f in LONGS:
-                if b.get(f) and f not in orig:
-                    items.append((1, b[f], put(f)))
+                items.append((pc, b["tendance"]["texte"], put("tendance")))
+            if near:  # textes longs : seulement pour les massifs proches
+                for f in LONGS:
+                    if b.get(f) and f not in orig:
+                        items.append((2, b[f], put(f)))
     items.sort(key=lambda x: x[0])
     todo, setters = [], {}
     for prio, t, f in items:
@@ -346,7 +383,7 @@ def traduire(jours, E, now, log):
         if k not in [h16(x) for x in todo]:
             # Textes courts : jusqu'au budget du mois. Textes longs : au prorata des jours écoulés,
             # pour ne pas épuiser le budget avant la fin du mois.
-            lim = BUDGET if prio == 0 else BUDGET * min(1, now.day / 30)
+            lim = BUDGET if prio <= 1 else BUDGET * min(1, now.day / 30)
             if compte["car"] + sum(len(x) for x in todo) + len(t) > lim:
                 continue
             todo.append(t)
@@ -378,6 +415,16 @@ def traduire(jours, E, now, log):
             for v in list(o.values()):
                 used.add(h16(v))
     E["deepl"] = compte
+
+
+def owner(rid):
+    """Service propriétaire d'une région : le préfixe le plus long (ES-CT-L avant ES-CT avant ES)."""
+    best = None
+    for p in SERVICES:
+        if rid == p or rid.startswith(p + "-") or (rid.startswith(p) and rid[len(p):len(p) + 1].isdigit()):
+            if best is None or len(p) > len(best):
+                best = p
+    return best
 
 
 # ---------- bulletins ----------
@@ -512,7 +559,7 @@ def main(root="."):
                     continue
                 n = 0
                 for b in bl:
-                    regs = [r.get("regionID") for r in (b.get("regions") or []) if r.get("regionID", "").startswith(p)]
+                    regs = [r.get("regionID") for r in (b.get("regions") or []) if owner(r.get("regionID", "")) == p]
                     if not regs:
                         continue
                     c = convert(b, p)

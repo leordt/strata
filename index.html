@@ -47,6 +47,7 @@ header.site.slim h1{font-size:20px}
 #res button:hover,#res button:focus-visible{background:var(--snow)}
 #res .n{grid-row:1/3;font:700 20px/36px "Barlow Condensed",sans-serif;height:36px;text-align:center;border-radius:8px;color:#0c1620}
 #res small{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eur summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;margin-top:6px}
 .eu ul{margin:6px 0 8px;padding-left:20px}.eu li{margin:3px 0}.eutxt summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}.eutxt p{white-space:pre-line}
 .pend{pointer-events:auto;margin:0;background:#fff7e6;border:1px solid #f2b44c;color:#3b2a06;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12)}.pend[hidden]{display:none}
 .pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -179,6 +180,8 @@ function drawZones(g){
 }
 map.on("zoomend",()=>{draw();if(slopesOn&&map.getZoom()<11)note()});
 
+function isEU(k){return D.massifs.some(m=>m.etranger&&m.region===k)}
+function nbPays(){return new Set(D.massifs.filter(m=>m.etranger).map(m=>m.pays)).size}
 function regionSummary(r){
  const ms=D.massifs.filter(m=>(m.region||"alpes")===r),bs=ms.map(m=>D.bulletins.find(b=>b.massif===m.id&&b.date===day)).filter(Boolean);
  if(!bs.length)return"Pas de bulletin pour ce jour.";
@@ -188,34 +191,36 @@ function regionSummary(r){
 function overview(){
  const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}" data-ev="accueil/tuile" data-evd="${h.split(".")[0]}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
  $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier demain ? Avalanche, météo, neige : tout au même endroit.</p>
-  <p class="small" style="margin:4px 0 10px">Gratuit, sans compte. 35 massifs en France${D.europe?", plus la Suisse, l'Autriche, le Tyrol du Sud, le Trentin, la Bavière et la Slovénie":""}. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
+  <p class="small" style="margin:4px 0 10px">Gratuit, sans compte. 35 massifs en France${D.europe?", plus les bulletins officiels de "+nbPays()+" autres pays européens":""}. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
   <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}${T("sortie.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.5-4 3-6 5.5-6s5 2 5.5 6M13.5 19c.4-3 2-4.5 3.5-4.5s3.2 1.5 3.6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Sortie en groupe","Plan A, plan B, tout le monde au courant")}</div></div>
   <h2 style="font-size:28px;margin:18px 0 0">Le risque ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
   <p class="pend" hidden style="margin-top:8px"></p>
   <p class="small" style="margin:4px 0 0">Touchez une zone colorée sur la carte ou cherchez votre station : chaque zone est un massif du bulletin Météo-France${D.europe?" ou une région du service d'avalanche du pays voisin":""}.</p>
   <div class="legend">${[1,2,3,4,5].map(n=>`<span><i style="background:${COL[n]}"></i>${n} ${LV[n]}</span>`).join("")}</div>
-  <div class="regs">${Object.entries(R).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
+  <div class="regs">${Object.entries(R).filter(([k])=>!isEU(k)).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</div>
+  ${Object.keys(R).some(isEU)?`<details class="regs eur"><summary><h3 style="display:inline">Ailleurs en Europe</h3> <span class="small">(${nbPays()} pays)</span></summary>${Object.entries(R).filter(([k])=>isEU(k)).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</details>`:""}
   <p class="note" id="nt"></p>
   ${D.europe?`<p class="note">Pays voisins : bulletins officiels (SLF, avalanche.report et services européens), lus le ${esc(fd(D.europe.maj.slice(0,10),{weekday:"long",day:"numeric",month:"long"}))} à ${esc(D.europe.maj.slice(11).replace(":","h"))}.</p>`:""}
-  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a></p>`;pend();
+  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a> · <span title="Version du site">v26</span></p>`;pend();
  note();
 }
 function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
 function note(){const n=$("nt");if(!n)return;n.textContent=!tilesOk?"Le fond de carte IGN ne se charge pas ici : seuls les contours sont affichés. Sur le site public, la carte complète s'affiche.":slopesOn&&map.getZoom()<11?"Zoomez pour voir les pentes de plus de 30°.":""}
 
-const LANG={en:"anglais",de:"allemand",it:"italien",sl:"slovène"},LANGDE={en:"de l'anglais",de:"de l'allemand",it:"de l'italien",sl:"du slovène"};
+const LANG={en:"anglais",de:"allemand",it:"italien",sl:"slovène",es:"espagnol",ca:"catalan",oc:"occitan",no:"norvégien",nb:"norvégien",sv:"suédois",fi:"finnois",is:"islandais",pl:"polonais",sk:"slovaque",cs:"tchèque",uk:"ukrainien"},LANGDE={en:"de l'anglais",de:"de l'allemand",it:"de l'italien",sl:"du slovène",es:"de l'espagnol",ca:"du catalan",oc:"de l'occitan",no:"du norvégien",nb:"du norvégien",sv:"du suédois",fi:"du finnois",is:"de l'islandais",pl:"du polonais",sk:"du slovaque",cs:"du tchèque",uk:"de l'ukrainien"};
 // Météo prévue pour une région étrangère : Open-Meteo au centre de la région, vers 2000 m, entre 8 h et 14 h.
 const WXL={beau:"☀️ Beau",variable:"🌤️ Variable",nuageux:"🌥️ Nuageux",couvert:"☁️ Couvert",averses:"🌦️ Averses",pluie:"🌧️ Pluie",neige:"🌨️ Neige",vent:"💨 Vent fort"};
 function euWeather(m,date){
  const el=$("euwx");if(!el||!m.centre)return;
- const q={latitude:m.centre[0],longitude:m.centre[1],elevation:2000,hourly:"cloud_cover,precipitation,snowfall,wind_gusts_10m,freezing_level_height,snow_depth",timezone:"Europe/Paris",start_date:date,end_date:date};
+ // Alpes et Pyrénées : vers 2000 m. Ailleurs (Scandinavie, Écosse, Carpates…), altitude du terrain au centre de la région.
+ const haut=["suisse","autriche","italie","baviere","slovenie","espagne"].includes(m.region),q={latitude:m.centre[0],longitude:m.centre[1],hourly:"cloud_cover,precipitation,snowfall,wind_gusts_10m,freezing_level_height,snow_depth",timezone:"Europe/Paris",start_date:date,end_date:date};if(haut)q.elevation=2000;
  fetch("https://api.open-meteo.com/v1/forecast?"+new URLSearchParams(q)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
   const h=j.hourly,ix=h.time.map((t,i)=>[+t.slice(11,13),i]).filter(([H])=>H>=8&&H<=14).map(x=>x[1]),v=k=>ix.map(i=>h[k][i]).filter(x=>x!=null);
   const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,sum=a=>a.reduce((s,x)=>s+x,0);
   const c=avg(v("cloud_cover")),p=sum(v("precipitation")),s=sum(v("snowfall")),g=Math.max(0,...v("wind_gusts_10m")),iso=avg(v("freezing_level_height")),sd=avg(v("snow_depth"));
   const k=p>=2?(s>=1?"neige":"pluie"):g>=60?"vent":p>=.3?"averses":c==null?null:c<30?"beau":c<60?"variable":c<85?"nuageux":"couvert";
   const parts=[k?WXL[k]:null,g?"rafales "+Math.round(g)+" km/h":null,iso!=null?"0 °C vers "+Math.round(iso/100)*100+" m":null,s>=1?"neige "+Math.round(s)+" cm":null].filter(Boolean);
-  el.innerHTML=`<b>Météo prévue ${esc(rel(date).toLowerCase())}</b> (8 h–14 h, modèle) : ${esc(parts.join(" · "))}.`+(!m.stations&&sd!=null?`<br><b>Neige au sol vers 2000 m</b> (modèle, ordre de grandeur) : ≈ ${Math.round(sd*100)} cm.`:"")+` <a href="aide.html#methode-meteo">Méthode</a>`;
+  el.innerHTML=`<b>Météo prévue ${esc(rel(date).toLowerCase())}</b> (8 h–14 h, modèle) : ${esc(parts.join(" · "))}.`+(!m.stations&&sd!=null?`<br><b>Neige au sol ${haut?"vers 2000 m":"au centre de la région"}</b> (modèle, ordre de grandeur) : ≈ ${Math.round(sd*100)} cm.`:"")+` <a href="aide.html#methode-meteo">Méthode</a>`;
  }).catch(()=>{el.textContent="Météo indisponible pour l'instant."});
 }
 function euDetail(b,m){
