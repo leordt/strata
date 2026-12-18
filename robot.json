@@ -1,10 +1,9 @@
 {
- "passage": "2026-12-18T15:33",
+ "passage": "2026-12-18T17:11",
  "source": "archive data.gouv.fr + API Météo-France",
- "bulletins_lus": 35,
- "mis_a_jour": 35,
+ "bulletins_lus": 25,
+ "mis_a_jour": 21,
  "dates": [
-  "2026-12-18",
   "2026-12-19"
  ],
  "journal": [
@@ -12,6 +11,16 @@
   "  réponse : <html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>No Files Available for Listing</title> </head> <body><h1>No Files Available for Listing</h1></body> </html> ",
   "archive 2026-12-18: 0 fichiers",
   "  réponse : <html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>No Files Available for Listing</title> </head> <body><h1>No Files Available for Listing</h1></body> </html> ",
-  "api: 35 bulletins"
+  "api 6: URLError",
+  "api 21: URLError",
+  "api 22: URLError",
+  "api 65: URLError",
+  "api 66: URLError",
+  "api 67: URLError",
+  "api 68: URLError",
+  "api 69: URLError",
+  "api 72: URLError",
+  "api 40: URLError",
+  "api: 25 bulletins"
  ]
 }
