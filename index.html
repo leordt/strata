@@ -54,9 +54,10 @@ header.site.slim h1{font-size:20px}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pill.day[aria-pressed=true]{background:#ff9a1f;color:#0c1620}
 .mk{display:grid;place-items:center;border-radius:9px;border:2px solid #0c1620;font:700 18px/1 "Barlow Condensed",sans-serif;color:#0c1620;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s}
-.mk{position:relative}.mk .nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:600 14px/1.1 Barlow,sans-serif;color:#0c1620;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.mk{position:relative}.mk .nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:600 13px/1.1 Barlow,sans-serif;color:#0c1620;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
 .mk.fav{outline:3px solid #fff;outline-offset:1px}
 .mk.sel{transform:scale(1.35);border-width:3px}
+.mk.eu{border-width:1.5px;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mk.none{background:#c9d5de!important;color:#5a6670}
 #sheet{background:var(--bg);overflow:auto;border-left:1px solid var(--line);padding:18px 18px 24px}
 @media(max-width:760px){#sheet{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:1200;max-height:46%;border:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.2);padding:8px 16px 16px}#sheet.min{max-height:64px;overflow:hidden}}
@@ -135,7 +136,7 @@ function cover(d){return new Set(D.bulletins.filter(b=>b.date===d&&!b.etranger).
 function pend(){const es=[...document.querySelectorAll(".pend")];if(!es.length)return;const n=cover(day),N=nbM(),tom=rel(day).toLowerCase()==="demain";const t=n>=N?"":tom?`<b>Demain : ${n}/${N} massifs parus.</b> Météo-France publie vers 16 h ; la carte se complète vers 16 h 45. Les « ? » sont des bulletins pas encore sortis.`:`<b>${n}/${N} massifs ont un bulletin pour ce jour.</b> Les « ? » n'en ont pas encore.`;es.forEach(e=>{e.hidden=!t;e.innerHTML=t})}
 function dates(){return [...new Set(D.bulletins.filter(b=>!b.etranger).map(b=>b.date))].sort().slice(-2)}
 function icon(id){
- const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=z<6?12:z<7?22:z<9?32:38;
+ const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=frSize(z);
  const cls=["mk",b?"":"none",favs.includes(id)?"fav":"",sel===id?"sel":""].join(" ");
  const nm=z>=8||sel===id?`<span class="nm">${esc(D.massifs.find(m=>m.id===id).nom)}</span>`:"";
  return L.divIcon({className:"",html:`<div class="${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.6)}px;background:${b?COL[b.risque]:"#c9d5de"}${s<16?";border-width:1px;border-radius:50%":""}">${s<16?"":b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
@@ -146,7 +147,28 @@ function zstyle(f){
  const k=z<=7?1:z===8?.6:z===9?.35:z===10?.15:0,near=z>=10;
  return{color:near?c:(s?"#0c1620":"#2b3a46"),weight:near?(s?4:2.5):(s?3:1.2),opacity:near?.95:(s?1:.75),dashArray:near&&!s?"6 5":null,fillColor:c,fillOpacity:(s?.45:.28)*k*(slopesOn?.45:1)};
 }
-function draw(){Object.entries(markers).forEach(([id,m])=>m.setIcon(icon(id)));if(zones)zones.setStyle(zstyle)}
+function draw(){Object.entries(markers).forEach(([id,m])=>m.setIcon(icon(id)));if(zones)zones.setStyle(zstyle);declutter()}
+// Pays voisins : les régions sont petites et nombreuses. On affiche leur chiffre dès le zoom 7,
+// sans chevauchement : les risques les plus forts d'abord, une région cachée si la place est prise.
+const emk={};
+// Taille des chiffres selon le zoom : petits en vue large, un peu plus grands de près.
+function frSize(z){return z<6?12:z<7?18:z<8?21:z<9?24:z<10?27:30}
+function euSize(z){return z<7?15:z<8?17:z<9?20:z<10?23:26}
+function declutter(){
+ if(!D)return;const z=map.getZoom(),s=euSize(z),B=map.getBounds().pad(.1),taken=[];
+ Object.entries(markers).forEach(([id,mk])=>{const ll=mk.getLatLng();if(B.contains(ll)){const p=map.latLngToContainerPoint(ll),fs=frSize(z);taken.push([p.x,p.y,fs/2+(z>=8?14:0)])}});
+ const list=Object.keys(emk).map(id=>({id,b:D.bulletins.find(x=>x.massif===id&&x.date===day)})).sort((a,b)=>(b.b?b.b.risque:0)-(a.b?a.b.risque:0)||(a.id===sel?-1:b.id===sel?1:0));
+ list.forEach(({id,b})=>{
+  const mk=emk[id],ll=mk.getLatLng();let show=z>=6&&B.contains(ll);
+  if(show&&id!==sel){const p=map.latLngToContainerPoint(ll);show=!taken.some(([x,y,r])=>Math.abs(x-p.x)<r+s/2+3&&Math.abs(y-p.y)<r+s/2+3);if(show)taken.push([p.x,p.y,s/2+(z>=10?12:0)])}
+  if(id===sel&&z>=6)show=true;
+  if(show){const nm=z>=10||sel===id?`<span class="nm">${esc(D.massifs.find(m=>m.id===id).nom)}</span>`:"";
+   mk.setIcon(L.divIcon({className:"",html:`<div class="mk eu ${b?"":"none"} ${sel===id?"sel":""} ${favs.includes(id)?"fav":""}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.62)}px;background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}${nm}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]}));
+   if(!map.hasLayer(mk))mk.addTo(map)}
+  else if(map.hasLayer(mk))map.removeLayer(mk);
+ });
+}
+map.on("moveend",()=>{if(D)declutter()});
 function drawZones(g){
  if(!g||!D)return;G=g;
  zones=L.geoJSON(g,{style:zstyle,onEachFeature:(f,l)=>{
@@ -269,6 +291,8 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurop
  pills();
  (Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(drawZones);
  D.massifs.forEach(m=>{if(!m.centre||m.etranger)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
+ D.massifs.forEach(m=>{if(!m.centre||!m.etranger)return;emk[m.id]=L.marker(m.centre,{icon:L.divIcon({className:""}),title:m.nom,keyboard:true}).on("click",()=>select(m.id,mobile()))});
+ declutter();
  const h=location.hash.slice(1),last=store.get("last",null),known=id=>D.massifs.some(m=>m.id===id);
  const start=known(h)?h:null;
  if(start)select(start,true);else{overview();
