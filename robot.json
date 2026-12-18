@@ -1,10 +1,11 @@
 {
- "passage": "2026-12-18T15:04",
+ "passage": "2026-12-18T15:33",
  "source": "archive data.gouv.fr + API Météo-France",
  "bulletins_lus": 35,
- "mis_a_jour": 1,
+ "mis_a_jour": 35,
  "dates": [
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-19"
  ],
  "journal": [
   "archive 2026-12-17: 0 fichiers",
