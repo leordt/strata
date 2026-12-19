@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
@@ -203,7 +203,7 @@ nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padd
 <script src="vendor/leaflet.js"></script>
 <script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
-<script src="assets/common.js?v=11"></script>
+<script src="assets/common.js?v=12"></script>
 <script>
 {
 const TC=["#9fb0bd","#ffe23a","#ff9a1f","#ff3b2f"];
@@ -241,10 +241,11 @@ function fillDays(){
  const rel=d=>d===tom?"Demain, ":d===today?"Aujourd'hui, ":"";
  $("jour").innerHTML=l.length?l.map(b=>`<option value="${b.date}">${rel(b.date)}${esc(fd(b.date))} · risque ${b.risque}</option>`).join(""):`<option value="">—</option>`;
  $("jour").disabled=!l.length;
+ {let j=null;try{j=JSON.parse(localStorage.getItem("jour"))}catch(e){}if(j&&l.some(b=>b.date===j))$("jour").value=j}
  $("note").textContent="";if(l.length&&l[0].date<tom&&l[0].tendance&&l[0].tendance.date===tom)$("note").textContent="Le bulletin de demain n'est pas encore paru (vers 16-17h). Celui d'aujourd'hui annonce pour demain : risque "+l[0].tendance.risque+".";
  fiche();
 }
-$("massif").addEventListener("change",fillDays);$("jour").addEventListener("change",fiche);
+$("massif").addEventListener("change",fillDays);$("jour").addEventListener("change",()=>{try{localStorage.setItem("jour",JSON.stringify($("jour").value))}catch(e){}fiche()});
 function bulletin(){const id=$("massif").value,dt=$("jour").value;return D&&id?D.bulletins.find(b=>b.massif===id&&b.date===dt):null}
 
 let MG=null;(Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(g=>{MG=g});

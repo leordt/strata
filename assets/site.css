@@ -29,3 +29,9 @@ footer.site b{color:#eef3f7}
 .warn{font-size:17px;color:#eef3f7;max-width:70ch;margin:0 0 8px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Chargement : un flocon qui tourne doucement */
+.loading{display:flex;align-items:center;gap:12px;padding:18px 4px;color:var(--soft);font-weight:500}
+.flake{width:34px;height:34px;flex:none;color:#4aa3df;animation:flake-spin 2.6s linear infinite}
+@keyframes flake-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:flake-pulse 1.6s ease-in-out infinite}@keyframes flake-pulse{50%{opacity:.4}}}

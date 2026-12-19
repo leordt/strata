@@ -108,6 +108,7 @@ details.txt summary{cursor:pointer;list-style:none}details.txt summary::-webkit-
 .kv b{font-weight:600;color:var(--soft)}
 .tend{margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid var(--line)}
 </style>
+<div class="loading wrap" role="status" id="bload"><svg class="flake" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(60)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(120)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(180)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(240)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(300)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g></g></svg><span>Chargement du bulletin…</span></div>
 <section class="band" id="massif">
  <div class="wrap" id="hero">
   <div>
@@ -258,6 +259,7 @@ footer .warn{font-size:17px;color:#eef3f7;max-width:70ch}
  </div>
 </footer>
 
+<script src="assets/common.js?v=12"></script>
 <script>
 {
 const COL={1:"var(--r1)",2:"var(--r2)",3:"var(--r3)",4:"var(--r4)",5:"var(--r5)"};
@@ -328,7 +330,7 @@ function brief(b){
  else P.push(`<b>Où être prudent :</b> pentes raides ${all8?"de toutes orientations":"orientées "+o.map(x=>FR[x]).join(", ")}${alt}.`);
  const types=[...new Set(b.problemes.map(p=>p.type))].filter(t=>t!=="Glissement");
  if(types.length)P.push(`<b>À surveiller :</b> ${types.map(t=>t.toLowerCase()).join(", ")}.`);
- const t=b.tendance;if(t&&t.risque!==b.risque)P.push(`<b>${esc(rel(t.date))} :</b> risque ${t.risque} (${t.risque>b.risque?"en hausse":"en baisse"}).`);
+ const t=b.tendance;if(t&&t.sens&&t.risque==null)P.push(`<b>Tendance :</b> ${esc(t.sens)}.`);else if(t&&t.date&&t.risque!=null&&t.risque!==b.risque)P.push(`<b>${esc(rel(t.date))} :</b> risque ${t.risque} (${t.risque>b.risque?"en hausse":"en baisse"}).`);
  box.innerHTML=P.map(x=>`<p>${x}</p>`).join("");
 }
 
@@ -379,16 +381,20 @@ function coupe(b){
 function massif(id,date){
  cur=D.massifs.find(m=>m.id===id)||D.massifs[0];Stats.ev("bulletin/massif");
  const list=bulletinsOf(cur.id);
- const b=list.find(x=>x.date===date)||list[list.length-1];
- curDate=b.date;
+ const want=date||store.get("jour",null);
+ const b=list.find(x=>x.date===want)||list[list.length-1];
+ if(!b){$("mname").textContent=cur.nom;$("mlvl").textContent="Pas de bulletin reçu pour cette région.";return}
+ curDate=b.date;if(date)store.set("jour",date);
+ const eu=!!cur.etranger;document.body.classList.toggle("eu",eu);
+ ["cnote","jnote"].forEach(i=>{const sec=$(i)&&$(i).closest("section");if(sec)sec.hidden=eu});["wtitle","wleg","wind","snow7"].forEach(i=>{if($(i))$(i).hidden=eu});
  const nr=cur.region||"alpes";if(nr!==reg){reg=nr;journal()}
  store.set("last",cur.id);chips();
  $("pickname").textContent=cur.nom;$("fav").setAttribute("aria-pressed",favs.includes(cur.id));$("favlbl").textContent=favs.includes(cur.id)?"Suivi":"Suivre";
  $("bigrisk").textContent=b.risque;$("bigrisk").style.background=COL[b.risque];
- $("mname").textContent=cur.nom;$("mday").textContent=rel(b.date,true);$("mlvl").textContent="Risque "+b.risque+" · "+LV[b.risque]+(b.alt_limite?" au-dessus de "+b.alt_limite+" m":"");brief(b);
+ $("mname").textContent=cur.nom;$("mday").textContent=rel(b.date,true);$("mlvl").textContent="Risque "+b.risque+" · "+LV[b.risque]+(b.alt_limite?" au-dessus de "+b.alt_limite+" m":b.niveaux_txt?" · "+b.niveaux_txt:"");brief(b);
  $("mzones").textContent=cur.zones;
  $("mtitre").textContent=b.titre?"« "+b.titre+" »":(b.problemes[0]?.type||"");
- $("days").innerHTML=list.slice(-3).map(x=>`<button data-d="${x.date}" aria-pressed="${x.date===b.date}">${esc(rel(x.date))}</button>`).join("");$("days").hidden=list.length<2;
+ {const L3=list.slice(-3),last=L3.length?L3[L3.length-1].date:"";$("days").innerHTML=L3.map(x=>`<button data-d="${x.date}" aria-pressed="${x.date===b.date}">${esc(rel(x.date))}</button>`).join("")+(last&&rel(last)==="Aujourd'hui"?`<button disabled title="Le bulletin de demain paraît vers 16 h" style="opacity:.55">Demain · 16 h</button>`:"");$("days").hidden=list.length<2&&rel(last)!=="Aujourd'hui";}
  coupe(b);rose(b.orientations,COL[b.risque]);
  const vp=b.vent_prevu,kv=[["Rédigé",String(b.redige||"").replace(/^(\d{4}-\d\d-\d\d)/,m=>fd(m))]];
  if(vp)kv.push(["Vent prévu",`${esc(vp.niveaux[0])} : ${esc(vp.bas)}<br>${esc(vp.niveaux[1])} : ${esc(vp.haut)}${vp.direction?"<br>Secteur "+esc(FR[vp.direction]||vp.direction):""}`]);
@@ -400,20 +406,36 @@ function massif(id,date){
  if(b.neige_prevue)kv.push(["Neige prévue",esc(b.neige_prevue)]);
  const longEn=b.enneigement&&b.enneigement.length>140;
  if(b.enneigement&&!longEn)kv.push(["Enneigement",esc(b.enneigement)]);
+ if(eu){kv.push(["Service",`<a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.source_nom||cur.zones)}</a>`]);
+  const LG={en:"anglais",de:"allemand",it:"italien",sl:"slovène",es:"espagnol",ca:"catalan",no:"norvégien",nb:"norvégien",sv:"suédois",pl:"polonais",sk:"slovaque",cs:"tchèque"};
+  if(b.lang&&b.lang!=="fr")kv.push(["Langue",b.traduit?"Traduit automatiquement de l'"+esc(LG[b.lang]||b.lang)+" (DeepL)":"Texte en "+esc(LG[b.lang]||b.lang)]);
+  kv.push(["Météo prévue",`<span id="euwx">Chargement…</span>`]);}
  $("mkv").innerHTML=kv.map(([k,v])=>`<b>${k}</b><span>${k==="Rédigé"?esc(v):v}</span>`).join("");
  const t=b.tendance;$("mtend").hidden=!t;
- if(t){$("mtend").style.borderColor=COL[t.risque];
+ if(t&&!t.date){$("mtend").style.borderColor="var(--line)";$("mtend").innerHTML=`<b>Tendance${t.sens?" "+esc(t.sens):""}</b><br><span style="font-size:15px">${esc(t.texte)}</span>`}
+ else if(t){$("mtend").style.borderColor=COL[t.risque];
  $("mtend").innerHTML=`<b>Tendance ${esc(fd(t.date,{weekday:"long",day:"numeric"}))} : ${t.risque}${t.risque>b.risque?" ↑":""}</b><br><span style="font-size:15px">${esc(t.texte)}</span>`}
  $("probs").innerHTML=(longEn?`<div class="prob"><h3>Enneigement</h3><p>${esc(b.enneigement)}</p></div>`:"")+(b.problemes||[]).map(p=>`<div class="prob"><h3>${esc(p.type)}${GL[p.type]?` <a class="gl" href="aide.html#${GL[p.type]}" aria-label="Définition">?</a>`:""}</h3><p>${esc(p.detail)}</p>${p.orientations?`<p class="small">Orientations : ${p.orientations.map(o=>FR[o]).join(", ")}${p.alt_min?" · au-dessus de "+p.alt_min+" m":""}${p.alt_max?" · sous "+p.alt_max+" m":""}</p>`:(p.alt_max?`<p class="small">Sous ${p.alt_max} m</p>`:p.alt_min?`<p class="small">Au-dessus de ${p.alt_min} m</p>`:"")}</div>`).join("")+(b.qualite?`<div class="prob"><h3>Qualité de la neige</h3><p>${esc(b.qualite)}</p></div>`:"")
   +(b.stabilite?`<details class="prob txt"><summary data-ev="bulletin/texte-complet"><h3>Le texte du bulletin</h3></summary>${b.resume?`<p class="small">${esc(b.resume).replace(/\n/g,"<br>")}</p>`:""}${b.stabilite.split(/\n\n+/).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")}</details>`:"")
-  +`<p class="small" style="margin:8px 0 0"><a href="${esc(b.source)}">Bulletin officiel complet (PDF)</a></p>`;
+  +(eu&&b.orig&&Object.keys(b.orig).length?`<details class="prob txt"><summary><h3>Texte original</h3></summary>${Object.values(b.orig).map(x=>`<p lang="${esc(b.lang||"")}">${esc(x)}</p>`).join("")}</details>`:"")
+  +`<p class="small" style="margin:8px 0 0"><a href="${esc(b.source)}" target="_blank" rel="noopener">${eu?"Bulletin officiel ("+esc(b.source_nom||"service du pays")+")":"Bulletin officiel complet (PDF)"}</a></p>`;
  const sig=D.italie.filter(s=>s.massif===cur.id&&s.date===b.date);
  const LBL={"divergence":"Divergence avec le bulletin voisin","retour-est":"Chutes plus fortes côté frontière","concordant":"Bulletin voisin concordant"};
  $("italie").innerHTML=sig.length?sig.map(s=>`<div class="sig ${esc(s.signal)}"><strong>${LBL[s.signal]||"Bulletin voisin"} · ${esc(s.region)} (niveau ${esc(s.niveau_it)})</strong><p>${esc(s.texte)}</p></div>`).join(""):(cur.frontalier&&D.italie.some(s=>s.date===b.date)?`<p class="small">Pas de signal particulier de l'autre côté de la frontière (${esc(cur.it)}).</p>`:"");
  wind();couches();
+ if(eu){const st=cur.stations||[];$("hsnote").innerHTML=st.length?"<b>Neige mesurée</b> : "+st.map(x=>`${esc(x.n)} (${x.alt} m) ${x.hs} cm${x.hn?" (+"+x.hn+" en 24 h)":""}`).join(" · ")+". Stations automatiques, terrain plat et abrité.":"Pas de station de mesure lue pour cette région : voyez le bulletin officiel.";euWeather(b)}
  if(location.hash.slice(1)!==cur.id)history.replaceState(null,"","#"+cur.id);
 }
 
+// Météo prévue pour une région étrangère (Open-Meteo, centre de la région).
+function euWeather(b){
+ const el=$("euwx");if(!el||!cur.centre)return;
+ const haut=["suisse","autriche","italie","baviere","slovenie","espagne"].includes(cur.region),q={latitude:cur.centre[0],longitude:cur.centre[1],hourly:"cloud_cover,precipitation,snowfall,wind_gusts_10m,freezing_level_height",timezone:"Europe/Paris",start_date:b.date,end_date:b.date};if(haut)q.elevation=2000;
+ fetch("https://api.open-meteo.com/v1/forecast?"+new URLSearchParams(q)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const h=j.hourly,ix=h.time.map((t,i)=>[+t.slice(11,13),i]).filter(([H])=>H>=8&&H<=14).map(x=>x[1]),v=k=>ix.map(i=>h[k][i]).filter(x=>x!=null),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,sum=a=>a.reduce((s,x)=>s+x,0);
+  const c=avg(v("cloud_cover")),p=sum(v("precipitation")),sn=sum(v("snowfall")),g=Math.max(0,...v("wind_gusts_10m")),iso=avg(v("freezing_level_height"));
+  const k=p>=2?(sn>=1?"🌨️ Neige":"🌧️ Pluie"):g>=60?"💨 Vent fort":p>=.3?"🌦️ Averses":c==null?"":c<30?"☀️ Beau":c<60?"🌤️ Variable":c<85?"🌥️ Nuageux":"☁️ Couvert";
+  el.textContent=[k,g?"rafales "+Math.round(g)+" km/h":"",iso!=null?"0 °C vers "+Math.round(iso/100)*100+" m":"",sn>=1?"neige "+Math.round(sn)+" cm":""].filter(Boolean).join(" · ")+" (8 h–14 h, modèle)"}).catch(()=>{el.textContent="Indisponible pour l'instant."});
+}
 function wind(){
  hist();
  const w=(D.vent||{})[cur.id];const th=D.seuil_vent,max=100;
@@ -455,7 +477,7 @@ function bilan(){
 }
 function all(){
  const R=D.regions||{alpes:"Alpes du Nord"};
- $("all").innerHTML=Object.entries(R).map(([k,v])=>`<h3 class="rg">${esc(v)}</h3><p class="rgs">${esc(regionSummary(k))}</p>`+D.massifs.filter(m=>(m.region||"alpes")===k).map(m=>{const b=latest(m.id);if(!b)return"";return `<button data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${fd(b.date)}${b.tendance?` · tendance ${b.tendance.risque}${b.tendance.risque>b.risque?" ↑":""}`:""}</small></button>`}).join("")).join("");
+ $("all").innerHTML=Object.entries(R).filter(([k])=>D.massifs.some(m=>m.region===k&&!m.etranger)||k==="alpes").map(([k,v])=>`<h3 class="rg">${esc(v)}</h3><p class="rgs">${esc(regionSummary(k))}</p>`+D.massifs.filter(m=>(m.region||"alpes")===k).map(m=>{const b=latest(m.id);if(!b)return"";return `<button data-id="${m.id}"><span class="n" style="background:${COL[b.risque]}">${b.risque}</span><b>${esc(m.nom)}</b><small>${fd(b.date)}${b.tendance?` · tendance ${b.tendance.risque}${b.tendance.risque>b.risque?" ↑":""}`:""}</small></button>`}).join("")).join("");
  $("limites").innerHTML=D.limites.map(l=>`<li>${esc(l)}</li>`).join("");
 }
 
@@ -478,7 +500,7 @@ addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==c
 
 $("pkq").addEventListener("input",e=>pickList(e.target.value));
 $("pkq").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("pklist").querySelector("button");if(f)f.click()}});
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;header();bilan();all();
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).then(j=>{D=j;if($("bload"))$("bload").remove();header();bilan();all();
  const h=location.hash.slice(1),known=id=>D.massifs.some(m=>m.id===id),last=store.get("last",null);
  const start=known(h)?h:known(last)?last:favs.find(known)||"maurienne";massif(start);
  if(!known(h)&&!known(last)&&!favs.length)openPicker(true)}).catch(()=>{$("maj").textContent="Impossible de charger les données."});

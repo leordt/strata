@@ -18,11 +18,12 @@
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
-@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}</style>
+@media(max-width:760px){nav.site{display:none}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1620;border-top:1px solid #24333f;padding-bottom:env(safe-area-inset-bottom,0px)}.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#9fb0bd;text-decoration:none;font-size:13px;font-weight:600}.tabbar a[aria-current]{color:#fff}.tabbar a[aria-current] svg{color:#ff9a1f}.tabbar svg{width:22px;height:22px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}}.more{margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600}.more[open]{padding-bottom:6px}
+</style>
 <script src="assets/stats.js?v=9"></script>
 </head>
 <body>
@@ -57,12 +58,15 @@ nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padd
    </div>
    <div class="field"><label for="tmax">Temps de route maximum</label><select id="tmax"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option></select></div>
    <div class="field"><label for="lvl">Niveau de ski (cotation maximale)</label><select id="lvl"><option value="1">1 · pentes douces, moins de 30°</option><option value="2" selected>2 · pentes jusqu'à 35° environ</option><option value="3">3 · pentes de 35-40°, passages à 45°</option><option value="4">4 · pentes et couloirs à 40-45°</option><option value="5">5 · très raide, 45° et plus</option></select></div>
+   <div class="field"><label for="jour">Pour</label><select id="jour"><option value="demain">Demain</option><option value="auj">Aujourd'hui</option></select></div>
+   <details class="more" id="more"><summary>Plus de critères <span class="small" id="moresum"></span></summary>
    <div class="field"><label for="dmax">Dénivelé maximum</label><select id="dmax"><option value="600">600 m</option><option value="900">900 m</option><option value="1200" selected>1 200 m</option><option value="1500">1 500 m</option><option value="2500">Pas de limite</option></select></div>
    <div class="field"><label for="freq">Fréquentation</label><select id="freq"><option value="indif">Indifférent</option><option value="calme">Plutôt tranquille</option><option value="frequente">Plutôt fréquentée (traces probables)</option></select></div>
    <div class="field"><label for="envie">Envie</label><select id="envie"><option value="indif">Indifférent</option><option value="neige">La plus belle neige d'abord</option></select></div>
    <div class="field"><label for="meteo">Météo</label><select id="meteo"><option value="indif">Indifférent</option><option value="beau">Privilégier le beau temps</option><option value="eviter">Écarter le mauvais temps</option></select></div>
-   <div class="field"><label for="jour">Pour</label><select id="jour"><option value="demain">Demain</option><option value="auj">Aujourd'hui</option></select></div>
+   </details>
    <button class="btn primary" id="find" type="button" disabled>Trouver des sorties</button>
+   <div class="full" id="tload" hidden style="margin-bottom:-8px"><svg class="flake" style="width:26px;height:26px" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(60)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(120)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(180)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(240)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(300)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g></g></svg></div>
    <p id="status" class="small full" aria-live="polite"></p>
    <p class="notsafe full">Aucune sortie n'est sûre par principe. Les suggestions sont des itinéraires dont la cotation, les orientations et les altitudes déclarées s'accordent avec le bulletin. Vérifiez la trace, puis les conditions sur place.</p>
   </div>
@@ -162,7 +166,7 @@ details.more li{margin:4px 0;font-size:15px}
 <script src="assets/map.js?v=10"></script>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/reco.js?v=9"></script>
-<script src="assets/common.js?v=11"></script>
+<script src="assets/common.js?v=12"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -182,6 +186,13 @@ let D=null,home=null,map=null,lyr=null;
 let saved={};try{saved=JSON.parse(localStorage.getItem("reco")||"{}")}catch(e){}
 ["tmax","lvl","dmax","freq","meteo","envie"].forEach(id=>{if(saved[id])$(id).value=saved[id]});
 if(saved.home){home=saved.home;$("home").value=home.label;}
+// Résumé des critères repliés, pour voir d'un coup d'œil ce qui filtre.
+function moreSum(){const t=[];const o=id=>$(id).options[$(id).selectedIndex].text;t.push("dénivelé "+o("dmax"));if($("freq").value!=="indif")t.push(o("freq").toLowerCase());if($("envie").value!=="indif")t.push(o("envie").toLowerCase());if($("meteo").value!=="indif")t.push(o("meteo").toLowerCase());$("moresum").textContent="· "+t.join(", ")}
+["dmax","freq","envie","meteo"].forEach(id=>$(id).addEventListener("change",moreSum));moreSum();
+// Jour partagé avec la carte, le Bulletin et Vérifier.
+{const t=new Date(),pad=n=>String(n).padStart(2,"0"),isoL=x=>x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate()),today=isoL(t),tom=isoL(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1));let j=null;try{j=JSON.parse(localStorage.getItem("jour"))}catch(e){}
+ if(j===today)$("jour").value="auj";else if(j===tom)$("jour").value="demain";
+ $("jour").addEventListener("change",()=>{try{localStorage.setItem("jour",JSON.stringify($("jour").value==="auj"?today:tom))}catch(e){}})}
 const save=()=>{try{localStorage.setItem("reco",JSON.stringify({home,tmax:$("tmax").value,lvl:$("lvl").value,dmax:$("dmax").value,freq:$("freq").value,meteo:$("meteo").value,envie:$("envie").value}))}catch(e){}};
 ["tmax","lvl","dmax","freq","meteo","envie"].forEach(id=>$(id).addEventListener("change",save));
 const ready=()=>{$("find").disabled=!home};ready();
@@ -234,7 +245,7 @@ async function driveMin(to){
 }
 
 $("find").addEventListener("click",async()=>{
- if(!home)return;save();$("find").disabled=true;Stats.ev("trouver/recherche");["meteo","envie","freq"].forEach(k=>{const v=$(k).value;if(v!=="indif")Stats.ev("trouver/filtre-"+k,v)});$("status").className="small";
+ if(!home)return;save();$("find").disabled=true;$("tload").hidden=false;Stats.ev("trouver/recherche");["meteo","envie","freq"].forEach(k=>{const v=$(k).value;if(v!=="indif")Stats.ev("trouver/filtre-"+k,v)});$("status").className="small";
  try{
   const min=+$("tmax").value,lvl=+$("lvl").value,dmax=+$("dmax").value;
   $("status").textContent="Calcul de la zone accessible en "+$("tmax").selectedOptions[0].text+"…";
@@ -269,7 +280,7 @@ $("find").addEventListener("click",async()=>{
   }
   $("status").textContent=iso.approx?"Zone accessible approximée à vol d'oiseau : le service de l'IGN n'a pas répondu.":"";
  }catch(e){$("status").textContent=e.message||"Recherche impossible pour le moment.";$("status").className="err"}
- finally{$("find").disabled=false}
+ finally{$("tload").hidden=true;$("find").disabled=false}
 });
 
 function wantDate(){const t=new Date();return iso($("jour").value==="demain"?new Date(t.getFullYear(),t.getMonth(),t.getDate()+1):t)}

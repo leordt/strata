@@ -99,6 +99,9 @@ def get_json(url, log, quiet=False):
 def clean(s, n=None):
     if not s:
         return None
+    # Restes de mise en forme Word (Suède notamment) : commentaires, styles, XML.
+    s = re.sub(r"(?is)<!--.*?-->|<style.*?</style>|<xml>.*?</xml>", " ", s)
+    s = re.sub(r"(?s)^\s*Normal\s+0\s+false.*?(\}\s*)+(?=[A-ZÅÄÖÉa-z])", "", s)
     s = re.sub(r"<br\s*/?>", "\n", s)
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"[ \t]+", " ", s)
@@ -162,7 +165,7 @@ def centre(polys):
     return [round(sum(ys) / len(ys), 4), round(sum(xs) / len(xs), 4)]
 
 
-def zones(log, today):
+def zones(log, today, which=None):
     names = {}
     for lang in ("en", "de", "fr"):  # le français écrase l'anglais quand il existe
         for u in NOMS_URLS:
@@ -171,7 +174,7 @@ def zones(log, today):
                 names.update({k: v for k, v in j.items() if isinstance(v, str)})
                 break
     feats, ok = [], []
-    for p in SERVICES:
+    for p in (which or SERVICES):
         g = None
         for u in ZONES_URLS:
             g = get_json(u.format(p=p), log, quiet=True)
@@ -279,6 +282,13 @@ def stations(log):
 
 def neige_par_region(Z, sts):
     """Pour chaque région : jusqu'à 4 stations, réparties en altitude."""
+    # Le SLF renvoie plusieurs jours par station : on ne garde que la mesure la plus récente.
+    last = {}
+    for s in sts:
+        k = (s.get("src"), s.get("n"), s.get("alt"))
+        if k not in last or (s.get("d") or "") > (last[k].get("d") or ""):
+            last[k] = s
+    sts = list(last.values())
     par = {}
     for s in sts:
         rid = region_of(Z, s["lon"], s["lat"])
@@ -314,18 +324,20 @@ def deepl(texts, key, log):
         req = urllib.request.Request(host + "/v2/translate", data=body, method="POST",
                                      headers={**UA, "Authorization": "DeepL-Auth-Key " + key, "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=40) as rsp:
-            out += [t.get("text") for t in json.loads(rsp.read().decode("utf-8")).get("translations", [])]
+            out += [(t.get("text"), (t.get("detected_source_language") or "").lower()) for t in json.loads(rsp.read().decode("utf-8")).get("translations", [])]
     return out
 
 
 def traduire(jours, E, now, log):
     """Traduit en français les bulletins publiés dans une autre langue. Cache par texte, budget mensuel."""
     # Cache : les traductions déjà faites, retrouvées dans les bulletins des passages précédents.
-    cache = {}
+    cache, langs = {}, {}
     for d in (E.get("jours_avant") or {}).values():
         for b in d.get("b", {}).values():
             o = b.get("orig") or {}
             for f, t in o.items():
+                if b.get("lang"):
+                    langs[h16(t)] = b["lang"]
                 if f.startswith("p"):
                     i = int(f[1:])
                     pbs = b.get("problemes") or []
@@ -345,7 +357,8 @@ def traduire(jours, E, now, log):
     items = []  # (priorité, texte, setter)
     for d in jours.values():
         for b in d["b"].values():
-            if (b.get("lang") or LANGUE) == LANGUE:
+            # Langue absente (Norvège, Suède, Écosse, Pologne…) : DeepL la détecte.
+            if b.get("lang") == LANGUE:
                 continue
             orig = b.setdefault("orig", {})
             near = b.get("service") in PROCHES
@@ -373,7 +386,7 @@ def traduire(jours, E, now, log):
                     if b.get(f) and f not in orig:
                         items.append((2, b[f], put(f)))
     items.sort(key=lambda x: x[0])
-    todo, setters = [], {}
+    todo, setters, detected = [], {}, {}
     for prio, t, f in items:
         k = h16(t)
         if k in cache:
@@ -390,11 +403,13 @@ def traduire(jours, E, now, log):
     if todo and key:
         try:
             res = deepl(todo, key, log)
-            for t, fr in zip(todo, res):
-                if fr:
+            for t, (fr, det) in zip(todo, res):
+                if fr and det != LANGUE:
                     cache[h16(t)] = fr
                     for f in setters.get(h16(t), []):
                         f(fr)
+                if det:
+                    detected[h16(t)] = det
             compte["car"] += sum(len(t) for t in todo)
             log.append(f"traduction : {len(todo)} textes, {compte['car']} caractères ce mois")
         except Exception as e:
@@ -412,6 +427,8 @@ def traduire(jours, E, now, log):
                 b.pop("orig")
                 continue
             b["traduit"] = "DeepL"
+            if not b.get("lang"):
+                b["lang"] = next((detected.get(h16(v)) or langs.get(h16(v)) for v in o.values() if detected.get(h16(v)) or langs.get(h16(v))), None)
             for v in list(o.values()):
                 used.add(h16(v))
     E["deepl"] = compte
@@ -538,6 +555,15 @@ def main(root="."):
         if nz["features"]:
             Z = nz
             json.dump(Z, open(zpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    else:
+        # Services ajoutés depuis la dernière lecture des contours : on ne télécharge que les leurs.
+        have = {f["properties"].get("service") for f in Z["features"]}
+        missing = [p for p in SERVICES if p not in have]
+        if missing:
+            nz = zones(log, today.isoformat(), missing)
+            if nz["features"]:
+                Z["features"] += nz["features"]
+                json.dump(Z, open(zpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     known = {f["properties"]["id"]: f["properties"] for f in (Z or {}).get("features", [])}
 
     epath = os.path.join(root, "europe.json")

@@ -1,5 +1,5 @@
 // Garde le site et le dernier bulletin disponibles sans réseau.
-const V = "bonnetrace-v26";
+const V = "bonnetrace-v28";
 const SHELL = ["./", "index.html", "carte.html", "bulletin.html", "assets/common.js", "assets/fond.json", "assets/massifs.json", "assets/fonts.css", "assets/fonts/barlow-latin-400-normal.woff2", "assets/fonts/barlow-latin-600-normal.woff2", "assets/fonts/barlow-condensed-latin-700-normal.woff2", "itineraire.html", "sorties.html", "aide.html", "apprendre.html", "assets/formation.js", "assets/stats.js", "sortie.html", "assets/reco.js", "assets/site.css", "assets/terrain.js", "assets/map.js",
   "vendor/leaflet.js", "vendor/leaflet.css", "manifest.webmanifest", "icons/icon-192.png", "data.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

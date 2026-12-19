@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="assets/fonts.css?v=9">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script src="assets/stats.js?v=9"></script>
 <style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
@@ -49,6 +49,11 @@ header.site.slim h1{font-size:20px}
 #res small{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eur summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;margin-top:6px}
 .eu ul{margin:6px 0 8px;padding-left:20px}.eu li{margin:3px 0}.eutxt summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}.eutxt p{white-space:pre-line}
+.pill.wait{color:#6b7783}
+.eulist{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.96);border-radius:14px;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-height:50vh;overflow:auto}.eulist[hidden]{display:none}
+.slogo{display:none}
+.legend{justify-self:start;display:flex;align-items:center;gap:3px;background:var(--bg);border-radius:10px;padding:4px 8px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:12px}.legend b{margin-right:4px;font-weight:600;color:var(--soft)}.legend span{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;border:1px solid #0c1620;font:700 13px/1 "Barlow Condensed",sans-serif;color:#0c1620}
+@media(max-width:760px){.mbrand{display:none!important}.slogo{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;flex:none}.slogo img{border-radius:8px}body.hassel #regs,body.hassel #eulist{display:none}.legend{justify-self:end;padding:3px 6px}.legend b{display:none}}
 .pend{pointer-events:auto;margin:0;background:#fff7e6;border:1px solid #f2b44c;color:#3b2a06;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12)}.pend[hidden]{display:none}
 .pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .pill{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer}
@@ -101,21 +106,23 @@ header.site.slim h1{font-size:20px}
  <div id="map" role="region" aria-label="Carte des massifs et du risque d'avalanche"></div>
  <div class="ov">
   <div class="mbrand"><a class="brand" href="index.html" aria-label="La Bonne Trace, accueil"><img src="icons/logo.svg" alt="" width="30" height="30"><span><b>La Bonne Trace</b><small>Bon spot. Bon jour. Belle descente</small></span></a><button type="button" id="about" class="about" aria-label="À quoi sert ce site ?"><span>À quoi ça sert ?</span></button></div>
-  <div class="search" role="search"><input id="q" type="search" autocomplete="off" placeholder="Où skiez-vous ? Station, village, massif" aria-label="Chercher un massif, une station ou un village" aria-controls="res"><button id="geo" class="iconbtn" type="button" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="search" role="search"><button type="button" id="slogo" class="slogo" aria-label="La Bonne Trace : à propos"><img src="icons/logo.svg" alt="" width="30" height="30"></button><input id="q" type="search" autocomplete="off" placeholder="Où skiez-vous ? Station, village, massif" aria-label="Chercher un massif, une station ou un village" aria-controls="res"><button id="geo" class="iconbtn" type="button" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <ul id="res" hidden></ul>
   <div class="pills" id="days" role="group" aria-label="Jour"></div>
   <div class="pills" id="regs" role="group" aria-label="Aller à une région"></div>
+  <div class="eulist" id="eulist" role="group" aria-label="Aller à un pays" hidden></div>
   <p class="pend" id="pend" hidden></p>
+  <div class="legend" aria-label="Niveaux de risque"><b>Risque</b><span style="background:#9be15d" title="1 Faible">1</span><span style="background:#ffe23a" title="2 Limité">2</span><span style="background:#ff9a1f" title="3 Marqué">3</span><span style="background:#ff3b2f" title="4 Fort">4</span><span style="background:#8a1010;color:#fff" title="5 Très fort">5</span></div>
  </div>
  <section id="sheet" aria-live="polite">
   <button class="grab" id="grab" type="button" aria-label="Agrandir ou réduire le panneau"><i></i></button>
-  <div id="sh"><p class="small">Chargement des bulletins…</p></div>
+  <div id="sh"><div class="loading" role="status"><svg class="flake" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(0)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(60)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(120)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(180)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(240)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g><g transform="rotate(300)"><path d="M0 0V-10M0-6.5L-3-9.5M0-6.5L3-9.5M0-3L-2-5M0-3L2-5"/></g></g></svg><span>Chargement des bulletins…</span></div></div>
  </section>
 </main>
 <nav class="tabbar" aria-label="Pages"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="vendor/leaflet.js"></script>
 <script src="assets/map.js?v=10"></script>
-<script src="assets/common.js?v=11"></script>
+<script src="assets/common.js?v=12"></script>
 <script>
 {
 const {COL,LV,esc,fd,rel,store,norm,latest,forDate,brief}=Common;
@@ -135,7 +142,8 @@ let tilesOk=true;IGNMap.watchTiles(Ly.plan,()=>{tilesOk=false;note()});
 function nbM(){return D.massifs.filter(m=>m.centre&&!m.etranger).length||35}
 function cover(d){return new Set(D.bulletins.filter(b=>b.date===d&&!b.etranger).map(b=>b.massif)).size}
 function pend(){const es=[...document.querySelectorAll(".pend")];if(!es.length)return;const n=cover(day),N=nbM(),tom=rel(day).toLowerCase()==="demain";const t=n>=N?"":tom?`<b>Demain : ${n}/${N} massifs parus.</b> Météo-France publie vers 16 h ; la carte se complète vers 16 h 45. Les « ? » sont des bulletins pas encore sortis.`:`<b>${n}/${N} massifs ont un bulletin pour ce jour.</b> Les « ? » n'en ont pas encore.`;es.forEach(e=>{e.hidden=!t;e.innerHTML=t})}
-function dates(){return [...new Set(D.bulletins.filter(b=>!b.etranger).map(b=>b.date))].sort().slice(-2)}
+// Toujours « Aujourd'hui » et « Demain » (demain grisé tant que le bulletin n'est pas paru).
+function dates(){const have=[...new Set(D.bulletins.filter(b=>!b.etranger).map(b=>b.date))].sort(),t=new Date(),today=Common.iso(t),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1));return have.includes(today)?[today,tom]:have.slice(-2)}
 function icon(id){
  const b=D.bulletins.find(x=>x.massif===id&&x.date===day),z=map.getZoom(),s=frSize(z);
  const cls=["mk",b?"":"none",favs.includes(id)?"fav":"",sel===id?"sel":""].join(" ");
@@ -188,9 +196,9 @@ function regionSummary(r){
  const lv=[...new Set(bs.map(b=>b.risque))].sort(),hi=bs.filter(b=>b.risque===lv[lv.length-1]).map(b=>D.massifs.find(m=>m.id===b.massif).nom);
  return (lv.length===1?"Risque "+lv[0]+" partout":"Risque "+lv[0]+" à "+lv[lv.length-1]+" · "+lv[lv.length-1]+" sur "+(hi.length>3?hi.slice(0,3).join(", ")+"…":hi.join(", ")))+".";
 }
-function overview(){
+function overview(){document.body.classList.remove("hassel");
  const R=D.regions||{alpes:"Alpes du Nord"},T=(h,ic,t,d)=>`<a class="tile" href="${h}" data-ev="accueil/tuile" data-evd="${h.split(".")[0]}">${ic}<span><b>${t}</b><small>${d}</small></span></a>`;
- $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier demain ? Avalanche, météo, neige : tout au même endroit.</p>
+ $("sh").innerHTML=`<div class="hello"><p class="tagl">Où skier ${esc(rel(day).toLowerCase())} ? Avalanche, météo, neige : tout au même endroit.</p>
   <p class="small" style="margin:4px 0 10px">Gratuit, sans compte. 35 massifs en France${D.europe?", plus les bulletins officiels de "+nbPays()+" autres pays européens":""}. On explique le bulletin officiel ; on ne dit jamais qu'une pente est sûre.</p>
   <div class="tiles">${T("sorties.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Trouver une sortie","La belle descente près de chez vous")}${T("itineraire.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',"Vérifier mon itinéraire","Votre trace passée au crible")}${T("bulletin.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',"Lire le bulletin","Le BERA, sans jargon")}${T("apprendre.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg>',"Apprendre","5 modules, 30 minutes")}${T("sortie.html",'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.5-4 3-6 5.5-6s5 2 5.5 6M13.5 19c.4-3 2-4.5 3.5-4.5s3.2 1.5 3.6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',"Sortie en groupe","Plan A, plan B, tout le monde au courant")}</div></div>
   <h2 style="font-size:28px;margin:18px 0 0">Le risque ${esc(rel(day).toLowerCase()==="aujourd'hui"?"aujourd'hui":rel(day).toLowerCase())}</h2>
@@ -201,7 +209,7 @@ function overview(){
   ${Object.keys(R).some(isEU)?`<details class="regs eur"><summary><h3 style="display:inline">Ailleurs en Europe</h3> <span class="small">(${nbPays()} pays)</span></summary>${Object.entries(R).filter(([k])=>isEU(k)).map(([k,v])=>`<h3>${esc(v)}</h3><p>${esc(regionSummary(k))}</p>`).join("")}</details>`:""}
   <p class="note" id="nt"></p>
   ${D.europe?`<p class="note">Pays voisins : bulletins officiels (SLF, avalanche.report et services européens), lus le ${esc(fd(D.europe.maj.slice(0,10),{weekday:"long",day:"numeric",month:"long"}))} à ${esc(D.europe.maj.slice(11).replace(":","h"))}.</p>`:""}
-  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a> · <span title="Version du site">v26</span></p>`;pend();
+  <p class="note">${esc(majTxt())} · <a href="apprendre.html#bera">Comment lire le bulletin ?</a> · <span title="Version du site">v28</span></p>`;pend();
  note();
 }
 function majTxt(){const m=D.maj.split("T"),old=(Date.now()-new Date(D.maj+":00").getTime())/36e5>30;return (old?"⚠ Données anciennes : dernière mise à jour le ":"Bulletins mis à jour le ")+fd(m[0],{weekday:"long",day:"numeric",month:"long"})+" à "+m[1].replace(":","h")+(old?". Consultez le bulletin officiel sur meteofrance.com":"")}
@@ -225,12 +233,13 @@ function euWeather(m,date){
 }
 function euDetail(b,m){
  setTimeout(()=>euWeather(m,b.date));
- const st=m.stations&&m.stations.length?`<p style="margin:8px 0 2px"><b>Neige mesurée</b></p><ul>${m.stations.map(s=>`<li>${esc(s.n)} (${s.alt} m) : <b>${s.hs} cm</b>${s.hn?" · +"+s.hn+" cm en 24 h":""}${s.d?" · "+esc(fd(s.d)):""}</li>`).join("")}</ul><p class="note">Stations automatiques ${esc([...new Set(m.stations.map(s=>s.src))].join(", "))}, terrain plat et abrité.</p>`:"";
+ const sl=s=>`<li>${esc(s.n)} (${s.alt} m) : <b>${s.hs} cm</b>${s.hn?" · +"+s.hn+" cm en 24 h":""}${s.d?" · "+esc(fd(s.d)):""}</li>`,S=m.stations||[];
+ const st=S.length?`<p style="margin:8px 0 2px"><b>Neige mesurée</b></p><ul>${S.slice(0,2).map(sl).join("")}</ul>${S.length>2?`<details class="eutxt"><summary>Voir les ${S.length} stations</summary><ul>${S.slice(2).map(sl).join("")}</ul></details>`:""}<p class="note">Stations automatiques ${esc([...new Set(m.stations.map(s=>s.src))].join(", "))}, terrain plat et abrité.</p>`:"";
  const P=(b.problemes||[]).map(p=>`<li><b>${esc(p.type)}</b>${p.orientations&&p.orientations.length?" · "+(p.orientations.length===8?"toutes orientations":p.orientations.map(x=>Common.FR[x]).join(", ")):""}${p.alt_min?" · au-dessus de "+p.alt_min+" m":p.alt_max?" · sous "+p.alt_max+" m":p.alt_txt?" · "+esc(p.alt_txt):""}${p.moment?" · "+esc(p.moment):""}</li>`).join("");
  const txt=b.resume||b.stabilite?`<details class="eutxt"><summary data-ev="carte/texte-etranger">Le texte du bulletin</summary>${b.resume?`<p>${esc(b.resume)}</p>`:""}${b.stabilite?`<p>${esc(b.stabilite)}</p>`:""}</details>`:"";
  return `<div class="eu">${b.titre?`<p><b>${esc(b.titre)}</b></p>`:""}${P?`<ul>${P}</ul>`:""}${st}<p class="note" id="euwx">Météo prévue : chargement…</p>${txt}${b.traduit&&LANG[b.lang]?`<details class="eutxt"><summary class="note" style="font-weight:400">Traduit automatiquement ${LANGDE[b.lang]} (${esc(b.traduit)}). Voir le texte original</summary>${Object.values(b.orig||{}).map(t=>`<p lang="${esc(b.lang)}">${esc(t)}</p>`).join("")}</details>`:LANG[b.lang]?`<p class="note">Texte publié par le service en ${LANG[b.lang]}.</p>`:""}<p class="note">Bulletin ${esc(b.source_nom||"")}${b.redige?", publié le "+esc(fd(b.redige.slice(0,10)))+" à "+esc(b.redige.slice(11)):""}. </p></div>`;
 }
-function select(id,fly){
+function select(id,fly){document.body.classList.add("hassel");
  const m=D.massifs.find(x=>x.id===id);if(!m)return;
  sel=id;draw();store.set("last",id);Stats.ev("carte/massif");$("sheet").classList.remove("min");
  if(location.hash.slice(1)!==id)history.replaceState(null,"","#"+id);
@@ -239,8 +248,8 @@ function select(id,fly){
  if(!b){$("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:#c9d5de">?</div><div><h2>${esc(m.nom)}</h2><p class="lvl">Pas de bulletin reçu pour cette région</p></div></div><p class="note">${esc(m.zones||"")}. Le service publie parfois moins souvent en début ou fin de saison.</p><p class="note"><button type="button" id="back" class="pill" style="box-shadow:none;border:1px solid var(--line)">Vue d'ensemble</button></p>`;$("sheet").scrollTop=0;return}
  const other=b.date!==day?`<p class="note">Pas encore de bulletin pour ${esc(rel(day).toLowerCase())} : voici celui de ${esc(rel(b.date).toLowerCase())}.</p>`:"";
  $("sh").innerHTML=`<div class="sh-head"><div class="badge" style="background:${COL[b.risque]}">${b.risque}</div><div><p class="small" style="margin:0">${esc(rel(b.date,true))}</p><h2>${esc(m.nom)}</h2><p class="lvl">${LV[b.risque]}${b.alt_limite?" au-dessus de "+b.alt_limite+" m, "+LV[b.risque_bas||1].toLowerCase()+" en dessous":b.niveaux_txt?" · "+esc(b.niveaux_txt):""}</p></div></div>
-  <div class="brief" style="border-color:${COL[b.risque]}">${brief(b)}</div>${other}${eu?euDetail(b,m):""}
-  <div class="acts">${eu?`<a class="primary" href="${esc(b.source)}" target="_blank" rel="noopener" data-ev="carte/bulletin-etranger" data-evd="${esc(b.service)}">Bulletin officiel</a>`:`<a class="primary" href="bulletin.html#${esc(id)}">Bulletin détaillé</a>`}<a href="sorties.html">Trouver une sortie</a><button type="button" id="fav" aria-pressed="${isF}">${STAR}${isF?"Suivi":"Suivre"}</button></div>
+  <div class="brief" style="border-color:${COL[b.risque]}">${brief(b)}</div>${other}
+  <div class="acts"><a class="primary" href="bulletin.html#${esc(id)}">Bulletin détaillé</a>${eu?`<a href="${esc(b.source)}" target="_blank" rel="noopener" data-ev="carte/bulletin-etranger" data-evd="${esc(b.service)}">Officiel (${esc(b.source_nom||"service")})</a>`:`<a href="sorties.html">Trouver une sortie</a>`}<button type="button" id="fav" aria-pressed="${isF}">${STAR}${isF?"Suivi":"Suivre"}</button></div>${eu?euDetail(b,m):""}
   <p class="note">${esc(m.zones)}</p>
   <p class="note"><button type="button" id="back" class="pill" style="box-shadow:none;border:1px solid var(--line)">Vue d'ensemble</button></p>`;
  $("sheet").classList.remove("min");$("sheet").scrollTop=0;
@@ -254,13 +263,25 @@ $("sheet").addEventListener("click",e=>{
 
 // Recherche
 const hits=q=>{const n=norm(q);return n?D.massifs.filter(m=>norm(m.nom+" "+m.zones).includes(n)).slice(0,8):[]};
-function showRes(list,msg){
- $("res").innerHTML=(msg?`<li class="small" style="padding:6px 8px">${esc(msg)}</li>`:"")+list.map(m=>{const b=D.bulletins.find(x=>x.massif===m.id&&x.date===day)||latest(D,m.id);return `<li><button type="button" data-id="${m.id}"><span class="n" style="background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}</span><b>${esc(m.nom)}</b><small>${esc(m.zones)}</small></button></li>`}).join("");
- $("res").hidden=!list.length&&!msg;
+// Lieux (villages, stations, sommets) : IGN en France, Photon (OpenStreetMap) ailleurs, puis massif qui les contient.
+async function places(q){
+ const ign=fetch("https://data.geopf.fr/geocodage/completion/?"+new URLSearchParams({text:q,maximumResponses:5,type:"PositionOfInterest,StreetAddress"})).then(r=>r.json()).then(j=>(j.results||[]).filter(x=>isFinite(x.x)&&isFinite(x.y)).map(x=>({nom:x.fulltext||x.city||q,lat:+x.y,lon:+x.x}))).catch(()=>[]);
+ const pho=fetch("https://photon.komoot.io/api/?"+new URLSearchParams({q,limit:6,lang:"fr"})).then(r=>r.json()).then(j=>(j.features||[]).map(f=>{const p=f.properties||{};return{nom:[p.name,p.state||p.county,p.country].filter(Boolean).join(", "),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}})).catch(()=>[]);
+ const all=[...await ign,...await pho],seen=new Set();
+ return all.filter(x=>{const k=norm(x.nom);if(!k||seen.has(k))return false;seen.add(k);return true}).map(x=>({...x,m:G?Common.massifAt(G,x.lat,x.lon):null})).sort((a,b)=>(b.m?1:0)-(a.m?1:0)).slice(0,6);
 }
-$("q").addEventListener("input",e=>{const q=e.target.value.trim();showRes(hits(q),q.length>1&&!hits(q).length?"Aucun massif ne correspond. Essayez une station ou une vallée proche.":"")});
+function showRes(list,msg,P){
+ const pl=(P||[]).map(x=>{const m=x.m&&D.massifs.find(y=>y.id===x.m),b=m&&(D.bulletins.find(y=>y.massif===m.id&&y.date===day)||latest(D,m.id));return `<li><button type="button" data-id="${m?esc(m.id):""}" data-lat="${x.lat}" data-lon="${x.lon}"><span class="n" style="background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"·"}</span><b>${esc(x.nom)}</b><small>${m?"Massif : "+esc(m.nom):"Hors des massifs suivis"}</small></button></li>`}).join("");
+ $("res").innerHTML=(msg?`<li class="small" style="padding:6px 8px">${esc(msg)}</li>`:"")+pl+list.map(m=>{const b=D.bulletins.find(x=>x.massif===m.id&&x.date===day)||latest(D,m.id);return `<li><button type="button" data-id="${m.id}"><span class="n" style="background:${b?COL[b.risque]:"#c9d5de"}">${b?b.risque:"?"}</span><b>${esc(m.nom)}</b><small>${esc(m.zones)}</small></button></li>`}).join("");
+ $("res").hidden=!list.length&&!msg&&!pl;
+}
+let gt=null;
+$("q").addEventListener("input",e=>{const q=e.target.value.trim(),h=hits(q);showRes(h,"");clearTimeout(gt);if(q.length<3)return;
+ gt=setTimeout(()=>places(q).then(P=>{if($("q").value.trim()!==q)return;showRes(h,!h.length&&!P.length?"Aucun lieu trouvé.":"",P);Stats.ev("carte/recherche-lieu")}),350)});
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("res").querySelector("button");if(f)f.click()}if(e.key==="Escape")$("res").hidden=true});
-$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("res").hidden=true;$("q").value="";$("q").blur();select(b.dataset.id,true)});
+$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("res").hidden=true;$("q").value="";$("q").blur();
+ if(b.dataset.lat){const ll=[+b.dataset.lat,+b.dataset.lon];map.flyTo(ll,Math.max(map.getZoom(),11));if(b.dataset.id)setTimeout(()=>select(b.dataset.id,false),300);return}
+ select(b.dataset.id,true)});
 document.addEventListener("click",e=>{if(!e.target.closest(".search,#res"))$("res").hidden=true});
 let me=null;
 $("geo").addEventListener("click",()=>{Stats.ev("carte/localisation");
@@ -277,22 +298,26 @@ $("geo").addEventListener("click",()=>{Stats.ev("carte/localisation");
 // Jours, régions, pentes
 function pills(){
  const ds=dates();
- setTimeout(pend);$("days").innerHTML=ds.map(d=>`<button type="button" class="pill day" data-d="${d}" aria-pressed="${d===day}">${esc(rel(d))}</button>`).join("")+`<button type="button" class="pill" id="slp" aria-pressed="${slopesOn}">Pentes &gt; 30°</button><button type="button" class="pill" id="sat" aria-pressed="${base==="ortho"}">Satellite</button>`;
+ setTimeout(pend);$("days").innerHTML=ds.map(d=>`<button type="button" class="pill day${cover(d)?"":" wait"}" data-d="${d}" aria-pressed="${d===day}">${esc(rel(d))}${cover(d)?"":" · 16 h"}</button>`).join("")+`<button type="button" class="pill" id="slp" aria-pressed="${slopesOn}">Pentes &gt; 30°</button><button type="button" class="pill" id="sat" aria-pressed="${base==="ortho"}">Satellite</button>`;
  const R=D.regions||{};
- $("regs").innerHTML=Object.entries(R).map(([k,v])=>`<button type="button" class="pill" data-r="${esc(k)}">${esc(v)}</button>`).join("");
+ const fr=Object.entries(R).filter(([k])=>!isEU(k)),eu=Object.entries(R).filter(([k])=>isEU(k)).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+ $("regs").innerHTML=fr.map(([k,v])=>`<button type="button" class="pill" data-r="${esc(k)}">${esc(v)}</button>`).join("")+(eu.length?`<button type="button" class="pill" id="eubtn" aria-expanded="${!$("eulist").hidden}" aria-controls="eulist">Autres pays (${eu.length}) ▾</button>`:"");
+ $("eulist").innerHTML=eu.map(([k,v])=>`<button type="button" class="pill" data-r="${esc(k)}">${esc(v)}</button>`).join("");
 }
 $("days").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.id==="sat"){base=IGNMap.setBase(map,Ly,base==="ortho"?"plan":"ortho");Stats.ev("carte/fond",base);if(base==="ortho"&&map.getZoom()<9&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,11)}pills();return}
  if(b.id==="slp"){slopesOn=!slopesOn;Stats.ev("carte/pentes");if(zones)zones.setStyle(zstyle);slopesOn?Ly.pentes.addTo(map):map.removeLayer(Ly.pentes);if(slopesOn&&map.getZoom()<11&&sel){const m=D.massifs.find(x=>x.id===sel);map.flyTo(m.centre,12)}pills();note();return}
- day=b.dataset.d;Stats.ev("carte/jour");pills();draw();sel?select(sel,false):overview();
+ day=b.dataset.d;store.set("jour",day);Stats.ev("carte/jour");pills();draw();sel?select(sel,false):overview();
 });
-$("regs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ms=D.massifs.filter(m=>(m.region||"alpes")===b.dataset.r&&m.centre),ids=ms.map(m=>m.id);let bd=null;if(zones)zones.eachLayer(l=>{if(ids.includes(l.feature.properties.id))bd=bd?bd.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(!bd&&ms.length)bd=L.latLngBounds(ms.map(m=>m.centre)).pad(0.3);if(bd)map.flyToBounds(bd.pad(0.05),{duration:.6})});
+function goRegion(e){const b=e.target.closest("button");if(!b)return;if(b.id==="eubtn"){const h=!$("eulist").hidden;$("eulist").hidden=h;b.setAttribute("aria-expanded",String(!h));return}$("eulist").hidden=true;const x=$("eubtn");if(x)x.setAttribute("aria-expanded","false");Stats.ev("carte/region",b.dataset.r);const ms=D.massifs.filter(m=>(m.region||"alpes")===b.dataset.r&&m.centre),ids=ms.map(m=>m.id);let bd=null;if(zones)zones.eachLayer(l=>{if(ids.includes(l.feature.properties.id))bd=bd?bd.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(!bd&&ms.length)bd=L.latLngBounds(ms.map(m=>m.centre)).pad(0.3);if(bd)map.flyToBounds(bd.pad(0.05),{duration:.6})}
+$("regs").addEventListener("click",goRegion);$("eulist").addEventListener("click",goRegion);
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurope(j)).then(j=>{
  D=j;const ds=dates();
  const t=new Date(),tom=Common.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)),today=Common.iso(t);
- day=cover(tom)>=.8*nbM()?tom:ds.includes(today)?today:ds[ds.length-1];
+ const js=store.get("jour",null);
+ day=js&&ds.includes(js)&&cover(js)>0?js:cover(tom)>=.8*nbM()?tom:ds.includes(today)?today:ds[ds.length-1];
  pills();
  (Common.loadMassifs?Common.loadMassifs():Promise.resolve(null)).then(drawZones);
  D.massifs.forEach(m=>{if(!m.centre||m.etranger)return;markers[m.id]=L.marker(m.centre,{icon:icon(m.id),title:m.nom,keyboard:true}).addTo(map).on("click",()=>select(m.id,mobile()))});
@@ -306,6 +331,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>Common.withEurop
  const first=!store.get("vu",false);store.set("vu",true);
  if(mobile())$("sheet").classList.toggle("min",!start&&!first);if(first&&!start)$("sheet").classList.add("first");
 }).catch(()=>{$("sh").innerHTML='<p>Impossible de charger les bulletins pour le moment.</p>'});
+$("slogo").addEventListener("click",()=>$("about").click());
 $("about").addEventListener("click",()=>{Stats.ev("carte/a-propos");if(sel){sel=null;draw();history.replaceState(null,"",location.pathname)}if(D)overview();$("sheet").classList.remove("min");$("sheet").scrollTop=0});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&h&&h!==sel&&D.massifs.some(m=>m.id===h))select(h,true)});
 }

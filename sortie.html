@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#0c1620">
 <link rel="stylesheet" href="assets/fonts.css?v=9">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f7}.brand img{border-radius:8px;flex:none}.brand b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#c9d5de;margin-top:2px}
 nav.site{display:flex;gap:2px}nav.site a{color:#c9d5de;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}nav.site a[aria-current]{background:#eef3f7;color:#0c1620}
 .tabbar{display:none}
@@ -45,6 +45,8 @@ fieldset.pl{border:1px solid var(--line);border-radius:12px;padding:12px;margin:
 .verdict{font-weight:700;margin:6px 0 2px}.verdict.v3{color:light-dark(#b3261e,#ff8a80)}.verdict.v2{color:light-dark(#9a5b00,#ffb04d)}
 .days{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}.days div{flex:0 0 auto;min-width:74px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;text-align:center}.days div.j{border:2px solid var(--ink)}.days b{display:block;font-size:13px}.days .c{font-size:11px;color:var(--soft)}
 dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(12,22,32,.5)}dialog form{padding:18px}
+.stepper{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 16px;overflow-x:auto}.stepper li{flex:1;min-width:max-content}.stepper button{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}.stepper b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--snow);color:var(--ink);font-size:13px}.stepper button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.stepper button[aria-current=step] b{background:#ff9a1f;color:#0c1620}
+.prev{margin:12px 0}.prev h3{margin:0 0 6px}.prev p{margin:2px 0}
 </style>
 <script src="assets/stats.js?v=9"></script>
 </head>
@@ -61,6 +63,8 @@ dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 2
  <section id="vform">
   <div id="mine"></div>
   <form id="f" autocomplete="off">
+   <ol class="stepper" id="stepper"><li><button type="button" data-s="1" aria-current="step"><b>1</b> Quand et où</button></li><li><button type="button" data-s="2"><b>2</b> Les plans</button></li><li><button type="button" data-s="3"><b>3</b> Le groupe</button></li></ol>
+   <div class="step" data-step="1">
    <div class="grid2">
     <div class="field"><label for="ft">Nom de la sortie</label><input id="ft" placeholder="Sortie du samedi"></div>
     <div class="field"><label for="fd">Date</label><input id="fd" type="date" required></div>
@@ -69,12 +73,20 @@ dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 2
     <div class="field"><label for="forg">Organisateur</label><input id="forg" placeholder="Votre prénom"></div>
     <div class="field"><label for="fdt">Heure de demi-tour</label><input id="fdt" type="time" value="12:30"></div>
    </div>
+   <div class="acts"><button type="button" class="btn primary" data-go="2">Suivant : les plans</button></div>
+   </div>
+   <div class="step" data-step="2" hidden>
    <fieldset class="pl"><legend>Plan A</legend><div id="pf_a"></div></fieldset>
    <fieldset class="pl"><legend>Plan B (moins engagé)</legend><div id="pf_b"></div></fieldset>
    <div class="field"><label for="fn">Points de décision, consignes</label><textarea id="fn" rows="3" style="font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)" placeholder="Ex. : on décide au col à 10h30 ; un par un dans la combe finale."></textarea></div>
+   <div class="acts"><button type="button" class="btn primary" data-go="3">Suivant : le groupe</button><button type="button" class="btn" data-go="1">Retour</button></div>
+   </div>
+   <div class="step" data-step="3" hidden>
    <fieldset class="pl"><legend>Le groupe</legend><p class="small" style="margin:0 0 6px">Ajoutez les participants au fil de leurs réponses dans WhatsApp. Le niveau du groupe se cale sur le moins à l'aise.</p><div id="fg"></div><button type="button" class="btn" id="fgadd">+ Ajouter un participant</button></fieldset>
-   <div class="acts"><button type="submit" class="btn primary" id="fsave">Créer la fiche</button><button type="button" class="btn" id="fcancel" hidden>Annuler</button></div>
+   <div class="card prev" id="fprev"></div>
+   <div class="acts"><button type="submit" class="btn primary" id="fsave">Créer la fiche</button><button type="button" class="btn" data-go="2">Retour</button><button type="button" class="btn" id="fcancel" hidden>Annuler</button></div>
    <p class="small" id="fst" aria-live="polite"></p>
+   </div>
   </form>
  </section>
 
@@ -107,7 +119,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 2
 <nav class="tabbar" aria-label="Pages"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Carte</span></a><a href="bulletin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bulletin</span></a><a href="itineraire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Vérifier</span></a><a href="sorties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trouver</span></a><a href="apprendre.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Apprendre</span></a></nav>
 <script src="assets/terrain.js?v=9"></script>
 <script src="assets/reco.js?v=9"></script>
-<script src="assets/common.js?v=11"></script>
+<script src="assets/common.js?v=12"></script>
 <script>
 {
 const {COL,LV,FR,esc,store}=Common;
@@ -154,9 +166,24 @@ function form(){
  $("ft").value=s.t||"";$("fd").value=s.d||addDays(today(),1);$("fh").value=s.h||"07:00";$("frv").value=s.rv||"";$("forg").value=s.org||store.get("prenom","");$("fdt").value=s.dt||"12:30";$("fn").value=s.no||"";
  ["a","b"].forEach(k=>{const p=s[k]||{};$("u"+k).value=p.u||(k==="a"&&q.get("lien")||"");$("n"+k).value=p.u?"":p.n||"";$("m"+k).value=p.u?"":p.m||"";$("z"+k).value=p.u?"":p.zmax||"";$("r"+k).value=p.u?"":p.r||"";$("o"+k).querySelectorAll("input").forEach(c=>c.checked=!p.u&&(p.o||[]).includes(c.value))});
  G=(s.g||[]).map(x=>({...x}));grpRows();
- $("fsave").textContent=editing?"Enregistrer":"Créer la fiche";$("fcancel").hidden=!editing;$("fst").textContent="";
+ $("fsave").textContent=editing?"Enregistrer":"Créer la fiche";step(1);$("fcancel").hidden=!editing;$("fst").textContent="";
 }
 $("fcancel").onclick=()=>view();
+// Formulaire en 3 étapes : quand et où, les plans, le groupe (avec aperçu avant de créer la fiche).
+function step(n,go){
+ if(n>1&&!$("fd").value){$("fd").reportValidity();n=1}
+ document.querySelectorAll("#f .step").forEach(x=>x.hidden=x.dataset.step!==String(n));
+ document.querySelectorAll("#stepper button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.s===String(n)));
+ document.querySelectorAll("#stepper button[aria-current]").forEach(b=>b.setAttribute("aria-current","step"));
+ if(n===3)preview();
+ if(go)$("f").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function preview(){
+ const v=id=>($(id)&&$(id).value||"").trim(),pl=k=>v("n"+k)||(v("u"+k)?"itinéraire Camptocamp":"")||"à définir";
+ const d=v("fd")?new Date(v("fd")+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"date à choisir";
+ $("fprev").innerHTML=`<h3>Aperçu</h3><p><b>${esc(v("ft")||"Sortie")}</b> · ${esc(d)}</p><p>Rendez-vous ${esc(v("fh").replace(":","h"))}${v("frv")?" · "+esc(v("frv")):""} · demi-tour ${esc(v("fdt").replace(":","h"))}</p><p>Plan A : ${esc(pl("a"))} · Plan B : ${esc(pl("b"))}</p>`;
+}
+$("f").addEventListener("click",e=>{const b=e.target.closest("[data-go],#stepper button");if(!b)return;step(+(b.dataset.go||b.dataset.s),true)});
 async function readPlan(k){
  const u=$("u"+k).value.trim();
  if(u){const id=(u.match(/camptocamp\.org\/routes\/(\d+)/)||[])[1];if(!id)throw new Error("Le lien du plan "+k.toUpperCase()+" n'est pas une fiche Camptocamp.");
